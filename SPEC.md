@@ -19,13 +19,13 @@ The product is the same white T-shirt throughout the comparison. The baseline of
 
 The primary need guides the page. Give the secondary card one contrasting need to check that same page; keep both cards brief.
 
-| Tiny card                             | Primary audience                                                                                                                                              | Secondary audience        |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| Person in a concrete situation        | People seeking comfort for frequent casual wear: hot-Sunday errands, lounging at home, long flights, relaxed weekend brunch, or daily wear in warmer climates | Not chosen yet            |
-| Goal or meaning they seek             | Prioritize comfort across high-rotation daily wear                                                                                                            | Not chosen yet            |
-| Concern before choosing               | Not chosen yet                                                                                                                                                | Not chosen yet            |
-| What the page should help them decide | Not chosen yet                                                                                                                                                | Not chosen yet            |
-| Evidence or assumption                | Assumption; not validated                                                                                                                                     | Assumption; not validated |
+| Tiny card                             | Primary audience                                                                                                                                              | Secondary audience                                                                     |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Person in a concrete situation        | People seeking comfort for frequent casual wear: hot-Sunday errands, lounging at home, long flights, relaxed weekend brunch, or daily wear in warmer climates | A shopper who wants one tee and a clear total, and is wary of bundles or sale pressure |
+| Goal or meaning they seek             | Prioritize comfort across high-rotation daily wear                                                                                                            | Decide quickly without comparing packs                                                 |
+| Concern before choosing               | Cannot feel the fabric online, so unsure it will stay comfortable                                                                                             | Unsure what the real total is and whether the fit will work                            |
+| What the page should help them decide | Not chosen yet                                                                                                                                                | Which size to order and what it costs                                                  |
+| Evidence or assumption                | Assumption; not validated                                                                                                                                     | Assumption; not validated                                                              |
 
 ## Early brand brief
 
