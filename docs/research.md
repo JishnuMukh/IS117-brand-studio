@@ -1,7 +1,7 @@
 # Staple Cut: T-shirt Research
 
 Project: IS117 Brand Studio (Staple Cut concept store). Repo: https://github.com/JishnuMukh/IS117-brand-studio
-Pages viewed: 2026-11-09. AI assistance: Claude drafted the competitor notes and wording. Jishnu verified each observation against the original page (reported 2026-11-09) and chose Position A. The secondary persona and the primary persona's concern are still marked (suggested) until Jishnu decides.
+Pages viewed: 2026-11-09. AI assistance: Claude drafted the competitor notes and wording. Jishnu verified each observation against the original page (first reported 2026-11-09, confirmed with no corrections 2026-11-15) and decided Position A, the primary persona's concern and the secondary persona (2026-11-15).
 
 ## 1. Three reference sites
 
@@ -10,6 +10,12 @@ Pages viewed: 2026-11-09. AI assistance: Claude drafted the competitor notes and
 | [Fresh Clean Tees, White Crew Neck](https://freshcleantees.com/products/white-crew-neck)        | Single tee is $23, with a 6-pack shown as a saving. Three length options (short, regular, tall) plus sizes S to 4XL. A 60/40 cotton-polyester fabric is named. Shows 4.6 stars from about 28.8k reviews, an "89% would recommend" figure, and a size-fit slider. Reviews list the reviewer's height, body type and age. Voice is playful and casual. A 100-day guarantee is shown. The page's own AI review summary mentions that some people found the fabric thin or slightly pilled. | Fit information is the main selling point: lengths and reviewer body details help a buyer judge fit. A buyer who wants a quick, simple choice may still face a lot of options.                               |
 | [True Classic, Classic Crew Neck](https://www.trueclassictees.com/products/white-crew-neck-tee) | Regular price $34.99, shown discounted to $29.99 during a Black Friday sale, with free shipping. Quantity choices go from single to 10-pack. A five-style comparison table sits on the page. States 7M+ customers and 45M+ shirts sold, 4.5 stars from about 71k reviews. Same 60/40 blend. Care note says it may shrink up to 5%. A "problems we solve" block names fit, comfort and value. Voice is bold and confident, with a "87% feel more buff" claim that has no visible source. | Strong social proof and many purchase paths suit bulk buyers. A buyer of one tee has more choices to sort through. The 87% figure cannot be verified from the page, so I would not copy that style of claim. |
 | [Buck Mason, Slub Curved Hem Tee](https://www.buckmason.com/products/white-slub-curved-hem-tee) | $48, labeled Made in USA, knitted at the company's own mill in Mohnton, PA. 50/50 cotton and slub cotton, curved hem. Sizes XS to XXL with a fit guide. 365-day returns. Very little copy and no review block on the page; the layout is restrained.                                                                                                                                                                                                                                    | A restrained, craft-facts approach signals quality through specific details instead of adjectives. It also costs more, and it gives less comfort or fit reassurance in words.                                |
+
+Verification by Jishnu against each original page (pages viewed 2026-11-09; confirmed 2026-11-15):
+
+- [Fresh Clean Tees](https://freshcleantees.com/products/white-crew-neck): confirmed, no corrections.
+- [True Classic](https://www.trueclassictees.com/products/white-crew-neck-tee): confirmed, no corrections.
+- [Buck Mason](https://www.buckmason.com/products/white-slub-curved-hem-tee): confirmed, no corrections.
 
 Look and character reading (hypotheses): Fresh Clean Tees reads as Everyperson with a joking tone; True Classic reads as Hero (confidence, "look sharper"); Buck Mason reads as Creator or craftsman (provenance, restraint).
 
@@ -25,13 +31,13 @@ Look and character reading (hypotheses): Fresh Clean Tees reads as Everyperson w
 
 ## 3. Two persona hypotheses (not customer research)
 
-|                                       | Primary persona (guides the page)                                                                                      | Secondary persona (checks the page)                                                                             |
-| :------------------------------------ | :--------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------- |
-| Situation                             | Someone who wears tees constantly: hot-Sunday errands, lounging at home, long flights, relaxed brunch (from `SPEC.md`) | A shopper who wants one tee and a clear total, and is wary of bundles or sale pressure **(confirm; suggested)** |
-| Goal                                  | Comfort across high-rotation daily wear (from `SPEC.md`)                                                               | Decide quickly without comparing packs **(suggested)**                                                          |
-| Concern                               | Cannot feel the fabric online, so unsure it will stay comfortable **(suggested)**                                      | Unsure what the real total is and whether the fit will work **(suggested)**                                     |
-| What the page should help them decide | Whether this tee suits their everyday comfort preferences                                                              | Which size to order and what it costs                                                                           |
-| Evidence                              | Assumption; not validated                                                                                              | Assumption; not validated                                                                                       |
+|                                       | Primary persona (guides the page)                                                                                      | Secondary persona (checks the page)                                                    |
+| :------------------------------------ | :--------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------- |
+| Situation                             | Someone who wears tees constantly: hot-Sunday errands, lounging at home, long flights, relaxed brunch (from `SPEC.md`) | A shopper who wants one tee and a clear total, and is wary of bundles or sale pressure |
+| Goal                                  | Comfort across high-rotation daily wear (from `SPEC.md`)                                                               | Decide quickly without comparing packs                                                 |
+| Concern                               | Cannot feel the fabric online, so unsure it will stay comfortable                                                      | Unsure what the real total is and whether the fit will work                            |
+| What the page should help them decide | Whether this tee suits their everyday comfort preferences                                                              | Which size to order and what it costs                                                  |
+| Evidence                              | Assumption; not validated                                                                                              | Assumption; not validated                                                              |
 
 ## 4. Chosen audience
 
