@@ -64,10 +64,6 @@ What I will not copy from the references: unsourced percentages, invented counts
 - The everyday-situation scenarios are recognizable to the primary persona.
 - Whether a fit guide with measurements should come next (candidate for the Plan stage), since all three references give fit or sizing help of some kind.
 
-## Canvas submission note (short)
-
-Research record: this file (docs/research.md in the repo). Repo: https://github.com/JishnuMukh/IS117-brand-studio. Open peer feedback issues: link them here. Change note: none yet; will revise after classmate feedback.
-
 ## Plan
 
 **Status: Plan, 2026-12-04. The checkout and saved order are planned, not built.**
