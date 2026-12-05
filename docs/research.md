@@ -1,7 +1,7 @@
 # Staple Cut: T-shirt Research
 
 Project: IS117 Brand Studio (Staple Cut concept store). Repo: https://github.com/JishnuMukh/IS117-brand-studio
-Pages viewed: 2026-11-09. AI assistance: Claude drafted the competitor notes and wording. Jishnu verified each observation against the original page (first reported 2026-11-09, confirmed with no corrections 2026-11-15) and decided Position A, the primary persona's concern and the secondary persona (2026-11-15).
+Pages viewed: 2026-11-09. AI assistance: Claude drafted the competitor notes, wording and the Plan section. Jishnu verified each observation against the original page (first reported 2026-11-09, confirmed with no corrections 2026-11-15) and decided Position A, the primary persona's concern and the secondary persona (2026-11-15).
 
 ## 1. Three reference sites
 
@@ -67,3 +67,122 @@ What I will not copy from the references: unsourced percentages, invented counts
 ## Canvas submission note (short)
 
 Research record: this file (docs/research.md in the repo). Repo: https://github.com/JishnuMukh/IS117-brand-studio. Open peer feedback issues: link them here. Change note: none yet; will revise after classmate feedback.
+
+## Plan
+
+**Status: Plan, 2026-12-04. The checkout and saved order are planned, not built.**
+
+Repository: https://github.com/JishnuMukh/IS117-brand-studio. Prototype: the storefront in [public/index.html](../public/index.html), with size choice and a temporary demo bag. A GitHub Pages site is not published yet.
+
+### Shopper, promise and look (from the research above)
+
+- **Shopper:** someone who wears tees constantly: hot-Sunday errands, lounging, long flights, relaxed brunch. This is an assumption, not customer research.
+- **Their concern:** they cannot feel the fabric online, so they are unsure it will stay comfortable.
+- **Promise:** "Staple Cut is designed to be your no-thought daily uniform, with a focus on fit and comfort."
+- **Look:** modernist grid, neutral colors with cobalt accents, one-color S/C logo. Everyperson voice: candid, warm, assured.
+
+### Two designs for the same shopper
+
+Both use the same shirt, the same $28 fictional price, the same look and the same checkout.
+
+| Design                 | Order on the page                                                 | Leads with  | Strength                                 | Risk                               |
+| ---------------------- | ----------------------------------------------------------------- | ----------- | ---------------------------------------- | ---------------------------------- |
+| A: Everyday life first | Promise, "For the days you already have", size and bag, checklist | Unity       | The shopper may recognize their own days | Fabric questions are answered late |
+| B: Facts first         | Promise, free tee checklist, size and bag, everyday situations    | Reciprocity | Answers the fabric concern before buying | More reading before the buy button |
+
+Sketches, top to bottom on a phone:
+
+```text
+A: Everyday life first (chosen)       B: Facts first
+1. Shirt and promise                  1. Shirt and promise
+2. For the days you already have      2. Free tee checklist
+3. Price, sizes, add to bag           3. Price, sizes, add to bag
+4. Free tee checklist                 4. For the days you already have
+5. Bag, total, place demo order       5. Bag, total, place demo order
+```
+
+**Choice and why:** A, everyday life first. It opens with situations the shopper already lives, such as hot-Sunday errands and long flights, so they can picture the shirt in their routine before comparing details. This supports the comfort-first daily uniform promise. The trade-off is that fabric information comes later, so the checklist stays on the same page.
+
+**Change needed at Build:** the current page shows the checklist above the price and sizes, with "For the days you already have" below. Design A moves that section up and the checklist down.
+
+### Honest persuasion
+
+| Principle   | Where it appears                                              | Limit on the claim                                                 |
+| ----------- | ------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Unity       | "For the days you already have", starting with Sunday errands | Shows design intention; heat, breathability and fit are unverified |
+| Reciprocity | Free tee checklist: what to compare before buying any tee     | Does not prove softness, shape retention or that more people buy   |
+
+No invented reviews, sales numbers or scarcity.
+
+### Tools
+
+| Tool              | Strength                                             | Cost                                    |
+| ----------------- | ---------------------------------------------------- | --------------------------------------- |
+| Plain HTML/CSS/JS | The site and its tests already use it; no build step | Screen updates are written by hand      |
+| Next.js           | Reusable components and state                        | Rebuilding a working site; static setup |
+
+**Choice and why:** Plain HTML, CSS and JavaScript. The site already runs on it, so checkout can be added without rebuilding working pages.
+
+Hosting for both: GitHub Pages.
+
+### User stories and checks
+
+| ID  | Story                                                                                                           | Check: action and expected result                                                                                                                           |
+| --- | --------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| S1  | As a daily tee wearer, I want to know what to compare and what is unverified, so I can decide if this suits me. | On a phone, open the checklist. It lists fabric composition and weight first and says Staple Cut's product details are not verified.                        |
+| S2  | As a shopper, I want to choose my size and add the shirt, so my bag has the right one.                          | Add with no size: an error appears, focus moves to the sizes and the bag stays empty. Choose M and add: the bag shows size M, quantity 1.                   |
+| S3  | As a shopper, I want to see the total before ordering, so nothing surprises me.                                 | Add two size M shirts. Checkout shows the item, size, quantity 2 and total $56 before the order button.                                                     |
+| S4  | As a shopper, I want an order reference that stays after reloading, so I can find my order again.               | Place the demo order and note the reference and $56 total. Reload in the same browser: both match. Choose "Clear demo order" and reload: the order is gone. |
+
+A browser test for S2's no-size and add-to-bag behavior already exists in `tests/browser/studio.spec.js`. S1 to S4 still need to be checked by hand.
+
+**Likely mistake:** adding without a size. The message explains it and focus goes to the size choices.
+
+### Saving the demo order
+
+1. On "Place demo order", JavaScript makes an object with a reference (such as `SC-` plus a time-based code), items, sizes, quantities, total and date.
+2. It saves it with `localStorage.setItem("stapleCutOrder", JSON.stringify(order))`.
+3. On page load it reads it with `localStorage.getItem`, parses it and shows the same reference and total.
+4. If the saved value is missing or unreadable, the page shows no order instead of breaking.
+5. "Clear demo order" removes it with `localStorage.removeItem`.
+
+The demo uses fake orders only. After a reload the saved order remains, while a bag that was not ordered is cleared. The order stays only in that browser on that device. This simulates a backend; there is no server or payment.
+
+### Keyboard, phone, privacy and permissions (planned)
+
+- **Keyboard:** using Tab, Shift+Tab, arrow keys, Enter and Space, pick a size, add, order and clear, with visible focus.
+- **Phone:** at about 375px and on a real phone, no sideways scrolling; buttons are easy to tap.
+- **Access:** readable contrast, labeled form fields, image descriptions.
+- **Privacy:** no name, email, address or payment details are asked for or saved. Collecting real customer data would first need research on consent, secure storage and deletion.
+- **Permissions:** the shirt image comes with the course starter repository (MIT License, in `LICENSE`), the logo was added for this project, and the fonts are system fonts.
+
+### One thing to measure (plan only)
+
+- **Measure:** how many visitors who add a shirt reach the demo confirmation.
+- **Tool:** GoatCounter events for "add to bag" and "order confirmed".
+- **Limit:** a count does not show why someone stopped.
+
+### React idea, using my site
+
+- **Component:** a reusable piece, such as one size option repeated for S, M, L and XL.
+- **State:** information that changes, such as the selected size and the bag.
+- **Documentary:** https://www.youtube.com/watch?v=8pDqJVdNa44
+
+> What stood out to me in the React documentary is that React was built because updating a page by hand gets messy fast when data keeps changing: parts of the UI end up out of sync. Instead of manually hunting down elements in the DOM like I did in plain JavaScript on my T-shirt site, React lets you break the page into reusable components and let state drive what shows up on screen.
+
+### Build first, save for later
+
+- **First:** checkout with a total, a saved demo order and "Clear demo order".
+- **Later:** a measurement and fit guide.
+
+### Peer feedback
+
+| Field                                                  | Record                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Reviewer and date                                      | Classmate, 2026-12-04                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Story picked                                           | S4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Their explanation                                      | When I place a demo order, I get an order reference code and my total. If I refresh the page or close and reopen the tab in the same browser, that confirmation shouldn't just vanish—I want to still see the exact same reference number and total so I know my order was saved and can look it up again.                                                                                                                                                                                                                                                                                                           |
+| Their test                                             | 1. Pick a size (like M), add two shirts so the total is $56, and click "Place demo order." Write down the `SC-` reference code and check that the $56 total shows up. 2. Reload the page in the same browser and make sure the exact same `SC-` reference code and $56 total are still on the screen. 3. Click "Clear demo order," reload the page again, and check that the old order is completely gone and the page goes back to normal without any errors. 4. Check it on a phone (or at 375px wide) to make sure the reference code doesn't overflow sideways and the "Clear demo order" button is easy to tap. |
+| My decision (fix, investigate, later, decline) and why | Not yet decided                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Change to this plan (commit)                           | Not yet changed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Retry result                                           | Not yet done                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
