@@ -170,9 +170,31 @@
                 Choose a size before adding the shirt to your demo bag.
               </p>
             </fieldset>
+            <div class="quantity-field">
+              <label for="quantity">Quantity</label>
+              <input
+                id="quantity"
+                name="quantity"
+                type="number"
+                min="1"
+                max="10"
+                step="1"
+                value="1"
+                inputmode="numeric"
+                aria-describedby="quantity-help quantity-error"
+              />
+              <p id="quantity-help" class="field-help">From 1 to 10 shirts.</p>
+              <p id="quantity-error" class="field-error" role="alert" hidden>
+                Enter a whole quantity from 1 to 10.
+              </p>
+            </div>
             <button class="button button-primary add-button" type="submit">
               Add to demo bag <span aria-hidden="true">↗</span>
             </button>
+            <p id="add-message" class="add-message" hidden>
+              <span id="add-message-text"></span>
+              <a href="#demo-bag">View demo bag</a>
+            </p>
           </form>
           <p class="demo-disclaimer">
             A classroom interaction, using fictional product data. No order,

@@ -9,7 +9,13 @@
   const sizes = ["S", "M", "L", "XL"];
   const bag = [];
 
+  const MAX_QUANTITY = 10;
+
   const sizeError = document.querySelector("#size-error");
+  const quantityInput = document.querySelector("#quantity");
+  const quantityError = document.querySelector("#quantity-error");
+  const addMessage = document.querySelector("#add-message");
+  const addMessageText = document.querySelector("#add-message-text");
   const bagCount = document.querySelector("#bag-count");
   const bagStatus = document.querySelector("#bag-status");
   const bagItems = document.querySelector("#bag-items");
@@ -37,6 +43,7 @@
     clearBag.disabled = bag.length === 0;
     placeOrder.disabled = bag.length === 0;
     bagTotal.textContent = `Total: $${bag.length * PRICE} USD`;
+    if (bag.length === 0) addMessage.hidden = true;
     bagItems.replaceChildren();
     countBySize().forEach(({ size, quantity }) => {
       const item = document.createElement("li");
@@ -107,8 +114,19 @@
     historyStatus.textContent = "A saved demo order was found in this browser.";
   };
 
+  const clearFieldErrors = () => {
+    sizeError.hidden = true;
+    quantityError.hidden = true;
+    form.querySelectorAll('input[name="size"]').forEach((input) => {
+      input.removeAttribute("aria-invalid");
+    });
+    quantityInput.removeAttribute("aria-invalid");
+  };
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    clearFieldErrors();
+    addMessage.hidden = true;
     const selected = form.querySelector('input[name="size"]:checked');
     if (!selected || !sizes.includes(selected.value)) {
       sizeError.hidden = false;
@@ -119,18 +137,33 @@
       return;
     }
 
-    sizeError.hidden = true;
-    bag.push(selected.value);
+    const quantity = Number(quantityInput.value);
+    if (
+      quantityInput.value.trim() === "" ||
+      !Number.isInteger(quantity) ||
+      quantity < 1 ||
+      quantity > MAX_QUANTITY
+    ) {
+      quantityError.hidden = false;
+      quantityInput.setAttribute("aria-invalid", "true");
+      quantityInput.focus();
+      return;
+    }
+
+    for (let count = 0; count < quantity; count += 1) bag.push(selected.value);
     renderBag();
+    quantityInput.value = "1";
     const itemWord = bag.length === 1 ? "item" : "items";
-    bagStatus.textContent = `Added a white T-shirt in size ${selected.value}. Your demo bag has ${bag.length} ${itemWord}.`;
+    const shirtWord = quantity === 1 ? "T-shirt" : "T-shirts";
+    bagStatus.textContent = `Added ${quantity} white ${shirtWord} in size ${selected.value}. Your demo bag has ${bag.length} ${itemWord}.`;
+    addMessageText.textContent = `Added ${quantity} in size ${selected.value}. Demo bag: ${bag.length} ${itemWord}, total $${bag.length * PRICE} USD.`;
+    addMessage.hidden = false;
   });
 
-  form.addEventListener("change", () => {
-    sizeError.hidden = true;
-    form.querySelectorAll('input[name="size"]').forEach((input) => {
-      input.removeAttribute("aria-invalid");
-    });
+  form.addEventListener("change", clearFieldErrors);
+  quantityInput.addEventListener("input", () => {
+    quantityError.hidden = true;
+    quantityInput.removeAttribute("aria-invalid");
   });
 
   clearBag.addEventListener("click", () => {
