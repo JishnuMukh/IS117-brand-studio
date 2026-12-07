@@ -682,6 +682,36 @@ legend {
   font-size: 0.69rem;
 }
 
+.bag-total {
+  margin-top: 0.8rem;
+  font-weight: 600;
+}
+
+.bag-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.4rem;
+  margin-top: 1rem;
+}
+
+.bag-actions .button:disabled {
+  opacity: 0.5;
+}
+
+.order-record {
+  margin-top: 1rem;
+}
+
+.order-record dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.buy-details .price-row {
+  margin-top: 0;
+}
+
 .starter-next {
   display: grid;
   grid-template-columns: 1fr 1fr;

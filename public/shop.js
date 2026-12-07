@@ -4,25 +4,107 @@
   const form = document.querySelector("#product-form");
   if (!form) return;
 
+  const PRICE = 28;
+  const STORAGE_KEY = "stapleCutOrder";
+  const sizes = ["S", "M", "L", "XL"];
+  const bag = [];
+
   const sizeError = document.querySelector("#size-error");
   const bagCount = document.querySelector("#bag-count");
   const bagStatus = document.querySelector("#bag-status");
   const bagItems = document.querySelector("#bag-items");
+  const bagTotal = document.querySelector("#bag-total");
   const clearBag = document.querySelector("#clear-bag");
-  const sizes = ["S", "M", "L", "XL"];
-  const bag = [];
+  const placeOrder = document.querySelector("#place-order");
+  const historyStatus = document.querySelector("#history-status");
+  const orderRecord = document.querySelector("#order-record");
+  const orderReference = document.querySelector("#order-reference");
+  const orderItems = document.querySelector("#order-items");
+  const orderTotal = document.querySelector("#order-total");
+  const orderDate = document.querySelector("#order-date");
+  const clearOrder = document.querySelector("#clear-order");
+
+  const countBySize = () =>
+    sizes
+      .map((size) => ({
+        size,
+        quantity: bag.filter((item) => item === size).length,
+      }))
+      .filter((line) => line.quantity > 0);
 
   const renderBag = () => {
     bagCount.textContent = String(bag.length);
     clearBag.disabled = bag.length === 0;
+    placeOrder.disabled = bag.length === 0;
+    bagTotal.textContent = `Total: $${bag.length * PRICE} USD`;
     bagItems.replaceChildren();
-    sizes.forEach((size) => {
-      const quantity = bag.filter((item) => item === size).length;
-      if (!quantity) return;
+    countBySize().forEach(({ size, quantity }) => {
       const item = document.createElement("li");
       item.textContent = `White T-shirt · Size ${size} · Quantity ${quantity}`;
       bagItems.append(item);
     });
+  };
+
+  // A saved order is only trusted if it has the shape this page wrote.
+  const isValidOrder = (order) =>
+    Boolean(order) &&
+    typeof order.reference === "string" &&
+    /^SC-[A-Z0-9]+$/.test(order.reference) &&
+    Number.isInteger(order.total) &&
+    order.total > 0 &&
+    typeof order.placedAt === "string" &&
+    Array.isArray(order.items) &&
+    order.items.length > 0 &&
+    order.items.every(
+      (line) =>
+        sizes.includes(line.size) &&
+        Number.isInteger(line.quantity) &&
+        line.quantity > 0,
+    );
+
+  const readOrder = () => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) return null;
+      const order = JSON.parse(saved);
+      return isValidOrder(order) ? order : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const saveOrder = (order) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(order));
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const removeOrder = () => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Nothing was saved, so there is nothing to remove.
+    }
+  };
+
+  const renderHistory = () => {
+    const order = readOrder();
+    orderRecord.hidden = !order;
+    clearOrder.hidden = !order;
+    if (!order) {
+      historyStatus.textContent = "No saved demo order yet.";
+      return;
+    }
+    orderReference.textContent = order.reference;
+    orderItems.textContent = order.items
+      .map((line) => `${line.quantity} × size ${line.size}`)
+      .join(", ");
+    orderTotal.textContent = `$${order.total} USD`;
+    orderDate.textContent = new Date(order.placedAt).toLocaleString();
+    historyStatus.textContent = "A saved demo order was found in this browser.";
   };
 
   form.addEventListener("submit", (event) => {
@@ -58,4 +140,33 @@
       "Your demo bag is empty. Choose a size to try it again.";
     form.querySelector('input[name="size"]:checked')?.focus();
   });
+
+  placeOrder.addEventListener("click", () => {
+    if (bag.length === 0) return;
+    const order = {
+      reference: `SC-${Date.now().toString(36).toUpperCase()}`,
+      items: countBySize(),
+      total: bag.length * PRICE,
+      placedAt: new Date().toISOString(),
+    };
+    if (!saveOrder(order)) {
+      bagStatus.textContent =
+        "This browser would not save the demo order, so it was not placed. Your bag is unchanged.";
+      return;
+    }
+    bag.length = 0;
+    renderBag();
+    bagStatus.textContent = `Demo order ${order.reference} placed. Total $${order.total} USD. It is saved in the order history below.`;
+    renderHistory();
+    historyStatus.focus();
+  });
+
+  clearOrder.addEventListener("click", () => {
+    removeOrder();
+    renderHistory();
+    historyStatus.focus();
+  });
+
+  renderBag();
+  renderHistory();
 })();
