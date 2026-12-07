@@ -57,7 +57,93 @@ test("keyboard: the skip link reaches main and the size controls work without a 
   await expect(page.locator("#bag-count")).toHaveText("1");
 });
 
-for (const route of ["/", "/styleguide.html", "/studio.html"]) {
+const versions = [
+  ["Version A", "/"],
+  ["Version B", "/version-b.html"],
+];
+
+const addShirt = async (page, size) => {
+  await page.locator(`input[name="size"][value="${size}"]`).check();
+  await page
+    .getByRole("button", { name: "Add to demo bag", exact: true })
+    .click();
+};
+
+for (const [version, route] of versions) {
+  test(`${version}: two size M shirts total $56, and the saved demo order survives a reload`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    await addShirt(page, "M");
+    await addShirt(page, "M");
+    await expect(page.locator("#bag-items")).toContainText(
+      "Size M · Quantity 2",
+    );
+    await expect(page.locator("#bag-total")).toHaveText("Total: $56 USD");
+    await page.getByRole("button", { name: "Place demo order" }).click();
+    const reference = (
+      await page.locator("#order-reference").textContent()
+    ).trim();
+    expect(reference).toMatch(/^SC-[A-Z0-9]+$/);
+    await expect(page.locator("#order-total")).toHaveText("$56 USD");
+    await expect(page.locator("#bag-count")).toHaveText("0");
+    await page.reload();
+    await expect(page.locator("#order-reference")).toHaveText(reference);
+    await expect(page.locator("#order-total")).toHaveText("$56 USD");
+    await expect(page.locator("#order-items")).toHaveText("2 × size M");
+    await page.getByRole("button", { name: "Clear demo order" }).click();
+    await page.reload();
+    await expect(page.locator("#order-record")).toBeHidden();
+    await expect(page.locator("#history-status")).toHaveText(
+      "No saved demo order yet.",
+    );
+  });
+
+  test(`${version} negative: an empty bag cannot place an order`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    await expect(
+      page.getByRole("button", { name: "Place demo order" }),
+    ).toBeDisabled();
+    await expect(page.locator("#bag-total")).toHaveText("Total: $0 USD");
+  });
+
+  test(`${version} negative: unreadable saved data shows no order and no errors`, async ({
+    page,
+  }) => {
+    const failures = [];
+    page.on("pageerror", (error) => failures.push(error.message));
+    await page.addInitScript(() => {
+      localStorage.setItem("stapleCutOrder", "not json{");
+    });
+    await page.goto(route);
+    await expect(page.locator("#order-record")).toBeHidden();
+    await expect(page.locator("#history-status")).toHaveText(
+      "No saved demo order yet.",
+    );
+    expect(failures).toEqual([]);
+  });
+}
+
+test("both versions read the same saved demo order", async ({ page }) => {
+  await page.goto("/");
+  await addShirt(page, "L");
+  await page.getByRole("button", { name: "Place demo order" }).click();
+  const reference = (
+    await page.locator("#order-reference").textContent()
+  ).trim();
+  await page.goto("/version-b.html");
+  await expect(page.locator("#order-reference")).toHaveText(reference);
+  await expect(page.locator("#order-total")).toHaveText("$28 USD");
+});
+
+for (const route of [
+  "/",
+  "/version-b.html",
+  "/styleguide.html",
+  "/studio.html",
+]) {
   test(`page integrity and automated accessibility: ${route}`, async ({
     page,
   }) => {
