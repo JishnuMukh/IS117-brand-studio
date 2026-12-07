@@ -182,3 +182,85 @@ The demo uses fake orders only. After a reload the saved order remains, while a 
 | My decision (fix, investigate, later, decline) and why | Fix: adopt the classmate's phone check, tab reopening and no-errors expectation, because the earlier check did not cover how the confirmation behaves on a small screen or after clearing.                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | Change to this plan (commit)                           | S4 check above now includes those points. No issue. Commit: "Revise S4 check from classmate feedback"                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Retry result                                           | Classmate reread the revised S4 check on 2026-12-04: “Yeah, that matches what I meant, and adding "close and reopen the tab" makes it even better because it tests that the order really stays saved in `localStorage` and not just in memory. It covers the 375px phone view, no sideways overflow on the reference code, tapping "Clear demo order" easily, and reloading to make sure it clears cleanly without errors.” This confirms the wording of the check. The checkout is not built yet, so the test has not been run.                                                                                     |
+
+## Build A/B
+
+**Status: Build A/B, 2026-12-07. Both versions and the demo checkout are built and published on GitHub Pages. The classmate comparison is still waiting.**
+
+### Live versions
+
+- **Version A, everyday life first:** https://jishnumukh.github.io/IS117-brand-studio/
+- **Version B, facts first:** https://jishnumukh.github.io/IS117-brand-studio/version-b.html
+- **Repository:** https://github.com/JishnuMukh/IS117-brand-studio
+- **Source:** [public/index.html](../public/index.html) (A), [public/version-b.html](../public/version-b.html) (B), [public/shop.js](../public/shop.js) and [public/styles.css](../public/styles.css) (shared by both).
+- **Commits:** 6840cf0 "Build A/B storefront with demo checkout and order history", 1061744 "Test both versions and the demo order history", 70d9797 "Fix stylelint order for the disabled button style".
+
+### Setup
+
+1. Clone the repository and run `npm ci`.
+2. Run `npm run dev` and open the printed address to see Version A; Version B is at `/version-b.html`.
+3. Run `npm run check` for formatting, lint, server tests and browser tests.
+4. Publishing: Settings, Pages, Source "GitHub Actions". The "Check and publish" workflow runs the checks and then publishes the `public` folder on each push to `main`.
+
+### What is the same and what differs
+
+|                   | Version A                                                                                                     | Version B                                                                                         |
+| ----------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Same in both      | Shirt, $28 fictional price, promise, look, size choice, checklist text, bag, total, demo order, order history | Same                                                                                              |
+| Order on the page | Promise, "For the days you already have", price and sizes, free tee checklist, bag, order history             | Promise, free tee checklist, price and sizes, "For the days you already have", bag, order history |
+| Leads with        | Unity                                                                                                         | Reciprocity                                                                                       |
+| Code              | `public/index.html`                                                                                           | `public/version-b.html`                                                                           |
+
+The pages share the same code and the same saved order, so this is a combined design comparison (order and emphasis change together), not a test of one change.
+
+### What changed from the Plan, and why
+
+- **Checkout built.** The bag now shows each size, quantity and a total before the order button. "Place demo order" saves one order in `localStorage` under `stapleCutOrder` with a reference starting `SC-`, the items, the total and the time, as planned.
+- **Layout.** Version A moves "For the days you already have" above the price and sizes and the checklist below them. This is the "Change needed at Build" from the Plan. Version B keeps the earlier layout.
+- **Order history.** It shows the most recent saved order: reference, items, total and time, with "Clear demo order". It holds one order, not a list, so a new order replaces the old one.
+- **Quantity.** There is no quantity box. Adding the same size twice makes quantity 2, which is how S3 and S4 are written.
+- **Saving problems.** If the browser refuses to save, the order is not placed and the bag is kept. If the saved value is unreadable, the page shows no order and no error.
+- **Not changed:** the user stories S1 to S4 and their checks.
+
+### Check results: same task in both versions
+
+Task: choose size M, add two shirts, place the demo order, reload, and find the same reference and total in the order history. Run on 2026-12-07 by browser tests (CI on `main`) and by a scripted run on the live pages. I have not yet done the phone and keyboard-only checks by hand.
+
+| Check                                                                                | Version A                                 | Version B                                 |
+| ------------------------------------------------------------------------------------ | ----------------------------------------- | ----------------------------------------- |
+| Choose M, add twice: bag shows "Size M · Quantity 2" and total $56                   | Passed (test and live)                    | Passed (test)                             |
+| No size chosen: message appears, focus moves to the sizes, bag stays empty           | Passed (test and live)                    | Passed (live)                             |
+| Place demo order, then reload: same `SC-` reference, "2 × size M" and $56 in history | Passed (test); live reference SC-MXDJIWDC | Passed (test); live page read SC-MXDJIWDC |
+| Clear demo order and reload: no order, no errors                                     | Passed (test)                             | Passed (test and live)                    |
+| Empty bag: "Place demo order" is disabled                                            | Passed (test)                             | Passed (test)                             |
+| Unreadable saved data: no order and no errors                                        | Passed (test)                             | Passed (test)                             |
+| 375px wide: no sideways scrolling                                                    | Passed (test and screenshot)              | Passed (test and screenshot)              |
+| Automated accessibility scan                                                         | Passed (CI)                               | Passed (CI)                               |
+| Version B reads the order placed in Version A                                        | Passed (live and test)                    |                                           |
+
+A hand check on a real phone and a keyboard-only walk through both versions are still planned.
+
+### Classmate comparison
+
+| Field                                                  | Record                                                                                                            |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| Reviewer and date                                      | Waiting                                                                                                           |
+| Request                                                | A classmate tries to buy the same shirt in Version A and in Version B with no coaching and says what they notice. |
+| Where they hesitated                                   | Waiting                                                                                                           |
+| Which version they found easier                        | Waiting                                                                                                           |
+| My decision (fix, investigate, later, decline) and why | Waiting for their result                                                                                          |
+| Change to this plan (commit)                           | Waiting                                                                                                           |
+| Retry result                                           | Waiting                                                                                                           |
+
+If the classmate does not reply, I will record the request and contact Professor Williams. There are no open GitHub review issues for Build; the only issue in the repository is the closed BRAND-001.
+
+### Provisional choice
+
+**Version A.** It opens with situations the shopper already lives, which supports the daily uniform promise, and the checklist is still on the same page. The risk from the Plan remains: fabric information comes later. I would switch to Version B if the classmate cannot find the checklist or hesitates before choosing a size in A.
+
+### Known limits
+
+- Fake store: no payment, no server, no email, and fictional product data.
+- A saved order stays in that browser on this site. It is gone on another device or after the site data is cleared.
+- Quantity comes from adding the same size repeatedly, and the history holds only the latest order.
+- Fabric, fit and comfort claims are design intentions and are not verified.
