@@ -270,3 +270,57 @@ The classmate replied to the retry, so there is no need to contact Professor Wil
 - A saved order stays in that browser on this site. It is gone on another device or after the site data is cleared.
 - Quantity is 1 to 10 per add, and the history holds only the latest order.
 - Fabric, fit and comfort claims are design intentions and are not verified.
+
+## Improve
+
+**Status: Improve, 2026-12-07. I chose Version B to launch. One fix is built, tested and published: the shopper can remove one shirt at a time from the demo bag. The classmate retry of this fix is waiting.**
+
+Both live versions, the repository, the setup and the earlier checks are in [Build A/B](#build-ab) above. This section adds only what changed since.
+
+### Version I would launch
+
+**Version B (facts first).** The reasons are in [Final choice](#final-choice): the classmate found B easier in both rounds because the price, sizes, quantity, add button and checklist are on the first screen. The home page still shows Version A. Both versions stay at their links: A https://jishnumukh.github.io/IS117-brand-studio/ and B https://jishnumukh.github.io/IS117-brand-studio/version-b.html.
+
+### What the classmate saw
+
+- **First try (2026-12-07):** the reviewer had to guess how to add two shirts and could not see the bag change from the button. The full report is in [Classmate comparison](#classmate-comparison).
+- **After my first fix (2026-12-07):** the reviewer bought 2 × size M in both versions and placed both orders at $56 USD (`SC-MXDW76LL` in A, `SC-MXDW7L4P` in B). They said it was much clearer, and named what was left: "you still can't adjust quantity inside `#demo-bag` once added—only `Empty demo bag`".
+- **Not yet covered:** neither report says the reviewer reloaded the page and found the same order, so the retry below asks for that.
+
+There is no GitHub issue for this feedback: it reached me as messages from the reviewer, which I pasted into the record. I did not open an issue, so the commits below do not link one.
+
+### Decisions on what was left
+
+- **Fix: remove one shirt at a time inside the bag.** Each line in the bag now has a "Remove one" button. It is the one thing the reviewer still could not do, and a shopper who adds a wrong size otherwise has to empty the whole bag. I chose a remove button over a quantity box in the bag because it needs one control and keeps the total and the saved order simple.
+- **Decline: moving Version A's form up.** I am launching B, which already has the buy controls first, so changing A would not help the shopper.
+- **Investigate: the "fake details" note under "Place demo order".** It sent the reviewer looking for input fields in the first round. They did not mention it again, so I am leaving it and will reword it if the retry brings it up.
+- **Later: fit guide, shipping and returns, and a color choice.** Unchanged from the first decision: the Plan puts the fit guide later, a fictional store has no real policies to state, and the concept is one white shirt.
+
+### The fix
+
+- **Behavior:** "Remove one" on a bag line takes off one shirt of that size. The bag, the item count and the total update, a message says what was removed, and the "Added…" message next to the button is hidden so it does not show a stale total. Focus moves to the next "Remove one" button, or to the sizes when the bag is empty, and the order button is disabled when the bag is empty. Removing the last shirt of a size removes that line.
+- **Commits:** 2a8d627 "Let the shopper remove one shirt at a time from the demo bag" (`public/shop.js` and `public/styles.css`), edbdec4 "Test removing one shirt from the bag in both versions", 081bf8d "Format the research record for Prettier". Both versions use the same `public/shop.js`, so the fix is in both.
+
+### Checks after the fix
+
+Run on 2026-12-07 by the browser tests in the "Check and publish" workflow on `main` (the run for commit 081bf8d passed format, lint, server tests, browser tests and the accessibility scan, and published), and by a scripted run on the live Version B page.
+
+| Check                                                                                                                                                                           | Version A     | Version B              |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | ---------------------- |
+| Add two M and one L ($84), remove one M: bag shows "Size M · Quantity 1" and total $56, message says one was removed                                                            | Passed (test) | Passed (test and live) |
+| Remove the L and the last M: bag empty, total $0, order button disabled, focus on the sizes                                                                                     | Passed (test) | Passed (test)          |
+| Add two M, remove one, place the order, reload: the same `SC-` reference, "1 × size M" and $28                                                                                  | Passed (test) | Passed (test)          |
+| Live run: two M and one L, remove one M, place order: reference and total match the bag (`SC-MXDX3YD1`, "1 × size M, 1 × size L", $56 USD)                                      |               | Passed (live)          |
+| Earlier checks (add twice, quantity limits, order survives a reload, clear order, empty bag, unreadable saved data, 375 px wide with no sideways scrolling, accessibility scan) | Passed (CI)   | Passed (CI)            |
+
+I have not yet checked the phone layout of the new button by hand on a real phone. The 375 px browser test passes in both versions.
+
+### Retry
+
+**Waiting.** I will ask the same reviewer to repeat the task on the live pages without help: explain the offer in one sentence, choose size M and quantity 2, add a third shirt in size L by mistake and remove it with "Remove one", place the demo order, reload the page and find the same reference and total. If they do not reply I will record my request here and contact Professor Williams.
+
+| Field                               | Record  |
+| ----------------------------------- | ------- |
+| Request sent                        | Waiting |
+| Retry result                        | Waiting |
+| What I will change if they hesitate | Waiting |
