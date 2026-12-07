@@ -101,6 +101,57 @@ for (const [version, route] of versions) {
     );
   });
 
+  test(`${version}: a shopper can remove one shirt at a time and the total follows`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    await addShirt(page, "M");
+    await addShirt(page, "M");
+    await addShirt(page, "L");
+    await expect(page.locator("#bag-total")).toHaveText("Total: $84 USD");
+    await page
+      .getByRole("button", { name: "Remove one size M T-shirt" })
+      .click();
+    await expect(page.locator("#bag-items")).toContainText(
+      "Size M · Quantity 1",
+    );
+    await expect(page.locator("#bag-count")).toHaveText("2");
+    await expect(page.locator("#bag-total")).toHaveText("Total: $56 USD");
+    await expect(page.locator("#bag-status")).toContainText("Removed one");
+    await page
+      .getByRole("button", { name: "Remove one size L T-shirt" })
+      .click();
+    await expect(page.locator("#bag-items")).not.toContainText("Size L");
+    await page
+      .getByRole("button", { name: "Remove one size M T-shirt" })
+      .click();
+    await expect(page.locator("#bag-count")).toHaveText("0");
+    await expect(page.locator("#bag-total")).toHaveText("Total: $0 USD");
+    await expect(
+      page.getByRole("button", { name: "Place demo order" }),
+    ).toBeDisabled();
+    await expect(page.locator('input[name="size"]').first()).toBeFocused();
+  });
+
+  test(`${version}: the saved order matches the bag after one shirt is removed`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    await addShirt(page, "M");
+    await addShirt(page, "M");
+    await page
+      .getByRole("button", { name: "Remove one size M T-shirt" })
+      .click();
+    await page.getByRole("button", { name: "Place demo order" }).click();
+    const reference = (
+      await page.locator("#order-reference").textContent()
+    ).trim();
+    await page.reload();
+    await expect(page.locator("#order-reference")).toHaveText(reference);
+    await expect(page.locator("#order-total")).toHaveText("$28 USD");
+    await expect(page.locator("#order-items")).toHaveText("1 × size M");
+  });
+
   test(`${version} negative: an empty bag cannot place an order`, async ({
     page,
   }) => {
