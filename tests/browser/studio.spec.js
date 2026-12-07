@@ -50,6 +50,8 @@ test("keyboard: the skip link reaches main and the size controls work without a 
   await page.keyboard.press("ArrowRight");
   await expect(page.locator('input[name="size"][value="M"]')).toBeChecked();
   await page.keyboard.press("Tab");
+  await expect(page.locator("#quantity")).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(
     page.getByRole("button", { name: "Add to demo bag", exact: true }),
   ).toBeFocused();
@@ -123,6 +125,43 @@ for (const [version, route] of versions) {
       "No saved demo order yet.",
     );
     expect(failures).toEqual([]);
+  });
+}
+
+for (const [version, route] of versions) {
+  test(`${version}: a quantity of 2 is added in one step and a message appears next to the button`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    await page.locator('input[name="size"][value="M"]').check();
+    await page.locator("#quantity").fill("2");
+    await page
+      .getByRole("button", { name: "Add to demo bag", exact: true })
+      .click();
+    await expect(page.locator("#add-message")).toBeVisible();
+    await expect(page.locator("#add-message-text")).toHaveText(
+      "Added 2 in size M. Demo bag: 2 items, total $56 USD.",
+    );
+    await expect(page.locator("#bag-count")).toHaveText("2");
+    await expect(page.locator("#bag-total")).toHaveText("Total: $56 USD");
+    await expect(page.locator("#quantity")).toHaveValue("1");
+  });
+
+  test(`${version} negative: a quantity of 0, 11 or nothing is refused and the bag stays empty`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    await page.locator('input[name="size"][value="M"]').check();
+    for (const bad of ["0", "11", ""]) {
+      await page.locator("#quantity").fill(bad);
+      await page
+        .getByRole("button", { name: "Add to demo bag", exact: true })
+        .click();
+      await expect(page.locator("#quantity-error")).toBeVisible();
+      await expect(page.locator("#quantity")).toBeFocused();
+      await expect(page.locator("#bag-count")).toHaveText("0");
+      await expect(page.locator("#add-message")).toBeHidden();
+    }
   });
 }
 
