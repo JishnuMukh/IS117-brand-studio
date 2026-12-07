@@ -47,7 +47,15 @@
     bagItems.replaceChildren();
     countBySize().forEach(({ size, quantity }) => {
       const item = document.createElement("li");
-      item.textContent = `White T-shirt · Size ${size} · Quantity ${quantity}`;
+      const label = document.createElement("span");
+      label.textContent = `White T-shirt · Size ${size} · Quantity ${quantity}`;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "text-button";
+      remove.dataset.size = size;
+      remove.textContent = "Remove one";
+      remove.setAttribute("aria-label", `Remove one size ${size} T-shirt`);
+      item.append(label, remove);
       bagItems.append(item);
     });
   };
@@ -164,6 +172,24 @@
   quantityInput.addEventListener("input", () => {
     quantityError.hidden = true;
     quantityInput.removeAttribute("aria-invalid");
+  });
+
+  bagItems.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-size]");
+    if (!button) return;
+    const size = button.dataset.size;
+    const index = bag.lastIndexOf(size);
+    if (index === -1) return;
+    bag.splice(index, 1);
+    addMessage.hidden = true;
+    renderBag();
+    const itemWord = bag.length === 1 ? "item" : "items";
+    bagStatus.textContent = `Removed one white T-shirt in size ${size}. Your demo bag has ${bag.length} ${itemWord}.`;
+    const next =
+      bagItems.querySelector(`button[data-size="${size}"]`) ??
+      bagItems.querySelector("button") ??
+      form.querySelector('input[name="size"]');
+    next.focus();
   });
 
   clearBag.addEventListener("click", () => {
