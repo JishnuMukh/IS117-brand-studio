@@ -564,6 +564,10 @@ legend {
     color 150ms ease;
 }
 
+.button:disabled {
+  opacity: 0.5;
+}
+
 .button > span[aria-hidden] {
   font-size: 1.25rem;
   line-height: 1;
@@ -693,10 +697,6 @@ legend {
   align-items: center;
   gap: 0.4rem 1.4rem;
   margin-top: 1rem;
-}
-
-.bag-actions .button:disabled {
-  opacity: 0.5;
 }
 
 .order-record {
