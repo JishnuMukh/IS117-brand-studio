@@ -690,13 +690,13 @@ legend {
   margin-top: 1.4rem;
 }
 
-.quantity-field label {
+.quantity-label {
   display: block;
   font-size: 0.83rem;
   font-weight: 600;
 }
 
-.quantity-field input {
+.quantity-input {
   width: 6rem;
   min-height: 3.2rem;
   margin-top: 0.5rem;
@@ -707,7 +707,7 @@ legend {
   font: inherit;
 }
 
-.quantity-field input[aria-invalid="true"] {
+.quantity-input[aria-invalid="true"] {
   border-color: var(--color-danger);
 }
 
