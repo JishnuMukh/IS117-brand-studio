@@ -273,7 +273,7 @@ The classmate replied to the retry, so there is no need to contact Professor Wil
 
 ## Improve
 
-**Status: Improve, 2026-12-07. I chose Version B to launch. One fix is built, tested and published: the shopper can remove one shirt at a time from the demo bag. The classmate retry of this fix is waiting.**
+**Status: Improve, 2026-12-07. I chose Version B to launch. One fix is built, tested and published: the shopper can remove one shirt at a time from the demo bag. The classmate retried it on 2026-12-07 and it worked. Their two leftovers are handled below.**
 
 Both live versions, the repository, the setup and the earlier checks are in [Build A/B](#build-ab) above. This section adds only what changed since.
 
@@ -293,7 +293,7 @@ There is no GitHub issue for this feedback: it reached me as messages from the r
 
 - **Fix: remove one shirt at a time inside the bag.** Each line in the bag now has a "Remove one" button. It is the one thing the reviewer still could not do, and a shopper who adds a wrong size otherwise has to empty the whole bag. I chose a remove button over a quantity box in the bag because it needs one control and keeps the total and the saved order simple.
 - **Decline: moving Version A's form up.** I am launching B, which already has the buy controls first, so changing A would not help the shopper.
-- **Investigate: the "fake details" note under "Place demo order".** It sent the reviewer looking for input fields in the first round. They did not mention it again, so I am leaving it and will reword it if the retry brings it up.
+- **Fix (after the retry): the "fake details" note under the bag.** It sent the reviewer looking for input fields in the first round, and on the retry they said it still says "Use fake details only..." although there is no details form. I had said I would reword it if the retry brought it up again, so it now reads "No details are needed." I also added a "Go to demo order history" link in the same note, because the reviewer had to scroll to find the saved order after reloading. Both versions share the change (commits below).
 - **Later: fit guide, shipping and returns, and a color choice.** Unchanged from the first decision: the Plan puts the fit guide later, a fictional store has no real policies to state, and the concept is one white shirt.
 
 ### The fix
@@ -317,10 +317,21 @@ I have not yet checked the phone layout of the new button by hand on a real phon
 
 ### Retry
 
-**Waiting.** I will ask the same reviewer to repeat the task on the live pages without help: explain the offer in one sentence, choose size M and quantity 2, add a third shirt in size L by mistake and remove it with "Remove one", place the demo order, reload the page and find the same reference and total. If they do not reply I will record my request here and contact Professor Williams.
+| Field                | Record                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Request sent         | 2026-12-07, to the same classmate as before, asking them to repeat the task on Version B without help                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Reviewer and date    | Classmate, 2026-12-07 (reported to me by the reviewer; pasted as sent)                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Retry result         | **It worked, with no coaching.** They explained the offer in one sentence, chose M and quantity 2, saw "Added 2 in size M. Demo bag: 2 items, total $56 USD. View demo bag", added one L by mistake (3 items, $84 USD), and clicked Remove one on the L row. They saw "Removed one white T-shirt in size L. Your demo bag has 2 items." and the total back at $56 USD. They placed the order (`SC-MXDXFLHU`, $56 USD), reloaded, and found the same reference and total in the order history ("2 × size M", placed 12/7/2026, 6:54:02 PM). |
+| Was it clearer?      | "Much clearer than last time: The new per-item Remove one button fixed the main remaining bag friction—fixing a mistake now takes one click with clear confirmation instead of wiping the whole bag with Empty demo bag." They found nothing slow.                                                                                                                                                                                                                                                                                         |
+| What was still rough | (1) "After reloading, there is no top jump link to Demo order history," so they scrolled past the hero, the cards and the empty bag to check the saved order. (2) The note under the bag still said "Use fake details only..." although there is no details form.                                                                                                                                                                                                                                                                          |
+| My decision on those | Fix both now, in both versions: reworded note and a "Go to demo order history" link (see Decisions above). Not retried by the reviewer yet: these two small changes came after their retry, and I will ask them to look at them if they are willing.                                                                                                                                                                                                                                                                                       |
 
-| Field                               | Record  |
-| ----------------------------------- | ------- |
-| Request sent                        | Waiting |
-| Retry result                        | Waiting |
-| What I will change if they hesitate | Waiting |
+The reviewer's full report is not repeated here. The text above quotes it and the saved reference matches the one they reported.
+
+### Fix made after the retry
+
+Commits: 61f9881 "Reword the bag note and link to the order history" (`public/index.html` and `public/version-b.html`) and "Test the order history link in both versions". The test clicks "Go to demo order history" and checks that the history section is in view, in both versions. The "Check and publish" run for these commits passed format, lint, server tests, browser tests and the accessibility scan, and published. The earlier checks are unchanged.
+
+| Check                                               | Version A   | Version B   |
+| --------------------------------------------------- | ----------- | ----------- |
+| "Go to demo order history" jumps to the saved order | Passed (CI) | Passed (CI) |
