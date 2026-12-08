@@ -152,6 +152,15 @@ for (const [version, route] of versions) {
     await expect(page.locator("#order-items")).toHaveText("1 × size M");
   });
 
+  test(`${version}: a link in the bag section jumps to the order history`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    await page.getByRole("link", { name: "Go to demo order history" }).click();
+    await expect(page).toHaveURL(/#order-history$/);
+    await expect(page.locator("#order-history")).toBeInViewport();
+  });
+
   test(`${version} negative: an empty bag cannot place an order`, async ({
     page,
   }) => {
