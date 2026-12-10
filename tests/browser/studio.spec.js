@@ -94,6 +94,17 @@ for (const [version, route] of versions) {
     await expect(page.locator("#order-total")).toHaveText("$56 USD");
     await expect(page.locator("#order-items")).toHaveText("2 × size M");
     await page.getByRole("button", { name: "Clear demo order" }).click();
+    await expect(page.locator("#clear-confirm")).toBeVisible();
+    await page.getByRole("button", { name: "Cancel" }).click();
+    await expect(page.locator("#clear-confirm")).toBeHidden();
+    await expect(page.locator("#history-status")).toContainText(
+      "Deletion cancelled",
+    );
+    await page.reload();
+    await expect(page.locator("#order-reference")).toHaveText(reference);
+    await expect(page.locator("#order-total")).toHaveText("$56 USD");
+    await page.getByRole("button", { name: "Clear demo order" }).click();
+    await page.getByRole("button", { name: "Delete order" }).click();
     await page.reload();
     await expect(page.locator("#order-record")).toBeHidden();
     await expect(page.locator("#history-status")).toHaveText(
@@ -185,6 +196,31 @@ for (const [version, route] of versions) {
       "No saved demo order yet.",
     );
     expect(failures).toEqual([]);
+  });
+}
+
+for (const [version, route] of versions) {
+  test(`${version}: the size note says there are no real measurements and the history says only the latest order is kept`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    await expect(page.locator("#size-help")).toContainText(
+      "no real garment measurements are provided",
+    );
+    await expect(page.locator("#history-title")).toBeVisible();
+    await expect(
+      page.getByText("Only the latest demo order is kept", { exact: false }),
+    ).toBeVisible();
+    await addShirt(page, "M");
+    await page.getByRole("button", { name: "Place demo order" }).click();
+    const first = (await page.locator("#order-reference").textContent()).trim();
+    await page.waitForTimeout(5);
+    await addShirt(page, "L");
+    await page.getByRole("button", { name: "Place demo order" }).click();
+    await expect(page.locator("#order-items")).toHaveText("1 × size L");
+    expect(
+      (await page.locator("#order-reference").textContent()).trim(),
+    ).not.toBe(first);
   });
 }
 
