@@ -360,3 +360,9 @@ Added on 2026-12-09. This is a new section; the sections above are unchanged. On
 | [#6](https://github.com/JishnuMukh/IS117-brand-studio/issues/6) Add confirmation before clearing a saved demo order                    | "Clear demo order" removed the saved order immediately, with no way back.                             | It now asks "Delete this saved demo order? This cannot be undone. Nothing was charged." with Delete order and Cancel. Cancel keeps the order and says so.                                                    | The existing clear-order test was extended in both versions: cancel, reload and the same reference and total are still there; then delete, reload and it stays deleted. These are the reviewer's own retry steps. |
 
 Not yet retried by the reviewer: these three changes came after the issues, and the checks above are my automated browser tests, not a person trying them. The same teammate also reported, on issue #2 of the portfolio repository, that he retried the "Remove one" button and that it worked. I did not watch that retry; it is his report.
+
+## Later change: phone check
+
+Added on 2026-12-10. This is a new section; the sections above are unchanged, including the lines that say a hand check on a real phone was still planned.
+
+I tried both versions of the store by hand on an iPhone in Safari, about four days before 2026-12-10. Nothing broke. This is my own report of a hand check, not an automated test result. The pages have changed since then (the trouser preview, the size note, the latest-order note, the delete confirmation and the Remove one button), and I have not rechecked those newest changes on the phone. I have not recorded a keyboard-only hand check of either version.
