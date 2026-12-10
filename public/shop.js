@@ -29,6 +29,9 @@
   const orderTotal = document.querySelector("#order-total");
   const orderDate = document.querySelector("#order-date");
   const clearOrder = document.querySelector("#clear-order");
+  const clearConfirm = document.querySelector("#clear-confirm");
+  const clearConfirmYes = document.querySelector("#clear-confirm-yes");
+  const clearConfirmNo = document.querySelector("#clear-confirm-no");
 
   const countBySize = () =>
     sizes
@@ -109,6 +112,7 @@
     const order = readOrder();
     orderRecord.hidden = !order;
     clearOrder.hidden = !order;
+    clearConfirm.hidden = true;
     if (!order) {
       historyStatus.textContent = "No saved demo order yet.";
       return;
@@ -221,6 +225,20 @@
   });
 
   clearOrder.addEventListener("click", () => {
+    clearOrder.hidden = true;
+    clearConfirm.hidden = false;
+    clearConfirmNo.focus();
+  });
+
+  clearConfirmNo.addEventListener("click", () => {
+    clearConfirm.hidden = true;
+    clearOrder.hidden = false;
+    historyStatus.textContent =
+      "Deletion cancelled. The saved demo order was kept.";
+    clearOrder.focus();
+  });
+
+  clearConfirmYes.addEventListener("click", () => {
     removeOrder();
     renderHistory();
     historyStatus.focus();

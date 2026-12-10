@@ -172,7 +172,8 @@
             <fieldset aria-describedby="size-help size-error">
               <legend>Choose a size</legend>
               <p id="size-help" class="field-help">
-                Demo sizes: S, M, L, and XL.
+                Demo sizes: S, M, L, and XL. These are demo choices only; no
+                real garment measurements are provided.
               </p>
               <div class="size-options">
                 <label class="size-option"
@@ -371,10 +372,33 @@
           <button id="clear-order" class="text-button" type="button" hidden>
             Clear demo order
           </button>
+          <div
+            id="clear-confirm"
+            class="clear-confirm"
+            role="group"
+            aria-labelledby="clear-confirm-text"
+            hidden
+          >
+            <p id="clear-confirm-text">
+              Delete this saved demo order? This cannot be undone. Nothing was
+              charged.
+            </p>
+            <button
+              id="clear-confirm-yes"
+              class="button button-secondary"
+              type="button"
+            >
+              Delete order
+            </button>
+            <button id="clear-confirm-no" class="text-button" type="button">
+              Cancel
+            </button>
+          </div>
           <p class="field-help">
-            A demo order stays in this browser on this site. It will not appear
-            on another device or after the site data is cleared, and both
-            versions of the store read the same saved order.
+            Only the latest demo order is kept: placing a new order replaces the
+            previous one. A demo order stays in this browser on this site. It
+            will not appear on another device or after the site data is cleared,
+            and both versions of the store read the same saved order.
           </p>
         </div>
       </section>
