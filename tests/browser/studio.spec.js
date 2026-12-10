@@ -189,6 +189,54 @@ for (const [version, route] of versions) {
 }
 
 for (const [version, route] of versions) {
+  test(`${version}: the optional trouser preview shows the chosen color and never changes the bag`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    const preview = page.locator("#trouser-preview");
+    await expect(preview).toBeHidden();
+    await expect(
+      page.locator('input[name="trousers"][value="none"]'),
+    ).toBeChecked();
+
+    await page.locator('input[name="trousers"][value="navy"]').check();
+    await expect(preview).toBeVisible();
+    await expect(page.locator("#trouser-caption")).toContainText(
+      "navy trousers",
+    );
+    await expect(page.locator("#trouser-caption")).toContainText(
+      "just the T-shirt goes in your demo bag",
+    );
+    await expect(preview.locator(".trouser-shape")).toHaveCSS(
+      "fill",
+      "rgb(31, 48, 87)",
+    );
+    await expect(preview.locator(".trouser-tee")).toHaveCSS(
+      "fill",
+      "rgb(255, 255, 255)",
+    );
+
+    await page.locator('input[name="trousers"][value="black"]').check();
+    await expect(page.locator("#trouser-caption")).toContainText(
+      "black trousers",
+    );
+    await expect(preview.locator(".trouser-shape")).toHaveCSS(
+      "fill",
+      "rgb(27, 29, 28)",
+    );
+
+    await addShirt(page, "M");
+    await expect(page.locator("#bag-items")).toHaveText(
+      /White T-shirt · Size M · Quantity 1/,
+    );
+    await expect(page.locator("#bag-items")).not.toContainText(/trouser/i);
+    await expect(page.locator("#bag-total")).toHaveText("Total: $28 USD");
+
+    await page.locator('input[name="trousers"][value="none"]').check();
+    await expect(preview).toBeHidden();
+    await expect(page.locator("#trouser-caption")).toBeEmpty();
+  });
+
   test(`${version}: a quantity of 2 is added in one step and a message appears next to the button`, async ({
     page,
   }) => {
