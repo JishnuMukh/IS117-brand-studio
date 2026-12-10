@@ -70,6 +70,56 @@
             <span>A familiar shape. A considered daily uniform.</span
             ><span aria-hidden="true">↙</span>
           </div>
+          <fieldset class="trouser-field" aria-describedby="trouser-help">
+            <legend>Preview with trousers (optional)</legend>
+            <p id="trouser-help" class="field-help">
+              A styling idea only. Trousers are not sold here and are not added
+              to your demo bag.
+            </p>
+            <div class="size-options trouser-options">
+              <label class="size-option"
+                ><input
+                  type="radio"
+                  name="trousers"
+                  value="none"
+                  checked
+                /><span>None</span></label
+              >
+              <label class="size-option"
+                ><input type="radio" name="trousers" value="navy" /><span
+                  >Navy</span
+                ></label
+              >
+              <label class="size-option"
+                ><input type="radio" name="trousers" value="black" /><span
+                  >Black</span
+                ></label
+              >
+            </div>
+            <figure
+              id="trouser-preview"
+              class="trouser-preview"
+              data-trouser="none"
+              hidden
+            >
+              <svg
+                viewBox="0 0 240 300"
+                width="240"
+                height="300"
+                aria-hidden="true"
+              >
+                <path
+                  class="trouser-shape"
+                  d="M60 138H180L186 292H126L120 195L114 292H54Z"
+                />
+                <path
+                  class="trouser-tee"
+                  d="M80 20 50 35 20 70 42 90 58 78V152H182V78L198 90 220 70 190 35 160 20Q120 45 80 20Z"
+                />
+              </svg>
+              <figcaption id="trouser-caption" class="field-help"></figcaption>
+            </figure>
+          </fieldset>
         </div>
         <div class="product-information">
           <p class="eyebrow">

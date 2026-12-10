@@ -226,6 +226,22 @@
     historyStatus.focus();
   });
 
+  // Optional styling preview. It never touches the bag, the price or the order.
+  const trouserPreview = document.querySelector("#trouser-preview");
+  const trouserCaption = document.querySelector("#trouser-caption");
+  const trouserNames = { navy: "navy", black: "black" };
+  document.querySelectorAll('input[name="trousers"]').forEach((input) => {
+    input.addEventListener("change", () => {
+      if (!trouserPreview || !input.checked) return;
+      const name = trouserNames[input.value];
+      trouserPreview.hidden = !name;
+      trouserPreview.dataset.trouser = name ? input.value : "none";
+      trouserCaption.textContent = name
+        ? `White T-shirt shown with ${name} trousers. A styling idea only: just the T-shirt goes in your demo bag.`
+        : "";
+    });
+  });
+
   renderBag();
   renderHistory();
 })();
