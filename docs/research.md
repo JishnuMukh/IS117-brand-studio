@@ -335,3 +335,16 @@ Commits: 61f9881 "Reword the bag note and link to the order history" (`public/in
 | Check                                               | Version A   | Version B   |
 | --------------------------------------------------- | ----------- | ----------- |
 | "Go to demo order history" jumps to the saved order | Passed (CI) | Passed (CI) |
+
+## Later change: trouser preview
+
+Added on 2026-12-09, after the Improve round, to both versions. This is a new section; the Plan, Build A/B and Improve sections above are unchanged.
+
+| Field               | Record                                                                                                                                                                                                                                                      |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Decision            | I decided to add an optional trouser preview because it is important for customers.                                                                                                                                                                         |
+| Where it is         | Under the shirt picture, in both Version A and Version B: "Preview with trousers (optional)" with the choices None, Navy and Black. None is selected when the page loads and shows nothing extra.                                                           |
+| What it does        | Choosing Navy or Black shows a small picture of the white tee with trousers in that color, and a caption naming the color. Choosing None hides it again.                                                                                                    |
+| What it does not do | It does not touch the bag, the $28 price, the total or the saved demo order. Trousers are not sold, and the caption and the help text say that only the T-shirt goes in the demo bag. The code is a separate block at the end of `shop.js`.                 |
+| Checks              | A browser test in both versions: the preview is hidden at first, shows navy and black trousers with the matching caption, a size M tee added with trousers chosen gives "Size M · Quantity 1" and $28 with no trousers in the bag, and None hides it again. |
+| Not yet checked     | No reviewer has used the preview yet, so it has no customer feedback.                                                                                                                                                                                       |
