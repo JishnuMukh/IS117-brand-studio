@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 test("negative: choosing no size explains the problem and keeps the bag empty", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/tee.html");
   await page
     .getByRole("button", { name: "Add to demo bag", exact: true })
     .click();
@@ -16,7 +16,7 @@ test("negative: choosing no size explains the problem and keeps the bag empty", 
 test("positive: a shopper can choose sizes, add items, and empty the demo bag", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/tee.html");
   await page.locator('input[name="size"][value="M"]').check();
   await page
     .getByRole("button", { name: "Add to demo bag", exact: true })
@@ -40,7 +40,7 @@ test("positive: a shopper can choose sizes, add items, and empty the demo bag", 
 test("keyboard: the skip link reaches main and the size controls work without a mouse", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/tee.html");
   await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: /skip/i });
   await expect(skip).toBeFocused();
@@ -61,7 +61,7 @@ test("keyboard: the skip link reaches main and the size controls work without a 
 });
 
 const versions = [
-  ["Version A", "/"],
+  ["Version A", "/tee.html"],
   ["Version B", "/version-b.html"],
 ];
 
@@ -220,13 +220,20 @@ for (const [version, route] of versions) {
 }
 
 for (const [version, route] of versions) {
-  test(`${version}: the size note says there are no real measurements and the history says only the latest order is kept`, async ({
+  test(`${version}: the size note links to a size guide table and the history says only the latest order is kept`, async ({
     page,
   }) => {
     await page.goto(route);
-    await expect(page.locator("#size-help")).toContainText(
-      "no real garment measurements are provided",
-    );
+    await expect(page.locator("#size-help")).toContainText("Regular fit");
+    await page
+      .locator("#size-help")
+      .getByRole("link", { name: "Size guide" })
+      .click();
+    await page.locator("#size-guide summary").click();
+    await expect(
+      page.getByRole("table", { name: "Size guide in inches" }),
+    ).toBeVisible();
+    await expect(page.getByRole("row", { name: /^M 39–41/ })).toBeVisible();
     await addShirt(page, "M");
     await openBag(page);
     await expect(page.locator("#history-title")).toBeVisible();
@@ -316,7 +323,7 @@ for (const [version, route] of versions) {
     await page.goto(route);
     const main = page.locator(".gallery-main img");
     const thumbs = page.locator(".gallery-thumb");
-    await expect(thumbs).toHaveCount(4);
+    await expect(thumbs).toHaveCount(6);
     await expect(thumbs.first()).toHaveAttribute("aria-pressed", "true");
     const firstAlt = await main.getAttribute("alt");
     await thumbs.nth(2).click();
@@ -327,8 +334,11 @@ for (const [version, route] of versions) {
       .poll(() => main.evaluate((image) => image.naturalWidth))
       .toBeGreaterThan(0);
     await thumbs.nth(1).click();
-    await expect(main).toHaveAttribute("src", "assets/white-shirt.svg");
-    await expect(main).not.toHaveAttribute("srcset", /.+/);
+    await expect(main).toHaveAttribute(
+      "src",
+      "assets/photos/tee-front-1200.jpg",
+    );
+    await expect(main).toHaveAttribute("alt", /front view/);
   });
 }
 
@@ -362,7 +372,8 @@ for (const [version, route] of versions) {
     const nav = page.getByRole("navigation", { name: "Main navigation" });
     await expect(nav.getByRole("link")).toHaveText([
       "Shop",
-      "See it worn",
+      "The White Tee",
+      "Lookbook",
       "Questions",
     ]);
     const bar = page.getByLabel("Concept information");
@@ -391,10 +402,18 @@ test("Version A leads with the story and Version B leads with the product", asyn
       [first, second],
     );
   await page.goto("/");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "The white tee for every day.",
+    }),
+  ).toBeVisible();
+  expect(await isBefore("#hero-title", "#routine-title")).toBe(true);
+  await page.getByRole("link", { name: /^Shop the tee/ }).click();
+  await expect(page).toHaveURL(/tee\.html$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Your no-thought daily uniform.",
+    "The Staple Cut white tee",
   );
-  expect(await isBefore("#routine-title", "#product-title")).toBe(true);
   await page.goto("/version-b.html");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "The Staple Cut white tee",
@@ -402,8 +421,71 @@ test("Version A leads with the story and Version B leads with the product", asyn
   expect(await isBefore("#product-title", "#routine-title")).toBe(true);
 });
 
-test("both versions read the same saved demo order", async ({ page }) => {
+test("home: the collection links the white tee and marks the other tees as coming soon", async ({
+  page,
+}) => {
   await page.goto("/");
+  const collection = page.locator("#collection");
+  await expect(
+    collection.getByRole("link", { name: /The White Tee/ }),
+  ).toHaveAttribute("href", "tee.html");
+  await expect(collection.locator(".is-soon")).toHaveCount(3);
+  for (const name of ["The Black Tee", "The Pocket Tee", "The Long Sleeve"]) {
+    const card = collection.locator(".is-soon", { hasText: name });
+    await expect(card).toContainText("Coming soon");
+    await expect(card.getByRole("link")).toHaveCount(0);
+  }
+});
+
+test("home: the headline keeps a readable sentence while the words change", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const typed = page.locator(".typed-text");
+  await expect(typed).toHaveAttribute("aria-hidden", "true");
+  await expect(page.locator(".hero-typed")).toHaveClass(/is-typing/);
+  await expect
+    .poll(async () => (await typed.textContent()).trim(), { timeout: 8000 })
+    .not.toBe("every day.");
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "The white tee for every day.",
+    }),
+  ).toBeVisible();
+});
+
+test("home: with reduced motion the headline does not animate", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await context.newPage();
+  await page.goto("/");
+  await page.waitForTimeout(2600);
+  await expect(page.locator(".typed-text")).toHaveText("every day.");
+  await expect(page.locator(".hero-typed")).not.toHaveClass(/is-typing/);
+  await context.close();
+});
+
+test("the demo bag follows the shopper from the product page to the home page in the same tab", async ({
+  page,
+}) => {
+  await page.goto("/tee.html");
+  await addShirt(page, "M");
+  await addShirt(page, "L");
+  await expect(page.locator("#bag-count")).toHaveText("2");
+  await page.getByRole("link", { name: "Staple Cut home" }).click();
+  await expect(page).toHaveURL(/\/(index\.html)?$/);
+  await expect(page.locator("#bag-count")).toHaveText("2");
+  await openBag(page);
+  await expect(page.locator("#bag-items")).toContainText("Size L");
+  await expect(page.locator("#bag-total")).toHaveText("Total: $56 USD");
+  await page.getByRole("button", { name: "Empty demo bag" }).click();
+  await expect(page.locator("#bag-count")).toHaveText("0");
+});
+
+test("both versions read the same saved demo order", async ({ page }) => {
+  await page.goto("/tee.html");
   await addShirt(page, "L");
   await openBag(page);
   await page.getByRole("button", { name: "Place demo order" }).click();
@@ -417,6 +499,7 @@ test("both versions read the same saved demo order", async ({ page }) => {
 
 for (const route of [
   "/",
+  "/tee.html",
   "/version-b.html",
   "/styleguide.html",
   "/studio.html",
@@ -436,6 +519,20 @@ for (const route of [
     });
     await page.goto(route);
     await expect(page.getByRole("main")).toBeVisible();
+    // Load the lazy images now so every image on the page is checked.
+    await page.evaluate(() =>
+      Promise.all(
+        [...document.images].map((image) => {
+          image.loading = "eager";
+          return image.complete
+            ? null
+            : new Promise((resolve) => {
+                image.addEventListener("load", resolve, { once: true });
+                image.addEventListener("error", resolve, { once: true });
+              });
+        }),
+      ),
+    );
     const brokenImages = await page
       .locator("img")
       .evaluateAll((images) =>

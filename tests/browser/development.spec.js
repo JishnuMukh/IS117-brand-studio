@@ -37,9 +37,9 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
   };
   try {
     const initialConnection = connected(page);
-    await page.goto(`http://127.0.0.1:${development.address().port}`);
+    await page.goto(`http://127.0.0.1:${development.address().port}/tee.html`);
     await initialConnection;
-    await plain.goto(`http://127.0.0.1:${preview.address().port}`);
+    await plain.goto(`http://127.0.0.1:${preview.address().port}/tee.html`);
     const originalTitle = await plain.title();
     await page.locator('input[name="size"][value="M"]').check();
     await page
@@ -47,11 +47,12 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
       .click();
     await expect(page.locator("#bag-count")).toHaveText("1");
 
-    await save("index.html", (html) =>
+    await save("tee.html", (html) =>
       html.replace("</title>", " — saved HTML</title>"),
     );
     await expect(page).toHaveTitle(`${originalTitle} — saved HTML`);
-    await expect(page.locator("#bag-count")).toHaveText("0");
+    // The unordered bag is kept for this tab, so the reload keeps it.
+    await expect(page.locator("#bag-count")).toHaveText("1");
 
     await save(
       "shop.css",
@@ -75,11 +76,11 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
       "saved-js",
     );
 
-    await save("assets/white-shirt.svg", (svg) =>
+    await save("assets/staple-cut-logo.svg", (svg) =>
       svg.replace("<svg ", '<svg width="123" height="123" '),
     );
     await expect(
-      page.locator('img[src="assets/white-shirt.svg"]'),
+      page.locator('img[src="assets/staple-cut-logo.svg"]'),
     ).toHaveJSProperty("naturalWidth", 123);
 
     await expect(plain).toHaveTitle(originalTitle);
