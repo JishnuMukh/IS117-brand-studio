@@ -90,3 +90,7 @@ Write a short result and link only evidence that exists. A passing browser check
 ## Later
 
 No follow-up is selected. After keeping `BRAND-001`, choose one next cycle: perhaps a brand story, a supported fit guide, or richer demo-bag behavior. Agree its scope and add one new spec ID at that time.
+
+### Update on 2026-12-12: store redesign
+
+The student asked for a more professional storefront with many photographs of people in a plain white tee and reports having approval because the demo day is on 2026-12-22. Both versions now use a new stylesheet, `public/shop.css`, and ten credited stock photos in `public/assets/photos/`. The earlier design is kept on the branch `archive/submitted-2026-12-10`. What changed, what was not copied and what has not been checked yet are in [docs/research.md](docs/research.md#later-change-store-redesign-with-photography). The photographs are style references and do not show Staple Cut garments or any verified fit.
