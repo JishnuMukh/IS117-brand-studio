@@ -212,8 +212,8 @@ p + p {
 }
 
 .wordmark {
-  width: 60px;
-  height: auto;
+  width: auto;
+  height: 2.1rem;
 }
 
 .main-nav {
@@ -1295,7 +1295,7 @@ legend {
   }
 
   .wordmark {
-    width: 60px;
+    height: 1.8rem;
   }
 
   .main-nav {
