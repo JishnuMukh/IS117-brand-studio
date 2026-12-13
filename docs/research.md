@@ -396,3 +396,17 @@ Added on 2026-12-12 after the redesign above went live. The text above is unchan
 ### Follow-up on 2026-12-12: new horizontal logo file
 
 Added on 2026-12-12. The text above is unchanged. The student supplied a new horizontal version of the one-color logo (the S mark beside the letters STAPLE CUT), and `public/assets/staple-cut-logo.svg` now holds it. The store pages show it at a height of 2.1rem in the header. The brand guide uses the same file, so its header and logo board now show the new logo too; its header size was adjusted to fit the new shape. The earlier logo file is still in the repository history and in the branch `archive/submitted-2026-12-10`. Earlier entries in this record and in `SPEC.md` that describe the logo refer to the earlier file.
+
+### Follow-up on 2026-12-12: cleaner pages, bag as a side panel
+
+Changes made after reviewing the live store pages again:
+
+- Removed the optional trouser preview and its tests. The Dec 9 rows that describe it record the earlier design and are left as they were.
+- The demo bag and demo order history now open in a side panel instead of long sections at the bottom of the page. The same element IDs and the same saved order are used.
+- Cut explanatory copy that described the persuasion ideas instead of serving a shopper, and cut repeated "demo" disclaimers so they sit in the announcement bar, the buy box and the footer. The Unity routines section (hot-Sunday errands first) and the Reciprocity checklist (fabric first) are still on the page.
+- Fabric stays "Not specified yet". No weight, cotton percentage or care claim was added because none has been verified.
+- One stock photo showed a third-party brand logo on the chest, so it is no longer used and its credit was removed. Some photos still appear more than once because only nine usable photos are downloaded.
+- Brand guide and the other version moved from the main menu to the announcement bar; Studio stays in the footer.
+- Routine and lookbook layouts reworked (one large card plus smaller ones; an even three-column grid). The buy box is tighter so Add to demo bag shows without scrolling on a 1440 by 900 screen.
+
+Checks run: Prettier, ESLint and the Playwright suite locally (40 passed), screenshots at desktop and phone widths. The full pipeline (html-validate, stylelint, axe) runs in CI after the upload. Not checked by hand: a real phone, screen reader and keyboard walk-through of the new side panel.
