@@ -432,3 +432,15 @@ Checks run: Prettier, ESLint, the server tests (7 passed) and the Playwright sui
 - The lookbook opens with one large photo, the buy box shows the concept-store note right under the button, and the product details are grouped into fewer sections.
 
 Checks run: Prettier, ESLint and the Playwright suite locally (46 passed), plus desktop and phone screenshots of the changed sections. CI runs the full pipeline after upload.
+
+### Follow-up on 2026-12-13: Version B shopping flow
+
+At the student's request, work moved to Version B only (`version-b.html`); Version A (`index.html`, `tee.html`) was left exactly as it was.
+
+- Pressing "Add to bag" now opens a small pop-up (modeled on the add-to-cart pop-up of a large online store the student shared) showing the tee, color, size and quantity menus, the price, the total, the delivery date and an "Arrives before Christmas" note. Cancel, the close button and Escape leave the bag unchanged.
+- The bag panel was redesigned after the same store's cart page: one row per size with "In stock", delivery date, a quantity stepper (a trash icon at quantity 1), Delete, a subtotal, the amount saved, a gift option and "Place order". Placing an order shows a confirmation with an order number.
+- A holiday sale (20% off through Dec 26) shows the old price struck through, a sale tag and a badge on the photo. After Dec 26 the page goes back to the regular price by itself. The announcement bar is green with light falling snow (no animation when the visitor prefers reduced motion).
+- The student asked for Version B to read like a real store, so the words "demo" and "concept" were removed from it, along with the version label and project links. One line in the footer still says Staple Cut is a student design project for NJIT IS117 and that orders placed on the site are not charged or shipped, so a visitor is not misled into expecting a delivery.
+- Version B keeps its bag in the browser tab, separate from Version A's bag.
+
+Checks run: Prettier, ESLint, server tests, and the Playwright suite locally (44 passed, including 12 new Version B tests that fix the date to Dec 15 and Jan 5 to check the sale on and off), plus desktop and phone screenshots of the pop-up, the bag and the confirmation. The real axe scan runs in CI.
