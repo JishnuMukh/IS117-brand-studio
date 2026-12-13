@@ -11,6 +11,7 @@
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="shop.css" />
     <script src="shop.js" defer></script>
+    <script src="gallery.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -56,89 +57,144 @@
       <section id="shop" class="section wrap" aria-labelledby="product-title">
         <div class="shop-grid">
           <div class="gallery" role="group" aria-label="Product photos">
-            <figure class="gallery-tile">
-              <img
-                class="flat-drawing"
-                src="assets/white-shirt.svg"
-                alt="Plain white, unbranded short-sleeved T-shirt, flat drawing"
-                width="800"
-                height="880"
-              />
-            </figure>
-            <figure class="gallery-tile">
+            <figure class="gallery-main">
               <img
                 src="assets/photos/man-studio-jeans-1200.jpg"
                 srcset="
                   assets/photos/man-studio-jeans-640.jpg   640w,
                   assets/photos/man-studio-jeans-1200.jpg 1200w
                 "
-                sizes="(max-width: 64rem) 50vw, 30vw"
+                sizes="(max-width: 64rem) 100vw, 55vw"
                 alt="A man in a white T-shirt and dark jeans standing in a bright studio"
                 width="1200"
                 height="1797"
                 decoding="async"
               />
             </figure>
-            <figure class="gallery-tile">
-              <img
-                src="assets/photos/woman-pastel-1200.jpg"
-                srcset="
-                  assets/photos/woman-pastel-640.jpg   640w,
-                  assets/photos/woman-pastel-1200.jpg 1200w
-                "
-                sizes="(max-width: 64rem) 50vw, 30vw"
-                alt="A woman with curly hair in a plain white T-shirt and jeans against a pastel backdrop"
-                width="1200"
-                height="1800"
-                decoding="async"
-              />
-            </figure>
-            <figure class="gallery-tile">
-              <img
-                src="assets/photos/man-grey-studio-1200.jpg"
-                srcset="
-                  assets/photos/man-grey-studio-640.jpg   640w,
-                  assets/photos/man-grey-studio-1200.jpg 1200w
-                "
-                sizes="(max-width: 64rem) 50vw, 30vw"
-                alt="A young man in a white T-shirt sitting with his arms crossed against a dark grey studio backdrop"
-                width="1200"
-                height="1729"
-                decoding="async"
-              />
-            </figure>
-            <figure class="gallery-tile">
-              <img
-                src="assets/photos/woman-curly-studio-1200.jpg"
-                srcset="
-                  assets/photos/woman-curly-studio-640.jpg   640w,
-                  assets/photos/woman-curly-studio-1200.jpg 1200w
-                "
-                sizes="(max-width: 64rem) 50vw, 30vw"
-                alt="A woman with curly hair in an oversized white T-shirt in a studio"
-                width="1200"
-                height="1800"
-                decoding="async"
-              />
-            </figure>
-            <figure class="gallery-tile">
-              <img
-                src="assets/photos/woman-cap-1200.jpg"
-                srcset="
-                  assets/photos/woman-cap-640.jpg   640w,
-                  assets/photos/woman-cap-1200.jpg 1200w
-                "
-                sizes="(max-width: 64rem) 50vw, 30vw"
-                alt="A woman in a white T-shirt, jeans and a cap with one hand on her hip"
-                width="1200"
-                height="1800"
-                decoding="async"
-              />
-            </figure>
+            <ul class="gallery-thumbs" hidden>
+              <li>
+                <button
+                  type="button"
+                  class="gallery-thumb"
+                  aria-pressed="true"
+                  data-full="assets/photos/man-studio-jeans-1200.jpg"
+                  data-srcset="assets/photos/man-studio-jeans-640.jpg 640w, assets/photos/man-studio-jeans-1200.jpg 1200w"
+                  data-alt="A man in a white T-shirt and dark jeans standing in a bright studio"
+                  data-w="1200"
+                  data-h="1797"
+                >
+                  <img
+                    src="assets/photos/man-studio-jeans-640.jpg"
+                    alt="A man in a white T-shirt and dark jeans standing in a bright studio"
+                    width="320"
+                    height="479"
+                    decoding="async"
+                  />
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="gallery-thumb"
+                  aria-pressed="false"
+                  data-full="assets/white-shirt.svg"
+                  data-flat="true"
+                  data-alt="Plain white, unbranded short-sleeved T-shirt, flat drawing"
+                  data-w="800"
+                  data-h="880"
+                >
+                  <img
+                    class="flat-drawing"
+                    src="assets/white-shirt.svg"
+                    alt="Plain white, unbranded short-sleeved T-shirt, flat drawing"
+                    width="800"
+                    height="880"
+                  />
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="gallery-thumb"
+                  aria-pressed="false"
+                  data-full="assets/photos/woman-pastel-1200.jpg"
+                  data-srcset="assets/photos/woman-pastel-640.jpg 640w, assets/photos/woman-pastel-1200.jpg 1200w"
+                  data-alt="A woman with curly hair in a plain white T-shirt and jeans against a pastel backdrop"
+                  data-w="1200"
+                  data-h="1800"
+                >
+                  <img
+                    src="assets/photos/woman-pastel-640.jpg"
+                    alt="A woman with curly hair in a plain white T-shirt and jeans against a pastel backdrop"
+                    width="320"
+                    height="480"
+                    decoding="async"
+                  />
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="gallery-thumb"
+                  aria-pressed="false"
+                  data-full="assets/photos/man-grey-studio-1200.jpg"
+                  data-srcset="assets/photos/man-grey-studio-640.jpg 640w, assets/photos/man-grey-studio-1200.jpg 1200w"
+                  data-alt="A young man in a white T-shirt sitting with his arms crossed against a dark grey studio backdrop"
+                  data-w="1200"
+                  data-h="1729"
+                >
+                  <img
+                    src="assets/photos/man-grey-studio-640.jpg"
+                    alt="A young man in a white T-shirt sitting with his arms crossed against a dark grey studio backdrop"
+                    width="320"
+                    height="461"
+                    decoding="async"
+                  />
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="gallery-thumb"
+                  aria-pressed="false"
+                  data-full="assets/photos/woman-curly-studio-1200.jpg"
+                  data-srcset="assets/photos/woman-curly-studio-640.jpg 640w, assets/photos/woman-curly-studio-1200.jpg 1200w"
+                  data-alt="A woman with curly hair in an oversized white T-shirt in a studio"
+                  data-w="1200"
+                  data-h="1800"
+                >
+                  <img
+                    src="assets/photos/woman-curly-studio-640.jpg"
+                    alt="A woman with curly hair in an oversized white T-shirt in a studio"
+                    width="320"
+                    height="480"
+                    decoding="async"
+                  />
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  class="gallery-thumb"
+                  aria-pressed="false"
+                  data-full="assets/photos/woman-cap-1200.jpg"
+                  data-srcset="assets/photos/woman-cap-640.jpg 640w, assets/photos/woman-cap-1200.jpg 1200w"
+                  data-alt="A woman in a white T-shirt, jeans and a cap with one hand on her hip"
+                  data-w="1200"
+                  data-h="1800"
+                >
+                  <img
+                    src="assets/photos/woman-cap-640.jpg"
+                    alt="A woman in a white T-shirt, jeans and a cap with one hand on her hip"
+                    width="320"
+                    height="480"
+                    decoding="async"
+                  />
+                </button>
+              </li>
+            </ul>
             <p class="gallery-note">
-              Photos show people in plain white tees as style references. They
-              are stock images, not Staple Cut garments, and the fit in each
-              photo is that photo’s own.
+              Stock photos as style references, not Staple Cut garments.
             </p>
           </div>
 
@@ -513,11 +569,7 @@
               />
             </figure>
           </div>
-          <p class="look-note">
-            These photos show other white tees, not Staple Cut garments, and
-            real Staple Cut fit has not been tested. Credits are listed in the
-            footer.
-          </p>
+          <p class="look-note">Credits are listed in the footer.</p>
         </div>
       </section>
 
@@ -601,9 +653,9 @@
           </article>
         </div>
         <p class="routine-note">
-          The scenes are illustrative stock photos, not Staple Cut customers.
-          Why this routine may help: it makes the concept’s intended use
-          concrete and lets visitors compare it with their own week.
+          Illustrative stock photos. Why this routine may help: it makes the
+          concept’s intended use concrete and lets visitors compare it with
+          their own week.
         </p>
       </section>
 

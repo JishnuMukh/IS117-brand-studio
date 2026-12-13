@@ -450,15 +450,14 @@ p + p {
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
-.gallery-tile {
+.gallery-main {
   background: var(--color-soft);
 }
 
-.gallery-tile img {
+.gallery-main img {
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 5;
@@ -466,7 +465,44 @@ p + p {
   object-position: center 18%;
 }
 
-.gallery-tile .flat-drawing {
+.gallery-main .flat-drawing {
+  object-fit: contain;
+  object-position: center;
+  padding: 8%;
+}
+
+.gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery-thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 2px solid transparent;
+  background: var(--color-soft);
+  cursor: pointer;
+}
+
+.gallery-thumb[aria-pressed="true"] {
+  border-color: var(--color-ink);
+}
+
+.gallery-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 18%;
+}
+
+.gallery-thumb .flat-drawing {
   object-fit: contain;
   object-position: center;
   padding: 8%;
@@ -1068,8 +1104,8 @@ p + p {
     width: min(calc(100% - 2rem), var(--page-width));
   }
 
-  .gallery-tile:first-child {
-    grid-column: 1 / -1;
+  .gallery-thumbs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .footer-grid {
