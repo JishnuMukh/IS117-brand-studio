@@ -1,13 +1,38 @@
 "use strict";
 
 (() => {
+  // The bag drawer is on every store page; the size form is only on the
+  // product pages, so everything that needs the form checks for it first.
+  if (!document.querySelector("#bag-drawer")) return;
   const form = document.querySelector("#product-form");
-  if (!form) return;
 
   const PRICE = 28;
   const STORAGE_KEY = "stapleCutOrder";
+  const BAG_KEY = "stapleCutBag";
   const sizes = ["S", "M", "L", "XL"];
-  const bag = [];
+
+  // The unordered bag is kept for this browser tab only (sessionStorage), so
+  // it survives moving between the home page and the product page.
+  const readBag = () => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(BAG_KEY) ?? "[]");
+      return Array.isArray(saved)
+        ? saved.filter((size) => sizes.includes(size)).slice(0, 100)
+        : [];
+    } catch {
+      return [];
+    }
+  };
+
+  const saveBag = () => {
+    try {
+      sessionStorage.setItem(BAG_KEY, JSON.stringify(bag));
+    } catch {
+      // The bag still works for this page if the browser refuses storage.
+    }
+  };
+
+  const bag = readBag();
 
   const MAX_QUANTITY = 10;
 
@@ -43,11 +68,12 @@
       .filter((line) => line.quantity > 0);
 
   const renderBag = () => {
+    saveBag();
     bagCount.textContent = String(bag.length);
     clearBag.disabled = bag.length === 0;
     placeOrder.disabled = bag.length === 0;
     bagTotal.textContent = `Total: $${bag.length * PRICE} USD`;
-    if (bag.length === 0) addMessage.hidden = true;
+    if (bag.length === 0 && addMessage) addMessage.hidden = true;
     bagItems.replaceChildren();
     countBySize().forEach(({ size, quantity }) => {
       const item = document.createElement("li");
@@ -127,57 +153,60 @@
     historyStatus.textContent = "A saved demo order was found in this browser.";
   };
 
-  const clearFieldErrors = () => {
-    sizeError.hidden = true;
-    quantityError.hidden = true;
-    form.querySelectorAll('input[name="size"]').forEach((input) => {
-      input.removeAttribute("aria-invalid");
-    });
-    quantityInput.removeAttribute("aria-invalid");
-  };
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    clearFieldErrors();
-    addMessage.hidden = true;
-    const selected = form.querySelector('input[name="size"]:checked');
-    if (!selected || !sizes.includes(selected.value)) {
-      sizeError.hidden = false;
+  if (form) {
+    const clearFieldErrors = () => {
+      sizeError.hidden = true;
+      quantityError.hidden = true;
       form.querySelectorAll('input[name="size"]').forEach((input) => {
-        input.setAttribute("aria-invalid", "true");
+        input.removeAttribute("aria-invalid");
       });
-      form.querySelector('input[name="size"]').focus();
-      return;
-    }
+      quantityInput.removeAttribute("aria-invalid");
+    };
 
-    const quantity = Number(quantityInput.value);
-    if (
-      quantityInput.value.trim() === "" ||
-      !Number.isInteger(quantity) ||
-      quantity < 1 ||
-      quantity > MAX_QUANTITY
-    ) {
-      quantityError.hidden = false;
-      quantityInput.setAttribute("aria-invalid", "true");
-      quantityInput.focus();
-      return;
-    }
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      clearFieldErrors();
+      addMessage.hidden = true;
+      const selected = form.querySelector('input[name="size"]:checked');
+      if (!selected || !sizes.includes(selected.value)) {
+        sizeError.hidden = false;
+        form.querySelectorAll('input[name="size"]').forEach((input) => {
+          input.setAttribute("aria-invalid", "true");
+        });
+        form.querySelector('input[name="size"]').focus();
+        return;
+      }
 
-    for (let count = 0; count < quantity; count += 1) bag.push(selected.value);
-    renderBag();
-    quantityInput.value = "1";
-    const itemWord = bag.length === 1 ? "item" : "items";
-    const shirtWord = quantity === 1 ? "T-shirt" : "T-shirts";
-    bagStatus.textContent = `Added ${quantity} white ${shirtWord} in size ${selected.value}. Your demo bag has ${bag.length} ${itemWord}.`;
-    addMessageText.textContent = `Added ${quantity} in size ${selected.value}. Demo bag: ${bag.length} ${itemWord}, total $${bag.length * PRICE} USD.`;
-    addMessage.hidden = false;
-  });
+      const quantity = Number(quantityInput.value);
+      if (
+        quantityInput.value.trim() === "" ||
+        !Number.isInteger(quantity) ||
+        quantity < 1 ||
+        quantity > MAX_QUANTITY
+      ) {
+        quantityError.hidden = false;
+        quantityInput.setAttribute("aria-invalid", "true");
+        quantityInput.focus();
+        return;
+      }
 
-  form.addEventListener("change", clearFieldErrors);
-  quantityInput.addEventListener("input", () => {
-    quantityError.hidden = true;
-    quantityInput.removeAttribute("aria-invalid");
-  });
+      for (let count = 0; count < quantity; count += 1)
+        bag.push(selected.value);
+      renderBag();
+      quantityInput.value = "1";
+      const itemWord = bag.length === 1 ? "item" : "items";
+      const shirtWord = quantity === 1 ? "T-shirt" : "T-shirts";
+      bagStatus.textContent = `Added ${quantity} white ${shirtWord} in size ${selected.value}. Your demo bag has ${bag.length} ${itemWord}.`;
+      addMessageText.textContent = `Added ${quantity} in size ${selected.value}. Demo bag: ${bag.length} ${itemWord}, total $${bag.length * PRICE} USD.`;
+      addMessage.hidden = false;
+    });
+
+    form.addEventListener("change", clearFieldErrors);
+    quantityInput.addEventListener("input", () => {
+      quantityError.hidden = true;
+      quantityInput.removeAttribute("aria-invalid");
+    });
+  }
 
   bagItems.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-size]");
@@ -186,7 +215,7 @@
     const index = bag.lastIndexOf(size);
     if (index === -1) return;
     bag.splice(index, 1);
-    addMessage.hidden = true;
+    if (addMessage) addMessage.hidden = true;
     renderBag();
     const itemWord = bag.length === 1 ? "item" : "items";
     bagStatus.textContent = `Removed one white T-shirt in size ${size}. Your demo bag has ${bag.length} ${itemWord}.`;
@@ -194,8 +223,8 @@
       bagItems.querySelector(`button[data-size="${size}"]`) ??
       bagItems.querySelector("button") ??
       bagClose ??
-      form.querySelector('input[name="size"]');
-    next.focus();
+      form?.querySelector('input[name="size"]');
+    next?.focus();
   });
 
   clearBag.addEventListener("click", () => {
@@ -203,7 +232,7 @@
     renderBag();
     bagStatus.textContent =
       "Your demo bag is empty. Choose a size to try it again.";
-    (bagClose ?? form.querySelector('input[name="size"]:checked'))?.focus();
+    (bagClose ?? form?.querySelector('input[name="size"]:checked'))?.focus();
   });
 
   placeOrder.addEventListener("click", () => {
@@ -247,5 +276,9 @@
   });
 
   renderBag();
+  if (bag.length > 0) {
+    const itemWord = bag.length === 1 ? "item" : "items";
+    bagStatus.textContent = `Your demo bag has ${bag.length} ${itemWord}.`;
+  }
   renderHistory();
 })();

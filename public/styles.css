@@ -1,5 +1,22 @@
 /* Shared brand tokens. Change these after you agree on your brand direction.
    Both the storefront and the live style guide use this file. */
+@font-face {
+  font-family: Archivo;
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("assets/fonts/archivo-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/instrument-serif-italic-latin.woff2") format("woff2");
+}
+
 :root {
   --color-paper: #f6f5f0;
   --color-ink: #171a18;
@@ -10,10 +27,9 @@
   --color-soft: #e8eae1;
   --color-white: #fff;
   --color-danger: #992e28;
-  --font-body:
-    system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
-  --font-display:
-    system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", sans-serif;
+  --font-body: archivo, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: archivo, "Arial Narrow", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, sfmono-regular, consolas, monospace;
   --space-1: 0.5rem;
   --space-2: 1rem;
@@ -1080,10 +1096,19 @@ legend {
 .type-display {
   font-family: var(--font-display);
   font-size: clamp(2.5rem, 4.5vw, 5rem);
-  font-weight: 550;
-  letter-spacing: -0.075em;
-  line-height: 1;
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
   max-width: 700px;
+  text-transform: uppercase;
+}
+
+.type-serif {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4vw, 4rem);
+  font-style: italic;
+  line-height: 1.05;
 }
 
 .type-body {
