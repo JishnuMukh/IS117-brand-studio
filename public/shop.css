@@ -2079,7 +2079,7 @@ em {
   cursor: pointer;
 }
 
-.gift-check input {
+.gift-input {
   width: 1.15rem;
   height: 1.15rem;
   accent-color: var(--color-ink);
