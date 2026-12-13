@@ -309,6 +309,57 @@ for (const [version, route] of versions) {
   });
 }
 
+for (const [version, route] of versions) {
+  test(`${version}: the photos show people in white tees, each has a description, and the credits are listed`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    const photos = page.locator('img[src*="assets/photos/"]');
+    expect(await photos.count()).toBeGreaterThanOrEqual(9);
+    const withoutDescription = await photos.evaluateAll((images) =>
+      images
+        .filter((image) => !(image.getAttribute("alt") ?? "").trim())
+        .map((image) => image.src),
+    );
+    expect(withoutDescription).toEqual([]);
+    await expect(
+      page.getByRole("heading", { name: "Photo credits" }),
+    ).toBeVisible();
+    await expect(
+      page.locator("footer").getByRole("link", { name: "Mart Production" }),
+    ).toHaveAttribute("href", /^https:\/\/www\.pexels\.com\//);
+    await expect(
+      page.getByText("not Staple Cut garments", { exact: false }).first(),
+    ).toBeVisible();
+  });
+}
+
+test("Version A leads with the story and Version B leads with the product", async ({
+  page,
+}) => {
+  const isBefore = (first, second) =>
+    page.evaluate(
+      ([a, b]) =>
+        Boolean(
+          document
+            .querySelector(a)
+            .compareDocumentPosition(document.querySelector(b)) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+        ),
+      [first, second],
+    );
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Your no-thought daily uniform.",
+  );
+  expect(await isBefore("#routine-title", "#product-title")).toBe(true);
+  await page.goto("/version-b.html");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "The Staple Cut white tee",
+  );
+  expect(await isBefore("#product-title", "#routine-title")).toBe(true);
+});
+
 test("both versions read the same saved demo order", async ({ page }) => {
   await page.goto("/");
   await addShirt(page, "L");
