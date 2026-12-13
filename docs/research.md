@@ -410,3 +410,25 @@ Changes made after reviewing the live store pages again:
 - Routine and lookbook layouts reworked (one large card plus smaller ones; an even three-column grid). The buy box is tighter so Add to demo bag shows without scrolling on a 1440 by 900 screen.
 
 Checks run: Prettier, ESLint and the Playwright suite locally (40 passed), screenshots at desktop and phone widths. The full pipeline (html-validate, stylelint, axe) runs in CI after the upload. Not checked by hand: a real phone, screen reader and keyboard walk-through of the new side panel.
+
+### Follow-up on 2026-12-12: home page, fonts, photos and specifications
+
+What changed and why:
+
+- Added a home page (`index.html`) modeled on the store home pages researched earlier: one full-width campaign photo, a large headline whose last words change ("hot Sundays", "long flights", "first dates", "late nights", "every day"), a short list of product facts, a collection grid with the white tee and three tees marked "Coming soon", a feature section on the cut, the everyday rotation, a lookbook and a closing section. The tee opens its own product page (`tee.html`).
+- The headline's moving words are hidden from screen readers; the full sentence "The white tee for every day." is read instead. With reduced motion turned on, the words do not move.
+- Replaced the system fonts with Archivo (condensed and heavy for headlines) and Instrument Serif italic as an accent. Both are open-source and served from the site, so the pages look the same on every computer.
+- Replaced the flat drawing of the shirt with product photos (front, back, collar detail) and added campaign photos made for the concept. The older studio photo that led the product page was dropped. Fewer stock photos repeat across sections.
+- Added product specifications at the student's request: fabric, weight, construction, care and a size guide. They are the concept's specification, not measured results, and the page still says nothing is sold or charged.
+- The demo bag is now kept for the browser tab so it is not lost when moving between the home page and the product page.
+
+Checks run: Prettier, ESLint, the server tests (7 passed) and the Playwright suite locally (46 passed), plus screenshots at desktop and phone widths of the home page, both product pages and the style guide. html-validate, stylelint and the axe scan run in CI after upload. Not checked by hand: a real phone, a screen reader, or a full keyboard walk-through.
+
+### Follow-up on 2026-12-12: changes after a second design review of the live site
+
+- Product details are now labeled as a proposed specification: the product page says the tee is a design proposal that has not been manufactured or tested, the size table says its measurements are proposed, and the claim that the fabric is not see-through was removed. The home page facts strip no longer says "pre-shrunk so it keeps its fit".
+- The white tee is the large featured card in the collection; the three "Coming soon" tees are smaller, with a short note that they are concepts with no release date.
+- The headline types through its words once and then stays on "every day."; the cursor no longer blinks.
+- The lookbook opens with one large photo, the buy box shows the concept-store note right under the button, and the product details are grouped into fewer sections.
+
+Checks run: Prettier, ESLint and the Playwright suite locally (46 passed), plus desktop and phone screenshots of the changed sections. CI runs the full pipeline after upload.
