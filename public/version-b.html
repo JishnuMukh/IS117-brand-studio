@@ -38,7 +38,7 @@
     </aside>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand-link" href="version-b.html" aria-label="Staple Cut home"
+        <a class="brand-link" href="index.html" aria-label="Staple Cut home"
           ><img
             class="wordmark"
             src="assets/staple-cut-logo.svg"
@@ -47,8 +47,8 @@
             height="34"
         /></a>
         <nav class="main-nav" aria-label="Main navigation">
-          <a class="nav-link" href="#shop">Shop</a>
-          <a class="nav-link" href="#details">Details</a>
+          <a class="nav-link" href="index.html#collection">Shop</a>
+          <a class="nav-link" href="#shop">The White Tee</a>
           <a class="nav-link" href="#worn">Lookbook</a>
           <a class="nav-link" href="#faq">Questions</a>
         </nav>
@@ -67,8 +67,8 @@
       <section id="shop" class="product wrap" aria-labelledby="product-title">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <ol>
-            <li>Shop</li>
-            <li>Tees</li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#collection">Shop</a></li>
             <li><span aria-current="page">The White Tee</span></li>
           </ol>
         </nav>
@@ -248,14 +248,7 @@
               <span class="swatch" aria-hidden="true"></span> Color:
               <strong>White</strong>
             </p>
-            <form
-              id="product-form"
-              class="product-form"
-              novalidate
-              data-price="2800"
-              data-sale-price="2240"
-              data-sale-ends="2026-12-26"
-            >
+            <form id="product-form" class="product-form" novalidate>
               <fieldset aria-describedby="size-help size-error">
                 <legend>Choose a size</legend>
                 <p id="size-help" class="field-help">
@@ -864,7 +857,14 @@
       </div>
     </dialog>
 
-    <dialog id="cart" class="drawer cart" aria-labelledby="cart-title">
+    <dialog
+      id="cart"
+      class="drawer cart"
+      aria-labelledby="cart-title"
+      data-price="2800"
+      data-sale-price="2240"
+      data-sale-ends="2026-12-26"
+    >
       <div class="drawer-bar">
         <h2 id="cart-title" class="drawer-title">Shopping bag</h2>
         <button id="cart-close" class="text-button" type="button">Close</button>
@@ -960,6 +960,7 @@
             <h2>Shop</h2>
             <ul>
               <li><a href="#shop">The White Tee</a></li>
+              <li><a href="index.html#collection">Coming soon</a></li>
               <li><a href="#worn">Lookbook</a></li>
               <li><a href="#size-guide">Size guide</a></li>
             </ul>

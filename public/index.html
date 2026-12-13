@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Staple Cut: the everyday white tee in 180 GSM combed cotton, cut close. A course concept store: nothing is sold and nothing is charged."
+      content="Staple Cut: the everyday white tee in 180 GSM combed cotton, cut close. Holiday sale: 20% off through December 26."
     />
     <title>Staple Cut — the everyday white tee</title>
     <link rel="icon" href="data:," />
@@ -24,22 +24,24 @@
       crossorigin
     />
     <link rel="stylesheet" href="shop.css" />
-    <script src="shop.js" defer></script>
-    <script src="gallery.js" defer></script>
-    <script src="drawer.js" defer></script>
+    <script src="shop-b.js" defer></script>
     <script src="typed.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <aside class="announce" aria-label="Concept information">
-      <span
-        ><strong>Staple Cut is a concept store.</strong> Nothing is sold and
-        nothing is charged. Version A: story first.</span
+    <aside class="announce announce-holiday" aria-label="Holiday sale">
+      <span class="snow" aria-hidden="true"
+        ><span class="snowflake">❄</span><span class="snowflake">❄</span
+        ><span class="snowflake">❄</span><span class="snowflake">❄</span
+        ><span class="snowflake">❄</span><span class="snowflake">❄</span
+        ><span class="snowflake">❄</span><span class="snowflake">❄</span
+        ><span class="snowflake">❄</span></span
       >
-      <span class="announce-links"
-        ><a href="styleguide.html">Brand guide</a>
-        <a href="version-b.html">Version B</a></span
+      <span data-sale-only
+        ><strong>Holiday sale:</strong> 20% off the White Tee through Dec 26.
+        Free delivery on every order.</span
       >
+      <span data-after-sale hidden>Free delivery on every order.</span>
     </aside>
     <header class="site-header">
       <div class="wrap header-inner">
@@ -52,14 +54,19 @@
             height="34"
         /></a>
         <nav class="main-nav" aria-label="Main navigation">
-          <a class="nav-link" href="index.html#collection">Shop</a>
-          <a class="nav-link" href="tee.html">The White Tee</a>
-          <a class="nav-link" href="index.html#lookbook">Lookbook</a>
-          <a class="nav-link" href="tee.html#faq">Questions</a>
+          <a class="nav-link" href="#collection">Shop</a>
+          <a class="nav-link" href="version-b.html">The White Tee</a>
+          <a class="nav-link" href="#lookbook">Lookbook</a>
+          <a class="nav-link" href="version-b.html#faq">Questions</a>
         </nav>
-        <a class="bag-link" href="#demo-bag" aria-label="View demo bag"
-          >Bag <span id="bag-count" class="bag-count">0</span></a
+        <button
+          id="cart-open"
+          class="bag-link bag-button"
+          type="button"
+          aria-label="Open shopping bag"
         >
+          Bag <span id="cart-count" class="bag-count">0</span>
+        </button>
       </div>
     </header>
 
@@ -101,8 +108,10 @@
               shirt you reach for without thinking.
             </p>
             <div class="hero-actions">
-              <a class="button button-light" href="tee.html"
-                >Shop the tee · $28</a
+              <a class="button button-light" href="version-b.html"
+                ><span
+                  >Shop the tee · <span data-unit-price>$22.40</span></span
+                ></a
               >
               <a class="button button-ghost" href="#lookbook"
                 >See the lookbook</a
@@ -113,10 +122,14 @@
       </section>
 
       <ul class="value-strip wrap">
-        <li><strong>180 GSM</strong> proposed cotton jersey</li>
+        <li><strong>180 GSM</strong> combed cotton jersey</li>
         <li><strong>Close cut</strong> through chest and shoulders</li>
         <li><strong>Sizes S to XL</strong> with a size guide</li>
-        <li><strong>$28</strong> concept price</li>
+        <li>
+          <strong data-unit-price>$22.40</strong>
+          <span data-sale-only>holiday price, was $28</span
+          ><span data-after-sale hidden>one simple price</span>
+        </li>
       </ul>
 
       <section
@@ -131,12 +144,12 @@
               Start with <em>the white tee.</em>
             </h2>
           </div>
-          <a class="text-link" href="tee.html">Shop the white tee</a>
+          <a class="text-link" href="version-b.html">Shop the white tee</a>
         </div>
 
         <ul class="collection-grid collection-featured">
           <li class="product-card is-featured">
-            <a class="card-link" href="tee.html">
+            <a class="card-link" href="version-b.html">
               <span class="card-media">
                 <img
                   src="assets/photos/tee-front-1200.jpg"
@@ -165,11 +178,17 @@
                   decoding="async"
                   loading="lazy"
                 />
-                <span class="new-badge">The first release</span>
+                <span class="new-badge"
+                  ><span data-sale-only>Holiday sale −20%</span
+                  ><span data-after-sale hidden>The first release</span></span
+                >
               </span>
               <h3 class="card-title">The White Tee</h3>
-              <span class="card-meta">White · proposed 180 GSM cotton</span>
-              <span class="card-price">$28</span>
+              <span class="card-meta">White · 180 GSM cotton</span>
+              <span class="card-price"
+                ><span data-unit-price>$22.40</span>
+                <s data-sale-only>$28.00</s></span
+              >
             </a>
           </li>
           <li class="product-card is-soon">
@@ -239,8 +258,7 @@
             <p class="eyebrow">Coming next</p>
             <p>
               A heavyweight black tee, a heather grey pocket tee and a long
-              sleeve, cut the same way as the white tee. They are concepts for
-              now, with no release date.
+              sleeve, cut the same way as the white tee. Coming soon.
             </p>
           </li>
         </ul>
@@ -264,7 +282,7 @@
           />
         </div>
         <div class="feature-copy">
-          <p class="eyebrow">The cut · proposed specification</p>
+          <p class="eyebrow">The cut</p>
           <h2 id="feature-title" class="section-title">
             Built like <em>the classics.</em>
           </h2>
@@ -278,7 +296,7 @@
             <li><span>Collar</span> 1×1 ribbed crew neck</li>
             <li><span>Finish</span> Pre-shrunk, double-needle hems</li>
           </ul>
-          <a class="button button-primary" href="tee.html"
+          <a class="button button-primary" href="version-b.html"
             >Shop the white tee</a
           >
         </div>
@@ -503,68 +521,75 @@
             One color, one cut, nothing to decide. Pick your size and get on
             with your day.
           </p>
-          <a class="button button-primary" href="tee.html">Choose your size</a>
+          <a class="button button-primary" href="version-b.html"
+            >Choose your size</a
+          >
         </div>
       </section>
     </main>
 
-    <dialog id="bag-drawer" class="drawer" aria-labelledby="bag-title">
+    <dialog
+      id="cart"
+      class="drawer cart"
+      aria-labelledby="cart-title"
+      data-price="2800"
+      data-sale-price="2240"
+      data-sale-ends="2026-12-26"
+    >
       <div class="drawer-bar">
-        <h2 id="bag-title" class="drawer-title">Your demo bag</h2>
-        <button id="bag-close" class="text-button" type="button">
-          Close demo bag
-        </button>
+        <h2 id="cart-title" class="drawer-title">Shopping bag</h2>
+        <button id="cart-close" class="text-button" type="button">Close</button>
       </div>
-      <section id="demo-bag" class="drawer-section">
+      <div id="cart-view" class="drawer-section">
         <p
-          id="bag-status"
-          class="bag-message"
+          id="cart-status"
+          class="visually-hidden"
           role="status"
           aria-live="polite"
           aria-atomic="true"
-        >
-          Your demo bag is empty. Choose a size to try it.
+        ></p>
+        <p id="cart-free" class="free-note" hidden>
+          <span class="check" aria-hidden="true">✓</span> Your order qualifies
+          for FREE delivery.
         </p>
-        <ul id="bag-items" class="bag-items"></ul>
-        <p id="bag-total" class="bag-total">Total: $0 USD</p>
-        <div class="bag-actions">
+        <ul id="cart-items" class="cart-items"></ul>
+        <div id="cart-empty" class="cart-empty">
+          <p>Your bag is empty.</p>
           <button
-            id="place-order"
-            class="button button-primary"
+            id="cart-continue"
+            class="button button-secondary"
             type="button"
-            disabled
           >
-            Place demo order
-          </button>
-          <button id="clear-bag" class="text-button" type="button" disabled>
-            Empty demo bag
+            Continue shopping
           </button>
         </div>
-        <p class="field-help">
-          No details are needed. Your bag stays in this browser tab until you
-          place a demo order or close the tab.
-          <a href="#order-history">Go to demo order history</a>
-        </p>
-      </section>
-      <section
-        id="order-history"
-        class="drawer-section"
-        aria-labelledby="history-title"
-      >
-        <h2 id="history-title" class="drawer-subtitle">Demo order history</h2>
-        <p
-          id="history-status"
-          class="bag-message"
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          tabindex="-1"
-        >
-          No saved demo order yet.
-        </p>
-        <dl id="order-record" class="order-record" hidden>
+        <div id="cart-summary" class="cart-summary" hidden>
+          <p class="cart-subtotal">
+            Subtotal (<span id="cart-items-label">0 items</span>):
+            <strong id="cart-subtotal">$0.00</strong>
+          </p>
+          <p id="cart-savings" class="cart-savings" hidden></p>
+          <label class="gift-check"
+            ><input id="cart-gift" class="gift-input" type="checkbox" /> This
+            order contains a gift</label
+          >
+          <button
+            id="place-order"
+            class="button button-primary place-order"
+            type="button"
+          >
+            Place order
+          </button>
+        </div>
+      </div>
+      <div id="order-view" class="drawer-section order-view" hidden>
+        <p class="order-check" aria-hidden="true">✓</p>
+        <h3 id="order-title" class="order-title" tabindex="-1">
+          Order placed. Thank you!
+        </h3>
+        <dl class="order-record">
           <div>
-            <dt>Reference</dt>
+            <dt>Order number</dt>
             <dd id="order-reference"></dd>
           </div>
           <div>
@@ -576,48 +601,26 @@
             <dd id="order-total"></dd>
           </div>
           <div>
-            <dt>Placed</dt>
+            <dt>Arriving</dt>
             <dd id="order-date"></dd>
           </div>
         </dl>
-        <button id="clear-order" class="text-button" type="button" hidden>
-          Clear demo order
-        </button>
-        <div
-          id="clear-confirm"
-          class="clear-confirm"
-          role="group"
-          aria-labelledby="clear-confirm-text"
-          hidden
-        >
-          <p id="clear-confirm-text">
-            Delete this saved demo order? This cannot be undone. Nothing was
-            charged.
-          </p>
-          <button
-            id="clear-confirm-yes"
-            class="button button-secondary"
-            type="button"
-          >
-            Delete order
-          </button>
-          <button id="clear-confirm-no" class="text-button" type="button">
-            Cancel
-          </button>
-        </div>
-        <p class="field-help">
-          Only the latest demo order is kept: placing a new order replaces the
-          previous one. It stays in this browser on this site, and both versions
-          of the store read the same saved order.
+        <p id="order-gift" class="order-gift" hidden>
+          Gift wrapped, free of charge.
         </p>
-      </section>
+        <button id="order-done" class="button button-secondary" type="button">
+          Continue shopping
+        </button>
+      </div>
     </dialog>
 
     <footer class="site-footer">
       <div class="wrap">
         <div class="footer-top">
           <p class="footer-statement">One shirt. <em>Done right.</em></p>
-          <a class="button button-light" href="tee.html">Shop the white tee</a>
+          <a class="button button-light" href="version-b.html"
+            >Shop the white tee</a
+          >
         </div>
         <div class="footer-grid">
           <div class="footer-brand">
@@ -626,21 +629,24 @@
               The everyday white tee, cut close and made to be worn on repeat.
             </p>
           </div>
-          <nav aria-label="Store links">
+          <nav aria-label="Shop links">
             <h2>Shop</h2>
             <ul>
-              <li><a href="tee.html">The White Tee</a></li>
-              <li><a href="index.html#collection">Coming soon</a></li>
-              <li><a href="index.html#lookbook">Lookbook</a></li>
-              <li><a href="tee.html#faq">Questions</a></li>
+              <li><a href="version-b.html">The White Tee</a></li>
+              <li><a href="#collection">Coming soon</a></li>
+              <li><a href="#lookbook">Lookbook</a></li>
+              <li><a href="version-b.html#size-guide">Size guide</a></li>
             </ul>
           </nav>
-          <nav aria-label="Project links">
-            <h2>Project</h2>
+          <nav aria-label="Help links">
+            <h2>Help</h2>
             <ul>
-              <li><a href="styleguide.html">Brand guide</a></li>
-              <li><a href="studio.html">Studio overview</a></li>
-              <li><a href="version-b.html">Version B</a></li>
+              <li>
+                <a href="version-b.html#shipping-returns"
+                  >Shipping and returns</a
+                >
+              </li>
+              <li><a href="version-b.html#faq">Questions</a></li>
             </ul>
           </nav>
           <div>
@@ -674,12 +680,10 @@
           </div>
         </div>
         <p class="footer-legal">
-          The lifestyle photographs credited above are from Pexels, used under
-          the <a href="https://www.pexels.com/license/">Pexels License</a>. They
-          show people in plain white tees as style references and are not Staple
-          Cut garments. The campaign and product images were created for this
-          concept. Staple Cut is a fictional concept for a course project:
-          nothing is sold, shipped or charged.
+          © 2026 Staple Cut. Lifestyle photographs by the photographers credited
+          above, via <a href="https://www.pexels.com/license/">Pexels</a>.
+          Staple Cut is a student design project for NJIT IS117; orders placed
+          on this site are not charged or shipped.
         </p>
       </div>
     </footer>

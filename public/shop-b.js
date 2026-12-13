@@ -1,18 +1,19 @@
 "use strict";
 
-// Product page with the add-to-bag pop-up and the shopping bag panel.
+// Shopping bag panel (every store page), plus the size form and the
+// add-to-bag pop-up on the product page.
 (() => {
+  const cart = document.querySelector("#cart");
+  if (!cart) return;
   const form = document.querySelector("#product-form");
   const modal = document.querySelector("#add-modal");
-  const cart = document.querySelector("#cart");
-  if (!form || !modal || !cart) return;
 
   const SIZES = ["S", "M", "L", "XL"];
   const MAX_PER_SIZE = 10;
   const CART_KEY = "stapleCutBag-b";
-  const PRICE = Number(form.dataset.price);
-  const SALE_PRICE = Number(form.dataset.salePrice);
-  const saleEnds = new Date(`${form.dataset.saleEnds}T23:59:59`);
+  const PRICE = Number(cart.dataset.price);
+  const SALE_PRICE = Number(cart.dataset.salePrice);
+  const saleEnds = new Date(`${cart.dataset.saleEnds}T23:59:59`);
 
   const today = new Date();
   const onSale = today <= saleEnds;
@@ -77,15 +78,6 @@
   const itemWord = (count) => (count === 1 ? "item" : "items");
 
   // ------------------------------------------------------------ elements
-  const sizeError = form.querySelector("#size-error");
-  const quantityInput = form.querySelector("#quantity");
-  const quantityError = form.querySelector("#quantity-error");
-  const sizeInputs = [...form.querySelectorAll('input[name="size"]')];
-
-  const modalSize = modal.querySelector("#modal-size");
-  const modalQuantity = modal.querySelector("#modal-qty");
-  const modalTotal = modal.querySelector("#modal-total");
-
   const cartCount = document.querySelector("#cart-count");
   const cartStatus = cart.querySelector("#cart-status");
   const cartFree = cart.querySelector("#cart-free");
@@ -228,89 +220,103 @@
   };
 
   // ------------------------------------------------------------ product form
-  const clearErrors = () => {
-    sizeError.hidden = true;
-    quantityError.hidden = true;
-    sizeInputs.forEach((input) => input.removeAttribute("aria-invalid"));
-    quantityInput.removeAttribute("aria-invalid");
-  };
+  // Only the product page has the size form and the pop-up.
+  if (form && modal) {
+    const sizeError = form.querySelector("#size-error");
+    const quantityInput = form.querySelector("#quantity");
+    const quantityError = form.querySelector("#quantity-error");
+    const sizeInputs = [...form.querySelectorAll('input[name="size"]')];
 
-  const updateModalTotal = () => {
-    modalTotal.textContent = money(unit * Number(modalQuantity.value));
-  };
+    const modalSize = modal.querySelector("#modal-size");
+    const modalQuantity = modal.querySelector("#modal-qty");
+    const modalTotal = modal.querySelector("#modal-total");
 
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    clearErrors();
-    const selected = sizeInputs.find((input) => input.checked);
-    if (!selected) {
-      sizeError.hidden = false;
-      sizeInputs.forEach((input) => input.setAttribute("aria-invalid", "true"));
-      sizeInputs[0].focus();
-      return;
-    }
-    const quantity = Number(quantityInput.value);
-    if (
-      quantityInput.value.trim() === "" ||
-      !Number.isInteger(quantity) ||
-      quantity < 1 ||
-      quantity > MAX_PER_SIZE
-    ) {
-      quantityError.hidden = false;
-      quantityInput.setAttribute("aria-invalid", "true");
-      quantityInput.focus();
-      return;
-    }
-    modalSize.value = selected.value;
-    modalQuantity.value = String(quantity);
-    updateModalTotal();
-    modal.showModal();
-  });
+    const clearErrors = () => {
+      sizeError.hidden = true;
+      quantityError.hidden = true;
+      sizeInputs.forEach((input) => input.removeAttribute("aria-invalid"));
+      quantityInput.removeAttribute("aria-invalid");
+    };
 
-  form.addEventListener("change", clearErrors);
-  quantityInput.addEventListener("input", () => {
-    quantityError.hidden = true;
-    quantityInput.removeAttribute("aria-invalid");
-  });
+    const updateModalTotal = () => {
+      modalTotal.textContent = money(unit * Number(modalQuantity.value));
+    };
 
-  // ------------------------------------------------------------ pop-up
-  modalQuantity.addEventListener("change", updateModalTotal);
-  modalSize.addEventListener("change", () => {
-    const match = sizeInputs.find((input) => input.value === modalSize.value);
-    if (match) match.checked = true;
-  });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      clearErrors();
+      const selected = sizeInputs.find((input) => input.checked);
+      if (!selected) {
+        sizeError.hidden = false;
+        sizeInputs.forEach((input) =>
+          input.setAttribute("aria-invalid", "true"),
+        );
+        sizeInputs[0].focus();
+        return;
+      }
+      const quantity = Number(quantityInput.value);
+      if (
+        quantityInput.value.trim() === "" ||
+        !Number.isInteger(quantity) ||
+        quantity < 1 ||
+        quantity > MAX_PER_SIZE
+      ) {
+        quantityError.hidden = false;
+        quantityInput.setAttribute("aria-invalid", "true");
+        quantityInput.focus();
+        return;
+      }
+      modalSize.value = selected.value;
+      modalQuantity.value = String(quantity);
+      updateModalTotal();
+      modal.showModal();
+    });
 
-  modal.querySelector("#modal-close").addEventListener("click", () => {
-    modal.close();
-  });
-  modal.querySelector("#modal-cancel").addEventListener("click", () => {
-    modal.close();
-  });
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) modal.close();
-  });
-  modal.querySelector("#modal-details").addEventListener("click", () => {
-    modal.close();
-  });
+    form.addEventListener("change", clearErrors);
+    quantityInput.addEventListener("input", () => {
+      quantityError.hidden = true;
+      quantityInput.removeAttribute("aria-invalid");
+    });
 
-  modal.querySelector("#modal-confirm").addEventListener("click", () => {
-    const size = modalSize.value;
-    const quantity = Number(modalQuantity.value);
-    if (!SIZES.includes(size) || !Number.isInteger(quantity)) return;
-    const before = bag[size] ?? 0;
-    bag[size] = Math.min(before + quantity, MAX_PER_SIZE);
-    const added = bag[size] - before;
-    quantityInput.value = "1";
-    modal.close();
-    renderBag();
-    showBag();
-    const shirts = added === 1 ? "tee" : "tees";
-    say(
-      added < quantity
-        ? `Added ${added} ${shirts} in size ${size}. The limit is ${MAX_PER_SIZE} per size.`
-        : `Added ${added} white ${shirts} in size ${size} to your bag.`,
-    );
-  });
+    // ------------------------------------------------------------ pop-up
+    modalQuantity.addEventListener("change", updateModalTotal);
+    modalSize.addEventListener("change", () => {
+      const match = sizeInputs.find((input) => input.value === modalSize.value);
+      if (match) match.checked = true;
+    });
+
+    modal.querySelector("#modal-close").addEventListener("click", () => {
+      modal.close();
+    });
+    modal.querySelector("#modal-cancel").addEventListener("click", () => {
+      modal.close();
+    });
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) modal.close();
+    });
+    modal.querySelector("#modal-details").addEventListener("click", () => {
+      modal.close();
+    });
+
+    modal.querySelector("#modal-confirm").addEventListener("click", () => {
+      const size = modalSize.value;
+      const quantity = Number(modalQuantity.value);
+      if (!SIZES.includes(size) || !Number.isInteger(quantity)) return;
+      const before = bag[size] ?? 0;
+      bag[size] = Math.min(before + quantity, MAX_PER_SIZE);
+      const added = bag[size] - before;
+      quantityInput.value = "1";
+      modal.close();
+      renderBag();
+      showBag();
+      const shirts = added === 1 ? "tee" : "tees";
+      say(
+        added < quantity
+          ? `Added ${added} ${shirts} in size ${size}. The limit is ${MAX_PER_SIZE} per size.`
+          : `Added ${added} white ${shirts} in size ${size} to your bag.`,
+      );
+    });
+  }
 
   // ------------------------------------------------------------ bag panel
   document.querySelector("#cart-open").addEventListener("click", showBag);

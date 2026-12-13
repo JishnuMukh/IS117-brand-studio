@@ -2141,6 +2141,12 @@ em {
   }
 }
 
+.card-price s {
+  margin-left: 0.3rem;
+  color: var(--color-muted);
+  font-weight: 400;
+}
+
 /* Kept last: a hover rule on an image must come after the plainer image
    rules above (stylelint no-descending-specificity). */
 .look-item:hover img {
