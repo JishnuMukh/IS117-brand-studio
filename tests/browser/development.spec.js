@@ -54,7 +54,7 @@ test("development refreshes saved HTML, CSS, JavaScript and assets; plain previe
     await expect(page.locator("#bag-count")).toHaveText("0");
 
     await save(
-      "styles.css",
+      "shop.css",
       (css) => `${css}\n:root { --reload-proof: saved-css; }\n`,
     );
     expect(
