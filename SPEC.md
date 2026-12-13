@@ -105,3 +105,7 @@ The student asked for a home page like the clothing stores researched earlier (A
 - Product details are the concept's chosen specification (100% combed cotton, 180 GSM, pre-shrunk, size guide in inches). They are a design specification for a fictional product, not tested results.
 - The demo bag now stays for the browser tab (sessionStorage) so it follows the shopper between pages. The saved demo order works as before.
 - The Unity routines section (hot-Sunday errands first) and the Reciprocity checklist (fabric first) are still on the pages.
+
+### Update on 2026-12-13: Version B as a full shopping page
+
+Only `public/version-b.html` changed (new script `public/shop-b.js`). It has an add-to-bag pop-up, a shopping bag panel with quantity steppers, a gift option and an order confirmation, and a holiday sale (20% off through Dec 26, ending automatically). At the student's request the words "demo" and "concept" no longer appear on Version B; a footer line states it is a student design project and that orders are not charged or shipped. Version A is unchanged.
