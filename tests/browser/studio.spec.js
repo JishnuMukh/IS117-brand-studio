@@ -28,6 +28,7 @@ test("positive: a shopper can choose sizes, add items, and empty the demo bag", 
     .getByRole("button", { name: "Add to demo bag", exact: true })
     .click();
   await expect(page.locator("#bag-count")).toHaveText("2");
+  await openBag(page);
   await page
     .getByRole("button", { name: "Empty demo bag", exact: true })
     .click();
@@ -71,6 +72,16 @@ const addShirt = async (page, size) => {
     .click();
 };
 
+const openBag = async (page) => {
+  await page.locator(".bag-link").click();
+  await expect(page.locator("#bag-drawer")).toBeVisible();
+};
+
+const closeBag = async (page) => {
+  await page.getByRole("button", { name: "Close demo bag" }).click();
+  await expect(page.locator("#bag-drawer")).toBeHidden();
+};
+
 for (const [version, route] of versions) {
   test(`${version}: two size M shirts total $56, and the saved demo order survives a reload`, async ({
     page,
@@ -82,6 +93,7 @@ for (const [version, route] of versions) {
       "Size M · Quantity 2",
     );
     await expect(page.locator("#bag-total")).toHaveText("Total: $56 USD");
+    await openBag(page);
     await page.getByRole("button", { name: "Place demo order" }).click();
     const reference = (
       await page.locator("#order-reference").textContent()
@@ -93,6 +105,7 @@ for (const [version, route] of versions) {
     await expect(page.locator("#order-reference")).toHaveText(reference);
     await expect(page.locator("#order-total")).toHaveText("$56 USD");
     await expect(page.locator("#order-items")).toHaveText("2 × size M");
+    await openBag(page);
     await page.getByRole("button", { name: "Clear demo order" }).click();
     await expect(page.locator("#clear-confirm")).toBeVisible();
     await page.getByRole("button", { name: "Cancel" }).click();
@@ -103,6 +116,7 @@ for (const [version, route] of versions) {
     await page.reload();
     await expect(page.locator("#order-reference")).toHaveText(reference);
     await expect(page.locator("#order-total")).toHaveText("$56 USD");
+    await openBag(page);
     await page.getByRole("button", { name: "Clear demo order" }).click();
     await page.getByRole("button", { name: "Delete order" }).click();
     await page.reload();
@@ -120,6 +134,7 @@ for (const [version, route] of versions) {
     await addShirt(page, "M");
     await addShirt(page, "L");
     await expect(page.locator("#bag-total")).toHaveText("Total: $84 USD");
+    await openBag(page);
     await page
       .getByRole("button", { name: "Remove one size M T-shirt" })
       .click();
@@ -141,7 +156,9 @@ for (const [version, route] of versions) {
     await expect(
       page.getByRole("button", { name: "Place demo order" }),
     ).toBeDisabled();
-    await expect(page.locator('input[name="size"]').first()).toBeFocused();
+    await expect(
+      page.getByRole("button", { name: "Close demo bag" }),
+    ).toBeFocused();
   });
 
   test(`${version}: the saved order matches the bag after one shirt is removed`, async ({
@@ -150,6 +167,7 @@ for (const [version, route] of versions) {
     await page.goto(route);
     await addShirt(page, "M");
     await addShirt(page, "M");
+    await openBag(page);
     await page
       .getByRole("button", { name: "Remove one size M T-shirt" })
       .click();
@@ -167,6 +185,7 @@ for (const [version, route] of versions) {
     page,
   }) => {
     await page.goto(route);
+    await openBag(page);
     await page.getByRole("link", { name: "Go to demo order history" }).click();
     await expect(page).toHaveURL(/#order-history$/);
     await expect(page.locator("#order-history")).toBeInViewport();
@@ -176,6 +195,7 @@ for (const [version, route] of versions) {
     page,
   }) => {
     await page.goto(route);
+    await openBag(page);
     await expect(
       page.getByRole("button", { name: "Place demo order" }),
     ).toBeDisabled();
@@ -207,15 +227,18 @@ for (const [version, route] of versions) {
     await expect(page.locator("#size-help")).toContainText(
       "no real garment measurements are provided",
     );
+    await addShirt(page, "M");
+    await openBag(page);
     await expect(page.locator("#history-title")).toBeVisible();
     await expect(
       page.getByText("Only the latest demo order is kept", { exact: false }),
     ).toBeVisible();
-    await addShirt(page, "M");
     await page.getByRole("button", { name: "Place demo order" }).click();
     const first = (await page.locator("#order-reference").textContent()).trim();
+    await closeBag(page);
     await page.waitForTimeout(5);
     await addShirt(page, "L");
+    await openBag(page);
     await page.getByRole("button", { name: "Place demo order" }).click();
     await expect(page.locator("#order-items")).toHaveText("1 × size L");
     expect(
@@ -225,54 +248,6 @@ for (const [version, route] of versions) {
 }
 
 for (const [version, route] of versions) {
-  test(`${version}: the optional trouser preview shows the chosen color and never changes the bag`, async ({
-    page,
-  }) => {
-    await page.goto(route);
-    const preview = page.locator("#trouser-preview");
-    await expect(preview).toBeHidden();
-    await expect(
-      page.locator('input[name="trousers"][value="none"]'),
-    ).toBeChecked();
-
-    await page.locator('input[name="trousers"][value="navy"]').check();
-    await expect(preview).toBeVisible();
-    await expect(page.locator("#trouser-caption")).toContainText(
-      "navy trousers",
-    );
-    await expect(page.locator("#trouser-caption")).toContainText(
-      "just the T-shirt goes in your demo bag",
-    );
-    await expect(preview.locator(".trouser-shape")).toHaveCSS(
-      "fill",
-      "rgb(31, 48, 87)",
-    );
-    await expect(preview.locator(".trouser-tee")).toHaveCSS(
-      "fill",
-      "rgb(255, 255, 255)",
-    );
-
-    await page.locator('input[name="trousers"][value="black"]').check();
-    await expect(page.locator("#trouser-caption")).toContainText(
-      "black trousers",
-    );
-    await expect(preview.locator(".trouser-shape")).toHaveCSS(
-      "fill",
-      "rgb(27, 29, 28)",
-    );
-
-    await addShirt(page, "M");
-    await expect(page.locator("#bag-items")).toHaveText(
-      /White T-shirt · Size M · Quantity 1/,
-    );
-    await expect(page.locator("#bag-items")).not.toContainText(/trouser/i);
-    await expect(page.locator("#bag-total")).toHaveText("Total: $28 USD");
-
-    await page.locator('input[name="trousers"][value="none"]').check();
-    await expect(preview).toBeHidden();
-    await expect(page.locator("#trouser-caption")).toBeEmpty();
-  });
-
   test(`${version}: a quantity of 2 is added in one step and a message appears next to the button`, async ({
     page,
   }) => {
@@ -341,7 +316,7 @@ for (const [version, route] of versions) {
     await page.goto(route);
     const main = page.locator(".gallery-main img");
     const thumbs = page.locator(".gallery-thumb");
-    await expect(thumbs).toHaveCount(6);
+    await expect(thumbs).toHaveCount(4);
     await expect(thumbs.first()).toHaveAttribute("aria-pressed", "true");
     const firstAlt = await main.getAttribute("alt");
     await thumbs.nth(2).click();
@@ -354,6 +329,50 @@ for (const [version, route] of versions) {
     await thumbs.nth(1).click();
     await expect(main).toHaveAttribute("src", "assets/white-shirt.svg");
     await expect(main).not.toHaveAttribute("srcset", /.+/);
+  });
+}
+
+for (const [version, route] of versions) {
+  test(`${version}: the demo bag opens as a side panel and closes with the button or Escape`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    await expect(page.locator("#bag-drawer")).toBeHidden();
+    await addShirt(page, "M");
+    await openBag(page);
+    await expect(page.locator("#bag-items")).toContainText(
+      "Size M · Quantity 1",
+    );
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+      .analyze();
+    expect(results.violations).toEqual([]);
+    await closeBag(page);
+    await expect(page.locator("#bag-count")).toHaveText("1");
+    await page.locator(".bag-link").click();
+    await expect(page.locator("#bag-drawer")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#bag-drawer")).toBeHidden();
+  });
+
+  test(`${version}: the main menu holds store links and the project links are in the announcement bar`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    const nav = page.getByRole("navigation", { name: "Main navigation" });
+    await expect(nav.getByRole("link")).toHaveText([
+      "Shop",
+      "See it worn",
+      "Questions",
+    ]);
+    const bar = page.getByLabel("Concept information");
+    await expect(bar.getByRole("link", { name: "Brand guide" })).toBeVisible();
+    await expect(
+      bar.getByRole("link", {
+        name: version === "Version A" ? "Version B" : "Version A",
+      }),
+    ).toBeVisible();
+    await expect(page.getByText("Preview with trousers")).toHaveCount(0);
   });
 }
 
@@ -386,6 +405,7 @@ test("Version A leads with the story and Version B leads with the product", asyn
 test("both versions read the same saved demo order", async ({ page }) => {
   await page.goto("/");
   await addShirt(page, "L");
+  await openBag(page);
   await page.getByRole("button", { name: "Place demo order" }).click();
   const reference = (
     await page.locator("#order-reference").textContent()
