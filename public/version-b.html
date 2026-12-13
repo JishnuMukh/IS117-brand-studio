@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="The Staple Cut white tee: 100% combed cotton, 180 GSM, pre-shrunk, sizes S to XL. A course concept store: nothing is sold and nothing is charged."
+      content="The Staple Cut white tee: 100% combed cotton, 180 GSM, a close cut through the chest and shoulders. Holiday sale: 20% off through December 26."
     />
-    <title>The White Tee — Staple Cut (Version B)</title>
+    <title>The White Tee | Staple Cut</title>
     <link rel="icon" href="data:," />
     <link
       rel="preload"
@@ -16,34 +16,29 @@
       type="font/woff2"
       crossorigin
     />
-    <link
-      rel="preload"
-      href="assets/fonts/instrument-serif-italic-latin.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
     <link rel="stylesheet" href="shop.css" />
-    <script src="shop.js" defer></script>
     <script src="gallery.js" defer></script>
-    <script src="drawer.js" defer></script>
-    <script src="typed.js" defer></script>
+    <script src="shop-b.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <aside class="announce" aria-label="Concept information">
-      <span
-        ><strong>Staple Cut is a concept store.</strong> Nothing is sold and
-        nothing is charged. Version B: product first.</span
+    <aside class="announce announce-holiday" aria-label="Holiday sale">
+      <span class="snow" aria-hidden="true"
+        ><span class="snowflake">❄</span><span class="snowflake">❄</span
+        ><span class="snowflake">❄</span><span class="snowflake">❄</span
+        ><span class="snowflake">❄</span><span class="snowflake">❄</span
+        ><span class="snowflake">❄</span><span class="snowflake">❄</span
+        ><span class="snowflake">❄</span></span
       >
-      <span class="announce-links"
-        ><a href="styleguide.html">Brand guide</a>
-        <a href="index.html">Version A</a></span
+      <span data-sale-only
+        ><strong>Holiday sale:</strong> 20% off the White Tee through Dec 26.
+        Free delivery on every order.</span
       >
+      <span data-after-sale hidden>Free delivery on every order.</span>
     </aside>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand-link" href="index.html" aria-label="Staple Cut home"
+        <a class="brand-link" href="version-b.html" aria-label="Staple Cut home"
           ><img
             class="wordmark"
             src="assets/staple-cut-logo.svg"
@@ -52,14 +47,19 @@
             height="34"
         /></a>
         <nav class="main-nav" aria-label="Main navigation">
-          <a class="nav-link" href="index.html#collection">Shop</a>
-          <a class="nav-link" href="version-b.html">The White Tee</a>
-          <a class="nav-link" href="index.html#lookbook">Lookbook</a>
-          <a class="nav-link" href="version-b.html#faq">Questions</a>
+          <a class="nav-link" href="#shop">Shop</a>
+          <a class="nav-link" href="#details">Details</a>
+          <a class="nav-link" href="#worn">Lookbook</a>
+          <a class="nav-link" href="#faq">Questions</a>
         </nav>
-        <a class="bag-link" href="#demo-bag" aria-label="View demo bag"
-          >Bag <span id="bag-count" class="bag-count">0</span></a
+        <button
+          id="cart-open"
+          class="bag-link bag-button"
+          type="button"
+          aria-label="Open shopping bag"
         >
+          Bag <span id="cart-count" class="bag-count">0</span>
+        </button>
       </div>
     </header>
 
@@ -67,160 +67,159 @@
       <section id="shop" class="product wrap" aria-labelledby="product-title">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <ol>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#collection">Shop</a></li>
+            <li>Shop</li>
+            <li>Tees</li>
             <li><span aria-current="page">The White Tee</span></li>
           </ol>
         </nav>
         <div class="shop-grid">
-          <div class="gallery" role="group" aria-label="Product photos">
-            <figure class="gallery-main">
-              <img
-                src="assets/photos/model-front-1200.jpg"
-                srcset="
-                  assets/photos/model-front-640.jpg   640w,
-                  assets/photos/model-front-1200.jpg 1200w
-                "
-                sizes="(max-width: 64rem) 100vw, 55vw"
-                alt="A man wearing the plain white crew-neck tee with dark jeans, facing the camera in a studio"
-                width="1200"
-                height="1502"
-                decoding="async"
-                fetchpriority="high"
-              />
-            </figure>
-            <ul class="gallery-thumbs" hidden>
-              <li>
-                <button
-                  type="button"
-                  class="gallery-thumb"
-                  aria-pressed="true"
-                  data-full="assets/photos/model-front-1200.jpg"
-                  data-srcset="assets/photos/model-front-640.jpg 640w, assets/photos/model-front-1200.jpg 1200w"
-                  data-alt="A man wearing the plain white crew-neck tee with dark jeans, facing the camera in a studio"
-                  data-w="1200"
-                  data-h="1502"
-                >
-                  <img
-                    src="assets/photos/model-front-640.jpg"
-                    alt="A man wearing the plain white crew-neck tee with dark jeans, facing the camera in a studio"
-                    width="320"
-                    height="401"
-                    decoding="async"
-                    loading="lazy"
-                  />
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  class="gallery-thumb"
-                  aria-pressed="false"
-                  data-full="assets/photos/tee-front-1200.jpg"
-                  data-srcset="assets/photos/tee-front-640.jpg 640w, assets/photos/tee-front-1200.jpg 1200w"
-                  data-alt="The plain white crew-neck tee, front view, on a light grey background"
-                  data-w="1200"
-                  data-h="1502"
-                >
-                  <img
-                    src="assets/photos/tee-front-640.jpg"
-                    alt="The plain white crew-neck tee, front view, on a light grey background"
-                    width="320"
-                    height="401"
-                    decoding="async"
-                    loading="lazy"
-                  />
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  class="gallery-thumb"
-                  aria-pressed="false"
-                  data-full="assets/photos/model-side-1200.jpg"
-                  data-srcset="assets/photos/model-side-640.jpg 640w, assets/photos/model-side-1200.jpg 1200w"
-                  data-alt="A man wearing the plain white crew-neck tee, seen from a three-quarter angle with one hand in his pocket"
-                  data-w="1200"
-                  data-h="1502"
-                >
-                  <img
-                    src="assets/photos/model-side-640.jpg"
-                    alt="A man wearing the plain white crew-neck tee, seen from a three-quarter angle with one hand in his pocket"
-                    width="320"
-                    height="401"
-                    decoding="async"
-                    loading="lazy"
-                  />
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  class="gallery-thumb"
-                  aria-pressed="false"
-                  data-full="assets/photos/tee-back-1200.jpg"
-                  data-srcset="assets/photos/tee-back-640.jpg 640w, assets/photos/tee-back-1200.jpg 1200w"
-                  data-alt="The plain white crew-neck tee, back view, on a light grey background"
-                  data-w="1200"
-                  data-h="1502"
-                >
-                  <img
-                    src="assets/photos/tee-back-640.jpg"
-                    alt="The plain white crew-neck tee, back view, on a light grey background"
-                    width="320"
-                    height="401"
-                    decoding="async"
-                    loading="lazy"
-                  />
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  class="gallery-thumb"
-                  aria-pressed="false"
-                  data-full="assets/photos/tee-detail-1200.jpg"
-                  data-srcset="assets/photos/tee-detail-640.jpg 640w, assets/photos/tee-detail-1200.jpg 1200w"
-                  data-alt="Close-up of the ribbed crew-neck collar and cotton jersey of the white tee"
-                  data-w="1200"
-                  data-h="1502"
-                >
-                  <img
-                    src="assets/photos/tee-detail-640.jpg"
-                    alt="Close-up of the ribbed crew-neck collar and cotton jersey of the white tee"
-                    width="320"
-                    height="401"
-                    decoding="async"
-                    loading="lazy"
-                  />
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  class="gallery-thumb"
-                  aria-pressed="false"
-                  data-full="assets/photos/campaign-street-1200.jpg"
-                  data-srcset="assets/photos/campaign-street-640.jpg 640w, assets/photos/campaign-street-1200.jpg 1200w"
-                  data-alt="A man in a white T-shirt and jeans crossing a city street at dusk with a leather jacket over his shoulder"
-                  data-w="1200"
-                  data-h="1502"
-                >
-                  <img
-                    src="assets/photos/campaign-street-640.jpg"
-                    alt="A man in a white T-shirt and jeans crossing a city street at dusk with a leather jacket over his shoulder"
-                    width="320"
-                    height="401"
-                    decoding="async"
-                    loading="lazy"
-                  />
-                </button>
-              </li>
-            </ul>
-            <p class="gallery-note">
-              Images created for this concept. The tee has not been manufactured
-              yet.
-            </p>
+          <div class="gallery-wrap">
+            <p class="gallery-badge" data-sale-only>−20%</p>
+            <div class="gallery" role="group" aria-label="Product photos">
+              <figure class="gallery-main">
+                <img
+                  src="assets/photos/model-front-1200.jpg"
+                  srcset="
+                    assets/photos/model-front-640.jpg   640w,
+                    assets/photos/model-front-1200.jpg 1200w
+                  "
+                  sizes="(max-width: 64rem) 100vw, 55vw"
+                  alt="A man wearing the plain white crew-neck tee with dark jeans, facing the camera in a studio"
+                  width="1200"
+                  height="1502"
+                  decoding="async"
+                  fetchpriority="high"
+                />
+              </figure>
+              <ul class="gallery-thumbs" hidden>
+                <li>
+                  <button
+                    type="button"
+                    class="gallery-thumb"
+                    aria-pressed="true"
+                    data-full="assets/photos/model-front-1200.jpg"
+                    data-srcset="assets/photos/model-front-640.jpg 640w, assets/photos/model-front-1200.jpg 1200w"
+                    data-alt="A man wearing the plain white crew-neck tee with dark jeans, facing the camera in a studio"
+                    data-w="1200"
+                    data-h="1502"
+                  >
+                    <img
+                      src="assets/photos/model-front-640.jpg"
+                      alt="A man wearing the plain white crew-neck tee with dark jeans, facing the camera in a studio"
+                      width="320"
+                      height="401"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="gallery-thumb"
+                    aria-pressed="false"
+                    data-full="assets/photos/tee-front-1200.jpg"
+                    data-srcset="assets/photos/tee-front-640.jpg 640w, assets/photos/tee-front-1200.jpg 1200w"
+                    data-alt="The plain white crew-neck tee, front view, on a light grey background"
+                    data-w="1200"
+                    data-h="1502"
+                  >
+                    <img
+                      src="assets/photos/tee-front-640.jpg"
+                      alt="The plain white crew-neck tee, front view, on a light grey background"
+                      width="320"
+                      height="401"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="gallery-thumb"
+                    aria-pressed="false"
+                    data-full="assets/photos/model-side-1200.jpg"
+                    data-srcset="assets/photos/model-side-640.jpg 640w, assets/photos/model-side-1200.jpg 1200w"
+                    data-alt="A man wearing the plain white crew-neck tee, seen from a three-quarter angle with one hand in his pocket"
+                    data-w="1200"
+                    data-h="1502"
+                  >
+                    <img
+                      src="assets/photos/model-side-640.jpg"
+                      alt="A man wearing the plain white crew-neck tee, seen from a three-quarter angle with one hand in his pocket"
+                      width="320"
+                      height="401"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="gallery-thumb"
+                    aria-pressed="false"
+                    data-full="assets/photos/tee-back-1200.jpg"
+                    data-srcset="assets/photos/tee-back-640.jpg 640w, assets/photos/tee-back-1200.jpg 1200w"
+                    data-alt="The plain white crew-neck tee, back view, on a light grey background"
+                    data-w="1200"
+                    data-h="1502"
+                  >
+                    <img
+                      src="assets/photos/tee-back-640.jpg"
+                      alt="The plain white crew-neck tee, back view, on a light grey background"
+                      width="320"
+                      height="401"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="gallery-thumb"
+                    aria-pressed="false"
+                    data-full="assets/photos/tee-detail-1200.jpg"
+                    data-srcset="assets/photos/tee-detail-640.jpg 640w, assets/photos/tee-detail-1200.jpg 1200w"
+                    data-alt="Close-up of the ribbed crew-neck collar and cotton jersey of the white tee"
+                    data-w="1200"
+                    data-h="1502"
+                  >
+                    <img
+                      src="assets/photos/tee-detail-640.jpg"
+                      alt="Close-up of the ribbed crew-neck collar and cotton jersey of the white tee"
+                      width="320"
+                      height="401"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="gallery-thumb"
+                    aria-pressed="false"
+                    data-full="assets/photos/campaign-street-1200.jpg"
+                    data-srcset="assets/photos/campaign-street-640.jpg 640w, assets/photos/campaign-street-1200.jpg 1200w"
+                    data-alt="A man in a white T-shirt and jeans crossing a city street at dusk with a leather jacket over his shoulder"
+                    data-w="1200"
+                    data-h="1502"
+                  >
+                    <img
+                      src="assets/photos/campaign-street-640.jpg"
+                      alt="A man in a white T-shirt and jeans crossing a city street at dusk with a leather jacket over his shoulder"
+                      width="320"
+                      height="401"
+                      decoding="async"
+                      loading="lazy"
+                    />
+                  </button>
+                </li>
+              </ul>
+            </div>
           </div>
 
           <div class="buy-box">
@@ -228,7 +227,19 @@
             <h1 id="product-title" class="product-title">
               The Staple Cut white tee
             </h1>
-            <p class="price">$28 <span>USD · concept price</span></p>
+            <p class="price price-sale">
+              <span class="price-now" data-unit-price>$22.40</span>
+              <span data-sale-only
+                ><s class="price-was"
+                  ><span class="visually-hidden">Regular price </span>$28.00</s
+                >
+                <span class="sale-tag">Holiday sale −20%</span></span
+              >
+            </p>
+            <p class="sale-note" data-sale-only>
+              Holiday sale: the price above already includes 20% off. Ends Dec
+              26.
+            </p>
             <p class="product-tagline">
               Your no-thought daily uniform. Midweight combed cotton with a
               close, structured fit and a collar that lies flat.
@@ -237,7 +248,14 @@
               <span class="swatch" aria-hidden="true"></span> Color:
               <strong>White</strong>
             </p>
-            <form id="product-form" class="product-form" novalidate>
+            <form
+              id="product-form"
+              class="product-form"
+              novalidate
+              data-price="2800"
+              data-sale-price="2240"
+              data-sale-ends="2026-12-26"
+            >
               <fieldset aria-describedby="size-help size-error">
                 <legend>Choose a size</legend>
                 <p id="size-help" class="field-help">
@@ -267,7 +285,7 @@
                   >
                 </div>
                 <p id="size-error" class="field-error" role="alert" hidden>
-                  Choose a size before adding the shirt to your demo bag.
+                  Choose a size before adding the shirt to your bag.
                 </p>
               </fieldset>
               <div class="buy-row">
@@ -287,38 +305,36 @@
                   />
                 </div>
                 <button class="button button-primary add-button" type="submit">
-                  Add to demo bag
+                  Add to bag
                 </button>
               </div>
               <p id="quantity-help" class="field-help">From 1 to 10 shirts.</p>
               <p id="quantity-error" class="field-error" role="alert" hidden>
                 Enter a whole quantity from 1 to 10.
               </p>
-              <p class="demo-disclaimer">
-                Concept store only: no payment, no shipping, no real order.
-              </p>
-              <p id="add-message" class="add-message" hidden>
-                <span id="add-message-text"></span>
-                <a href="#demo-bag">View demo bag</a>
-              </p>
             </form>
+            <ul class="delivery-facts">
+              <li>
+                <strong>FREE delivery</strong>
+                <span data-delivery-date>in 5 days</span>
+              </li>
+              <li class="xmas-line" data-before-christmas hidden>
+                Arrives before Christmas
+              </li>
+              <li>Free 30-day returns</li>
+            </ul>
             <ul class="buy-facts">
-              <li>Proposed: 100% combed cotton</li>
+              <li>100% combed cotton</li>
               <li>180 GSM midweight</li>
               <li>Regular fit</li>
             </ul>
           </div>
         </div>
 
-        <div class="details-grid">
+        <div id="details" class="details-grid">
           <div class="details-intro">
-            <p class="eyebrow">Proposed specification</p>
+            <p class="eyebrow">Details</p>
             <h2 class="section-title">Made to be <em>worn on repeat.</em></h2>
-            <p class="details-note">
-              The Staple Cut tee is a design proposal. It has not been
-              manufactured or tested, so these details describe the intended
-              garment.
-            </p>
           </div>
           <div
             class="accordion-group"
@@ -329,8 +345,8 @@
               <summary>Design and materials</summary>
               <div class="accordion-body">
                 <p>
-                  Intended fabric: 100% combed ring-spun cotton jersey at 180
-                  GSM, a midweight knit, with the garment pre-shrunk.
+                  100% combed ring-spun cotton jersey at 180 GSM, a midweight
+                  knit. Garment pre-shrunk.
                 </p>
                 <p>
                   1×1 ribbed crew-neck collar, taped shoulder seams, and
@@ -344,8 +360,7 @@
               <div class="accordion-body">
                 <p>
                   Regular fit with a close cut through the chest and shoulders.
-                  Proposed measurements in inches, not measured from a produced
-                  shirt.
+                  Measurements in inches.
                 </p>
                 <div class="table-scroll">
                   <table class="size-table">
@@ -394,17 +409,18 @@
               <summary>Care</summary>
               <div class="accordion-body">
                 <p>
-                  Planned care label: machine wash cold with like colors, tumble
-                  dry low or hang dry, do not bleach, warm iron if needed.
+                  Machine wash cold with like colors. Tumble dry low or hang
+                  dry. Do not bleach. Warm iron if needed.
                 </p>
               </div>
             </details>
-            <details class="accordion">
+            <details id="shipping-returns" class="accordion">
               <summary>Shipping and returns</summary>
               <div class="accordion-body">
                 <p>
-                  This is a concept store: nothing ships and nothing is charged,
-                  so there is no delivery or returns policy.
+                  Free standard delivery on every order, usually in about five
+                  days. Free returns within 30 days of delivery, unworn and
+                  unwashed.
                 </p>
               </div>
             </details>
@@ -703,18 +719,9 @@
           <div class="section-head">
             <p class="eyebrow">Good to know</p>
             <h2 id="faq-title" class="section-title">Questions.</h2>
-            <p>Plain answers about the tee and this concept store.</p>
+            <p>Plain answers about fit, delivery and returns.</p>
           </div>
           <div class="accordion-group">
-            <details class="accordion">
-              <summary>Is this a real store?</summary>
-              <div class="accordion-body">
-                <p>
-                  No. Staple Cut is a concept created for a website course. The
-                  price is fictional, nothing ships and nothing is charged.
-                </p>
-              </div>
-            </details>
             <details class="accordion">
               <summary>How does it fit?</summary>
               <div class="accordion-body">
@@ -726,32 +733,38 @@
               </div>
             </details>
             <details class="accordion">
-              <summary>Has the tee been made?</summary>
+              <summary>When will my order arrive?</summary>
               <div class="accordion-body">
                 <p>
-                  Not yet. The specification on this page describes the intended
-                  garment; nothing has been manufactured or tested.
+                  Standard delivery is free and usually takes about five days.
+                  Your bag shows the expected date before you place the order.
                 </p>
               </div>
             </details>
             <details class="accordion">
-              <summary>Where do the photos come from?</summary>
+              <summary>Can I send it as a gift?</summary>
               <div class="accordion-body">
                 <p>
-                  The campaign and product images were created for this concept.
-                  The other lifestyle photos are free stock photographs from
-                  Pexels, credited in the footer; they show the idea, not the
-                  Staple Cut garment.
+                  Yes. Tick “This order contains a gift” in your bag and the tee
+                  arrives gift wrapped, free of charge.
                 </p>
               </div>
             </details>
             <details class="accordion">
-              <summary>What happens to my demo order?</summary>
+              <summary>What if it doesn't fit?</summary>
               <div class="accordion-body">
                 <p>
-                  It stays in this browser on this device. A new order replaces
-                  the saved one, and you can delete it any time in the order
-                  history.
+                  Returns are free within 30 days of delivery, as long as the
+                  tee is unworn and unwashed.
+                </p>
+              </div>
+            </details>
+            <details class="accordion">
+              <summary>How do I keep it white?</summary>
+              <div class="accordion-body">
+                <p>
+                  Wash cold with whites or light colors, skip the bleach, and
+                  tumble dry low or hang dry.
                 </p>
               </div>
             </details>
@@ -760,63 +773,152 @@
       </section>
     </main>
 
-    <dialog id="bag-drawer" class="drawer" aria-labelledby="bag-title">
-      <div class="drawer-bar">
-        <h2 id="bag-title" class="drawer-title">Your demo bag</h2>
-        <button id="bag-close" class="text-button" type="button">
-          Close demo bag
+    <dialog id="add-modal" class="modal" aria-labelledby="modal-title">
+      <div class="modal-bar">
+        <h2 id="modal-title" class="modal-title">Add to bag</h2>
+        <button
+          id="modal-close"
+          class="icon-button"
+          type="button"
+          aria-label="Close"
+        >
+          ×
         </button>
       </div>
-      <section id="demo-bag" class="drawer-section">
-        <p
-          id="bag-status"
-          class="bag-message"
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          Your demo bag is empty. Choose a size to try it.
+      <div class="modal-body">
+        <div class="modal-product">
+          <img
+            src="assets/photos/tee-front-640.jpg"
+            alt=""
+            width="640"
+            height="801"
+          />
+          <div>
+            <p class="modal-name">The Staple Cut White Tee</p>
+            <p>Color: <strong>White</strong></p>
+            <a id="modal-details" href="#details">See all item details</a>
+          </div>
+        </div>
+        <hr class="modal-rule" />
+        <div class="modal-options">
+          <div class="modal-field">
+            <label for="modal-size">Size</label>
+            <select id="modal-size">
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label for="modal-qty">Quantity</label>
+            <select id="modal-qty">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+            </select>
+          </div>
+        </div>
+        <p class="price price-sale">
+          <span class="price-now" data-unit-price>$22.40</span>
+          <span data-sale-only
+            ><s class="price-was"
+              ><span class="visually-hidden">Regular price </span>$28.00</s
+            >
+            <span class="sale-tag">Holiday sale −20%</span></span
+          >
         </p>
-        <ul id="bag-items" class="bag-items"></ul>
-        <p id="bag-total" class="bag-total">Total: $0 USD</p>
-        <div class="bag-actions">
+        <p class="modal-total">
+          Total: <strong id="modal-total">$22.40</strong>
+        </p>
+        <p class="delivery-line">
+          <strong>FREE delivery</strong>
+          <span data-delivery-date>in 5 days</span>
+        </p>
+        <p class="xmas-line" data-before-christmas hidden>
+          Arrives before Christmas
+        </p>
+        <div class="modal-actions">
           <button
-            id="place-order"
+            id="modal-cancel"
+            class="button button-secondary"
+            type="button"
+          >
+            Cancel
+          </button>
+          <button
+            id="modal-confirm"
             class="button button-primary"
             type="button"
-            disabled
           >
-            Place demo order
-          </button>
-          <button id="clear-bag" class="text-button" type="button" disabled>
-            Empty demo bag
+            Add to bag
           </button>
         </div>
-        <p class="field-help">
-          No details are needed. Your bag stays in this browser tab until you
-          place a demo order or close the tab.
-          <a href="#order-history">Go to demo order history</a>
-        </p>
-      </section>
-      <section
-        id="order-history"
-        class="drawer-section"
-        aria-labelledby="history-title"
-      >
-        <h2 id="history-title" class="drawer-subtitle">Demo order history</h2>
+      </div>
+    </dialog>
+
+    <dialog id="cart" class="drawer cart" aria-labelledby="cart-title">
+      <div class="drawer-bar">
+        <h2 id="cart-title" class="drawer-title">Shopping bag</h2>
+        <button id="cart-close" class="text-button" type="button">Close</button>
+      </div>
+      <div id="cart-view" class="drawer-section">
         <p
-          id="history-status"
-          class="bag-message"
+          id="cart-status"
+          class="visually-hidden"
           role="status"
           aria-live="polite"
           aria-atomic="true"
-          tabindex="-1"
-        >
-          No saved demo order yet.
+        ></p>
+        <p id="cart-free" class="free-note" hidden>
+          <span class="check" aria-hidden="true">✓</span> Your order qualifies
+          for FREE delivery.
         </p>
-        <dl id="order-record" class="order-record" hidden>
+        <ul id="cart-items" class="cart-items"></ul>
+        <div id="cart-empty" class="cart-empty">
+          <p>Your bag is empty.</p>
+          <button
+            id="cart-continue"
+            class="button button-secondary"
+            type="button"
+          >
+            Continue shopping
+          </button>
+        </div>
+        <div id="cart-summary" class="cart-summary" hidden>
+          <p class="cart-subtotal">
+            Subtotal (<span id="cart-items-label">0 items</span>):
+            <strong id="cart-subtotal">$0.00</strong>
+          </p>
+          <p id="cart-savings" class="cart-savings" hidden></p>
+          <label class="gift-check"
+            ><input id="cart-gift" type="checkbox" /> This order contains a
+            gift</label
+          >
+          <button
+            id="place-order"
+            class="button button-primary place-order"
+            type="button"
+          >
+            Place order
+          </button>
+        </div>
+      </div>
+      <div id="order-view" class="drawer-section order-view" hidden>
+        <p class="order-check" aria-hidden="true">✓</p>
+        <h3 id="order-title" class="order-title" tabindex="-1">
+          Order placed. Thank you!
+        </h3>
+        <dl class="order-record">
           <div>
-            <dt>Reference</dt>
+            <dt>Order number</dt>
             <dd id="order-reference"></dd>
           </div>
           <div>
@@ -828,50 +930,24 @@
             <dd id="order-total"></dd>
           </div>
           <div>
-            <dt>Placed</dt>
+            <dt>Arriving</dt>
             <dd id="order-date"></dd>
           </div>
         </dl>
-        <button id="clear-order" class="text-button" type="button" hidden>
-          Clear demo order
-        </button>
-        <div
-          id="clear-confirm"
-          class="clear-confirm"
-          role="group"
-          aria-labelledby="clear-confirm-text"
-          hidden
-        >
-          <p id="clear-confirm-text">
-            Delete this saved demo order? This cannot be undone. Nothing was
-            charged.
-          </p>
-          <button
-            id="clear-confirm-yes"
-            class="button button-secondary"
-            type="button"
-          >
-            Delete order
-          </button>
-          <button id="clear-confirm-no" class="text-button" type="button">
-            Cancel
-          </button>
-        </div>
-        <p class="field-help">
-          Only the latest demo order is kept: placing a new order replaces the
-          previous one. It stays in this browser on this site, and both versions
-          of the store read the same saved order.
+        <p id="order-gift" class="order-gift" hidden>
+          Gift wrapped, free of charge.
         </p>
-      </section>
+        <button id="order-done" class="button button-secondary" type="button">
+          Continue shopping
+        </button>
+      </div>
     </dialog>
 
     <footer class="site-footer">
       <div class="wrap">
         <div class="footer-top">
           <p class="footer-statement">One shirt. <em>Done right.</em></p>
-          <a class="button button-light" href="version-b.html"
-            >Shop the white tee</a
-          >
+          <a class="button button-light" href="#shop">Shop the white tee</a>
         </div>
         <div class="footer-grid">
           <div class="footer-brand">
@@ -880,21 +956,19 @@
               The everyday white tee, cut close and made to be worn on repeat.
             </p>
           </div>
-          <nav aria-label="Store links">
+          <nav aria-label="Shop links">
             <h2>Shop</h2>
             <ul>
-              <li><a href="version-b.html">The White Tee</a></li>
-              <li><a href="index.html#collection">Coming soon</a></li>
-              <li><a href="index.html#lookbook">Lookbook</a></li>
-              <li><a href="version-b.html#faq">Questions</a></li>
+              <li><a href="#shop">The White Tee</a></li>
+              <li><a href="#worn">Lookbook</a></li>
+              <li><a href="#size-guide">Size guide</a></li>
             </ul>
           </nav>
-          <nav aria-label="Project links">
-            <h2>Project</h2>
+          <nav aria-label="Help links">
+            <h2>Help</h2>
             <ul>
-              <li><a href="styleguide.html">Brand guide</a></li>
-              <li><a href="studio.html">Studio overview</a></li>
-              <li><a href="index.html">Version A</a></li>
+              <li><a href="#shipping-returns">Shipping and returns</a></li>
+              <li><a href="#faq">Questions</a></li>
             </ul>
           </nav>
           <div>
@@ -928,12 +1002,10 @@
           </div>
         </div>
         <p class="footer-legal">
-          The lifestyle photographs credited above are from Pexels, used under
-          the <a href="https://www.pexels.com/license/">Pexels License</a>. They
-          show people in plain white tees as style references and are not Staple
-          Cut garments. The campaign and product images were created for this
-          concept. Staple Cut is a fictional concept for a course project:
-          nothing is sold, shipped or charged.
+          © 2026 Staple Cut. Lifestyle photographs by the photographers credited
+          above, via <a href="https://www.pexels.com/license/">Pexels</a>.
+          Staple Cut is a student design project for NJIT IS117; orders placed
+          on this site are not charged or shipped.
         </p>
       </div>
     </footer>
