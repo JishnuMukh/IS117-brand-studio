@@ -1,0 +1,12 @@
+Fonts used by the Staple Cut pages
+
+archivo-latin.woff2
+  Archivo (variable: weight 100-900, width 62-125), latin subset.
+  Designed by Omnibus-Type. SIL Open Font License 1.1.
+
+instrument-serif-latin.woff2, instrument-serif-italic-latin.woff2
+  Instrument Serif regular and italic, latin subset.
+  Designed by Instrument. SIL Open Font License 1.1.
+
+Both files were downloaded from Google Fonts on 2026-12-12.
+License text: https://openfontlicense.org/open-font-license-official-text/
