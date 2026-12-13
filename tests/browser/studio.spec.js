@@ -334,6 +334,29 @@ for (const [version, route] of versions) {
   });
 }
 
+for (const [version, route] of versions) {
+  test(`${version}: choosing a thumbnail changes the large product photo`, async ({
+    page,
+  }) => {
+    await page.goto(route);
+    const main = page.locator(".gallery-main img");
+    const thumbs = page.locator(".gallery-thumb");
+    await expect(thumbs).toHaveCount(6);
+    await expect(thumbs.first()).toHaveAttribute("aria-pressed", "true");
+    const firstAlt = await main.getAttribute("alt");
+    await thumbs.nth(2).click();
+    await expect(thumbs.nth(2)).toHaveAttribute("aria-pressed", "true");
+    await expect(thumbs.first()).toHaveAttribute("aria-pressed", "false");
+    await expect(main).not.toHaveAttribute("alt", firstAlt);
+    await expect
+      .poll(() => main.evaluate((image) => image.naturalWidth))
+      .toBeGreaterThan(0);
+    await thumbs.nth(1).click();
+    await expect(main).toHaveAttribute("src", "assets/white-shirt.svg");
+    await expect(main).not.toHaveAttribute("srcset", /.+/);
+  });
+}
+
 test("Version A leads with the story and Version B leads with the product", async ({
   page,
 }) => {
