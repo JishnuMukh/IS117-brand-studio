@@ -109,3 +109,7 @@ The student asked for a home page like the clothing stores researched earlier (A
 ### Update on 2026-12-13: Version B as a full shopping page
 
 Only `public/version-b.html` changed (new script `public/shop-b.js`). It has an add-to-bag pop-up, a shopping bag panel with quantity steppers, a gift option and an order confirmation, and a holiday sale (20% off through Dec 26, ending automatically). At the student's request the words "demo" and "concept" no longer appear on Version B; a footer line states it is a student design project and that orders are not charged or shipped. Version A is unchanged.
+
+### Update on 2026-12-13 (later): home page joined to the Version B buying page
+
+`public/index.html` now uses the Version B holiday bar, header, wording and shopping bag (`public/shop-b.js`), and every white tee link goes to `public/version-b.html`. The bag is shared between the two pages for the browser tab. `public/tee.html` is unchanged and no longer linked from the home page.
