@@ -60,10 +60,8 @@ test("keyboard: the skip link reaches main and the size controls work without a 
   await expect(page.locator("#bag-count")).toHaveText("1");
 });
 
-const versions = [
-  ["Version A", "/tee.html"],
-  ["Version B", "/version-b.html"],
-];
+// Version B has its own pop-up and bag; its tests are further down.
+const versions = [["Version A", "/tee.html"]];
 
 const addShirt = async (page, size) => {
   await page.locator(`input[name="size"][value="${size}"]`).check();
@@ -484,19 +482,6 @@ test("the demo bag follows the shopper from the product page to the home page in
   await expect(page.locator("#bag-count")).toHaveText("0");
 });
 
-test("both versions read the same saved demo order", async ({ page }) => {
-  await page.goto("/tee.html");
-  await addShirt(page, "L");
-  await openBag(page);
-  await page.getByRole("button", { name: "Place demo order" }).click();
-  const reference = (
-    await page.locator("#order-reference").textContent()
-  ).trim();
-  await page.goto("/version-b.html");
-  await expect(page.locator("#order-reference")).toHaveText(reference);
-  await expect(page.locator("#order-total")).toHaveText("$28 USD");
-});
-
 for (const route of [
   "/",
   "/tee.html",
@@ -577,3 +562,223 @@ for (const route of [
     await expect(page.getByRole("main")).toBeVisible();
   });
 }
+
+// ---------------------------------------------------------------- Version B
+
+const SALE_DAY = new Date("2026-12-15T10:00:00");
+
+const pickAndAdd = async (page, size, quantity = "1") => {
+  await page.locator(`input[name="size"][value="${size}"]`).check();
+  await page.locator("#quantity").fill(quantity);
+  await page.getByRole("button", { name: "Add to bag", exact: true }).click();
+  await expect(page.locator("#add-modal")).toBeVisible();
+};
+
+const confirmAdd = async (page) => {
+  await page.locator("#modal-confirm").click();
+  await expect(page.locator("#add-modal")).toBeHidden();
+  await expect(page.locator("#cart")).toBeVisible();
+};
+
+test.describe("Version B", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.clock.setFixedTime(SALE_DAY);
+    await page.goto("/version-b.html");
+  });
+
+  test("the holiday sale price shows with the regular price struck through", async ({
+    page,
+  }) => {
+    const box = page.locator(".buy-box");
+    await expect(box.locator(".price-now")).toHaveText("$22.40");
+    await expect(box.locator(".price-was")).toContainText("$28.00");
+    await expect(box.locator(".sale-tag")).toHaveText("Holiday sale −20%");
+    await expect(page.getByLabel("Holiday sale")).toContainText(
+      "20% off the White Tee through Dec 26",
+    );
+  });
+
+  test("negative: no size shows the error and no pop-up opens", async ({
+    page,
+  }) => {
+    await page.getByRole("button", { name: "Add to bag", exact: true }).click();
+    await expect(page.locator("#size-error")).toBeVisible();
+    await expect(page.locator("#add-modal")).toBeHidden();
+    await expect(page.locator("#cart-count")).toHaveText("0");
+  });
+
+  test("negative: a quantity of 0, 11 or nothing is refused", async ({
+    page,
+  }) => {
+    await page.locator('input[name="size"][value="M"]').check();
+    for (const bad of ["0", "11", ""]) {
+      await page.locator("#quantity").fill(bad);
+      await page
+        .getByRole("button", { name: "Add to bag", exact: true })
+        .click();
+      await expect(page.locator("#quantity-error")).toBeVisible();
+      await expect(page.locator("#add-modal")).toBeHidden();
+    }
+    await expect(page.locator("#cart-count")).toHaveText("0");
+  });
+
+  test("the pop-up shows the chosen size, quantity, total and delivery, then fills the bag", async ({
+    page,
+  }) => {
+    await pickAndAdd(page, "M", "2");
+    const modal = page.locator("#add-modal");
+    await expect(
+      modal.getByRole("heading", { name: "Add to bag" }),
+    ).toBeVisible();
+    await expect(page.locator("#modal-size")).toHaveValue("M");
+    await expect(page.locator("#modal-qty")).toHaveValue("2");
+    await expect(page.locator("#modal-total")).toHaveText("$44.80");
+    await expect(modal.getByText("Arrives before Christmas")).toBeVisible();
+    await expect(modal.locator(".delivery-line")).toContainText(
+      "FREE delivery Sun, Dec 20",
+    );
+    await confirmAdd(page);
+    await expect(page.locator("#cart-count")).toHaveText("2");
+    await expect(page.locator("#cart-items")).toContainText("Size: M");
+    await expect(page.locator("#cart-items-label")).toHaveText("2 items");
+    await expect(page.locator("#cart-subtotal")).toHaveText("$44.80");
+    await expect(page.locator("#cart-savings")).toHaveText(
+      "You save $11.20 with the holiday sale.",
+    );
+    await expect(page.locator("#cart-free")).toBeVisible();
+  });
+
+  test("Cancel and Escape close the pop-up without adding anything", async ({
+    page,
+  }) => {
+    await pickAndAdd(page, "S");
+    await page.getByRole("button", { name: "Cancel" }).click();
+    await expect(page.locator("#add-modal")).toBeHidden();
+    await expect(
+      page.getByRole("button", { name: "Add to bag", exact: true }),
+    ).toBeFocused();
+    await page.getByRole("button", { name: "Add to bag", exact: true }).click();
+    await expect(page.locator("#add-modal")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#add-modal")).toBeHidden();
+    await expect(page.locator("#cart-count")).toHaveText("0");
+  });
+
+  test("changing the size in the pop-up adds that size", async ({ page }) => {
+    await pickAndAdd(page, "S");
+    await page.locator("#modal-size").selectOption("L");
+    await page.locator("#modal-qty").selectOption("3");
+    await expect(page.locator("#modal-total")).toHaveText("$67.20");
+    await confirmAdd(page);
+    await expect(page.locator("#cart-items")).toContainText("Size: L");
+    await expect(page.locator("#cart-items")).not.toContainText("Size: S");
+    await expect(page.locator('input[name="size"][value="L"]')).toBeChecked();
+  });
+
+  test("the stepper adds, removes and deletes, and the totals follow", async ({
+    page,
+  }) => {
+    await pickAndAdd(page, "M");
+    await confirmAdd(page);
+    await page.getByRole("button", { name: "Add one size M" }).click();
+    await expect(page.locator(".stepper-value")).toHaveText("2");
+    await expect(page.locator("#cart-subtotal")).toHaveText("$44.80");
+    await page.getByRole("button", { name: "Remove one size M" }).click();
+    await expect(page.locator(".stepper-value")).toHaveText("1");
+    await expect(page.locator("#cart-subtotal")).toHaveText("$22.40");
+    await page.getByRole("button", { name: "Delete size M" }).first().click();
+    await expect(page.locator("#cart-empty")).toBeVisible();
+    await expect(page.locator("#cart-summary")).toBeHidden();
+    await expect(page.locator("#cart-count")).toHaveText("0");
+  });
+
+  test("placing an order shows a confirmation and empties the bag", async ({
+    page,
+  }) => {
+    await pickAndAdd(page, "L");
+    await confirmAdd(page);
+    await page.getByLabel("This order contains a gift").check();
+    await page.getByRole("button", { name: "Place order" }).click();
+    await expect(page.locator("#order-title")).toHaveText(
+      "Order placed. Thank you!",
+    );
+    await expect(page.locator("#order-title")).toBeFocused();
+    expect(
+      (await page.locator("#order-reference").textContent()).trim(),
+    ).toMatch(/^SC-[A-Z0-9]+$/);
+    await expect(page.locator("#order-items")).toHaveText("1 × size L");
+    await expect(page.locator("#order-total")).toHaveText("$22.40");
+    await expect(page.locator("#order-gift")).toBeVisible();
+    await expect(page.locator("#cart-count")).toHaveText("0");
+    await page.getByRole("button", { name: "Continue shopping" }).click();
+    await expect(page.locator("#cart")).toBeHidden();
+    await page.getByRole("button", { name: "Open shopping bag" }).click();
+    await expect(page.locator("#cart-empty")).toBeVisible();
+  });
+
+  test("the bag is kept when the page reloads in the same tab", async ({
+    page,
+  }) => {
+    await pickAndAdd(page, "M", "2");
+    await confirmAdd(page);
+    await page.reload();
+    await expect(page.locator("#cart-count")).toHaveText("2");
+  });
+
+  test("the pop-up and the bag pass automated accessibility checks", async ({
+    page,
+  }) => {
+    const scan = async () => {
+      const results = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .analyze();
+      expect(results.violations).toEqual([]);
+    };
+    await pickAndAdd(page, "M");
+    await scan();
+    await confirmAdd(page);
+    await scan();
+  });
+
+  test("no page text, label or title uses the words demo or concept", async ({
+    page,
+  }) => {
+    const wording = () =>
+      page.evaluate(() =>
+        [
+          document.title,
+          document.body.innerText,
+          ...[...document.querySelectorAll("dialog")].map(
+            (dialog) => dialog.textContent,
+          ),
+          ...[...document.querySelectorAll("[alt], [aria-label], [title]")].map(
+            (element) =>
+              `${element.getAttribute("alt") ?? ""} ${element.getAttribute("aria-label") ?? ""} ${element.getAttribute("title") ?? ""}`,
+          ),
+          document.querySelector('meta[name="description"]').content,
+        ].join(" "),
+      );
+    expect(await wording()).not.toMatch(/demo|concept/i);
+    await pickAndAdd(page, "M");
+    await confirmAdd(page);
+    expect(await wording()).not.toMatch(/demo|concept/i);
+  });
+});
+
+test("Version B: after the holiday sale the regular price returns", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date("2027-01-05T10:00:00"));
+  await page.goto("/version-b.html");
+  await expect(page.locator(".buy-box .price-now")).toHaveText("$28.00");
+  await expect(page.locator(".buy-box .price-was")).toBeHidden();
+  await expect(page.locator(".gallery-badge")).toBeHidden();
+  await expect(page.getByLabel("Holiday sale")).toContainText(
+    "Free delivery on every order.",
+  );
+  await page.locator('input[name="size"][value="M"]').check();
+  await page.getByRole("button", { name: "Add to bag", exact: true }).click();
+  await expect(page.locator("#modal-total")).toHaveText("$28.00");
+  await expect(page.getByText("Arrives before Christmas")).toHaveCount(2);
+  await expect(page.getByText("Arrives before Christmas").first()).toBeHidden();
+});
