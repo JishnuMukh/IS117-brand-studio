@@ -5,450 +5,935 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Staple Cut is an everyday T-shirt concept focused on fit and comfort, with a mostly neutral visual identity and cobalt accents."
+      content="Staple Cut is an everyday white T-shirt concept store focused on fit and comfort. A classroom concept: nothing is sold and nothing is charged."
     />
     <title>Staple Cut — everyday T-shirt concept (Version A)</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="shop.css" />
     <script src="shop.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <aside class="starter-notice" aria-label="Concept information">
+    <aside class="announce" aria-label="Concept information">
       <span
-        ><strong
-          >Staple Cut / daily-wear concept. Version A: everyday life
-          first.</strong
-        >
-        Fit and comfort are design priorities; product performance has not been
-        tested.</span
+        ><strong>Staple Cut is a concept store.</strong> Nothing is sold and
+        nothing is charged. Version A: everyday life first.</span
       >
       <a href="styleguide.html"
         >Brand guide <span aria-hidden="true">↗</span></a
       >
     </aside>
-    <header class="site-header wrap">
-      <a
-        class="brand-link"
-        href="index.html"
-        aria-label="Staple Cut storefront home"
-        ><img
-          class="wordmark"
-          src="assets/staple-cut-logo.svg"
-          alt="Staple Cut one-color logo with interlocking S and C"
-          width="60"
-          height="54"
-      /></a>
-      <nav class="main-nav" aria-label="Main navigation">
-        <a class="nav-link" href="index.html" aria-current="page">Shop</a>
-        <a class="nav-link" href="styleguide.html">Style guide</a>
-        <a class="nav-link" href="version-b.html">Version B</a>
-        <a class="nav-link" href="studio.html"
-          >Studio <span aria-hidden="true">↗</span></a
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a
+          class="brand-link"
+          href="index.html"
+          aria-label="Staple Cut storefront home"
+          ><img
+            class="wordmark"
+            src="assets/staple-cut-logo.svg"
+            alt="Staple Cut one-color logo with interlocking S and C"
+            width="60"
+            height="54"
+        /></a>
+        <a class="bag-link" href="#demo-bag" aria-label="View demo bag"
+          >Demo bag <span id="bag-count" class="bag-count">0</span></a
         >
-      </nav>
-      <a class="bag-link" href="#demo-bag" aria-label="View demo bag"
-        >Demo bag <span id="bag-count" class="bag-count">0</span></a
-      >
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link" href="#shop">Shop</a>
+          <a class="nav-link" href="#worn">See it worn</a>
+          <a class="nav-link" href="#faq">Questions</a>
+          <a class="nav-link" href="styleguide.html">Style guide</a>
+          <a class="nav-link" href="version-b.html">Version B</a>
+          <a class="nav-link" href="studio.html"
+            >Studio <span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
     </header>
 
     <main id="main">
-      <section class="product-section wrap" aria-labelledby="product-title">
-        <div class="product-visual">
-          <div class="visual-label">
-            <span>001 / Staple Cut</span><span>Everyday concept</span>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span> Staple Cut /
+            everyday white tee
+          </p>
+          <h1 id="hero-title">
+            Your <span class="nowrap">no-thought</span> daily uniform.
+          </h1>
+          <p class="hero-lead">
+            A considered everyday tee, designed with a focus on fit and comfort.
+            One shirt, one color, nothing to decide.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#shop"
+              >Shop the tee <span aria-hidden="true">↓</span></a
+            >
+            <a class="button button-secondary" href="#worn">See it worn</a>
           </div>
+        </div>
+        <div class="hero-media">
           <img
-            class="shirt-image"
-            src="assets/white-shirt.svg"
-            alt="Plain white, unbranded short-sleeved T-shirt"
-            width="800"
-            height="880"
+            src="assets/photos/man-light-wall-2000.jpg"
+            srcset="
+              assets/photos/man-light-wall-640.jpg   640w,
+              assets/photos/man-light-wall-1200.jpg 1200w,
+              assets/photos/man-light-wall-2000.jpg 2000w
+            "
+            sizes="(max-width: 64rem) 100vw, 55vw"
+            alt="A smiling man in a plain white crew-neck T-shirt standing against a light wall"
+            width="2000"
+            height="1333"
+            decoding="async"
             fetchpriority="high"
           />
-          <div class="image-caption">
-            <span>A familiar shape. A considered daily uniform.</span
-            ><span aria-hidden="true">↙</span>
-          </div>
-          <fieldset class="trouser-field" aria-describedby="trouser-help">
-            <legend>Preview with trousers (optional)</legend>
-            <p id="trouser-help" class="field-help">
-              A styling idea only. Trousers are not sold here and are not added
-              to your demo bag.
-            </p>
-            <div class="size-options trouser-options">
-              <label class="size-option"
-                ><input
-                  type="radio"
-                  name="trousers"
-                  value="none"
-                  checked
-                /><span>None</span></label
-              >
-              <label class="size-option"
-                ><input type="radio" name="trousers" value="navy" /><span
-                  >Navy</span
-                ></label
-              >
-              <label class="size-option"
-                ><input type="radio" name="trousers" value="black" /><span
-                  >Black</span
-                ></label
-              >
-            </div>
-            <figure
-              id="trouser-preview"
-              class="trouser-preview"
-              data-trouser="none"
-              hidden
-            >
-              <svg
-                viewBox="0 0 240 300"
-                width="240"
-                height="300"
-                aria-hidden="true"
-              >
-                <path
-                  class="trouser-shape"
-                  d="M60 138H180L186 292H126L120 195L114 292H54Z"
-                />
-                <path
-                  class="trouser-tee"
-                  d="M80 20 50 35 20 70 42 90 58 78V152H182V78L198 90 220 70 190 35 160 20Q120 45 80 20Z"
-                />
-              </svg>
-              <figcaption id="trouser-caption" class="field-help"></figcaption>
-            </figure>
-          </fieldset>
-        </div>
-        <div class="product-information">
-          <p class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span> Daily essential
-            / concept
-          </p>
-          <h1 id="product-title">Your no-thought daily uniform.</h1>
-          <p class="product-intro">
-            A considered everyday tee, designed with a focus on fit and comfort.
-          </p>
-          <p class="muted product-description">
-            Staple Cut is for people who reach for a comfortable shirt through
-            everyday routines. This is a brand concept; product materials,
-            measurements, and performance have not been verified.
-          </p>
         </div>
       </section>
+      <ul class="facts-strip" aria-label="Store facts">
+        <li>Fictional $28 price</li>
+        <li>Demo sizes S to XL</li>
+        <li>Nothing is charged or sent</li>
+        <li>Your order is saved in this browser</li>
+      </ul>
 
-      <section class="routine-section wrap" aria-labelledby="routine-title">
-        <div class="routine-heading">
+      <section class="section wrap" aria-labelledby="routine-title">
+        <div class="section-head">
           <p class="eyebrow">
             <span class="status-dot" aria-hidden="true"></span> Staple Cut /
             everyday rotation
           </p>
           <h2 id="routine-title">For the days you already have.</h2>
-          <p class="muted">
+          <p>
             Hot-Sunday errands set the scene: a concrete, comfort-focused day
             out in public. This use case describes the audience, not tested
             product performance.
           </p>
         </div>
         <div class="routine-grid">
-          <article class="routine-card routine-card-featured">
+          <article class="routine-card">
+            <img
+              src="assets/photos/man-outdoors-1200.jpg"
+              srcset="
+                assets/photos/man-outdoors-640.jpg   640w,
+                assets/photos/man-outdoors-1200.jpg 1200w
+              "
+              sizes="(max-width: 40rem) 100vw, 50vw"
+              alt="A man in a plain white T-shirt and light jeans standing outdoors with greenery behind him"
+              width="1200"
+              height="1800"
+              decoding="async"
+            />
             <span class="micro-label">01 / Warm weather</span>
             <h3>Hot-Sunday errands</h3>
           </article>
           <article class="routine-card">
+            <img
+              src="assets/photos/woman-beige-1200.jpg"
+              srcset="
+                assets/photos/woman-beige-640.jpg   640w,
+                assets/photos/woman-beige-1200.jpg 1200w
+              "
+              sizes="(max-width: 40rem) 50vw, 25vw"
+              alt="A woman in a plain white T-shirt and light jeans against a beige wall, shown from the neck down"
+              width="1200"
+              height="695"
+              decoding="async"
+            />
             <span class="micro-label">02 / At home</span>
             <h3>Lounging and slow mornings</h3>
           </article>
           <article class="routine-card">
+            <img
+              src="assets/photos/man-grey-studio-1200.jpg"
+              srcset="
+                assets/photos/man-grey-studio-640.jpg   640w,
+                assets/photos/man-grey-studio-1200.jpg 1200w
+              "
+              sizes="(max-width: 40rem) 50vw, 25vw"
+              alt="A young man in a white T-shirt sitting with his arms crossed against a dark grey studio backdrop"
+              width="1200"
+              height="1729"
+              decoding="async"
+            />
             <span class="micro-label">03 / Travel</span>
             <h3>Long flights</h3>
           </article>
           <article class="routine-card">
+            <img
+              src="assets/photos/woman-pastel-1200.jpg"
+              srcset="
+                assets/photos/woman-pastel-640.jpg   640w,
+                assets/photos/woman-pastel-1200.jpg 1200w
+              "
+              sizes="(max-width: 40rem) 50vw, 25vw"
+              alt="A woman with curly hair in a plain white T-shirt and jeans against a pastel backdrop"
+              width="1200"
+              height="1800"
+              decoding="async"
+            />
             <span class="micro-label">04 / Weekend</span>
             <h3>Relaxed brunch</h3>
           </article>
         </div>
-        <div class="routine-benefits">
-          <p class="micro-label">Why this routine may help</p>
-          <ul class="benefit-list">
-            <li>Makes the concept’s intended use concrete.</li>
-            <li>Helps visitors compare the scenario with their own routine.</li>
-          </ul>
-        </div>
+        <p class="routine-note">
+          The scenes are illustrative stock photos, not Staple Cut customers.
+          Why this routine may help: it makes the concept’s intended use
+          concrete and lets visitors compare it with their own week.
+        </p>
       </section>
 
-      <section class="bag-section wrap" aria-labelledby="buy-title">
-        <div>
-          <p class="eyebrow">Staple Cut / the shirt</p>
-          <h2 id="buy-title">Pick your size.</h2>
-        </div>
-        <div class="bag-details buy-details">
-          <div class="price-row">
-            <p class="price">$28 <span>USD</span></p>
-            <span class="micro-label">Fictional demo price</span>
+      <section id="shop" class="section wrap" aria-labelledby="product-title">
+        <div class="shop-grid">
+          <div class="gallery" role="group" aria-label="Product photos">
+            <figure class="gallery-tile">
+              <img
+                class="flat-drawing"
+                src="assets/white-shirt.svg"
+                alt="Plain white, unbranded short-sleeved T-shirt, flat drawing"
+                width="800"
+                height="880"
+              />
+            </figure>
+            <figure class="gallery-tile">
+              <img
+                src="assets/photos/man-studio-jeans-1200.jpg"
+                srcset="
+                  assets/photos/man-studio-jeans-640.jpg   640w,
+                  assets/photos/man-studio-jeans-1200.jpg 1200w
+                "
+                sizes="(max-width: 64rem) 50vw, 30vw"
+                alt="A man in a white T-shirt and dark jeans standing in a bright studio"
+                width="1200"
+                height="1797"
+                decoding="async"
+              />
+            </figure>
+            <figure class="gallery-tile">
+              <img
+                src="assets/photos/woman-pastel-1200.jpg"
+                srcset="
+                  assets/photos/woman-pastel-640.jpg   640w,
+                  assets/photos/woman-pastel-1200.jpg 1200w
+                "
+                sizes="(max-width: 64rem) 50vw, 30vw"
+                alt="A woman with curly hair in a plain white T-shirt and jeans against a pastel backdrop"
+                width="1200"
+                height="1800"
+                decoding="async"
+              />
+            </figure>
+            <figure class="gallery-tile">
+              <img
+                src="assets/photos/man-grey-studio-1200.jpg"
+                srcset="
+                  assets/photos/man-grey-studio-640.jpg   640w,
+                  assets/photos/man-grey-studio-1200.jpg 1200w
+                "
+                sizes="(max-width: 64rem) 50vw, 30vw"
+                alt="A young man in a white T-shirt sitting with his arms crossed against a dark grey studio backdrop"
+                width="1200"
+                height="1729"
+                decoding="async"
+              />
+            </figure>
+            <figure class="gallery-tile">
+              <img
+                src="assets/photos/woman-curly-studio-1200.jpg"
+                srcset="
+                  assets/photos/woman-curly-studio-640.jpg   640w,
+                  assets/photos/woman-curly-studio-1200.jpg 1200w
+                "
+                sizes="(max-width: 64rem) 50vw, 30vw"
+                alt="A woman with curly hair in an oversized white T-shirt in a studio"
+                width="1200"
+                height="1800"
+                decoding="async"
+              />
+            </figure>
+            <figure class="gallery-tile">
+              <img
+                src="assets/photos/woman-cap-1200.jpg"
+                srcset="
+                  assets/photos/woman-cap-640.jpg   640w,
+                  assets/photos/woman-cap-1200.jpg 1200w
+                "
+                sizes="(max-width: 64rem) 50vw, 30vw"
+                alt="A woman in a white T-shirt, jeans and a cap with one hand on her hip"
+                width="1200"
+                height="1800"
+                decoding="async"
+              />
+            </figure>
+            <p class="gallery-note">
+              Photos show people in plain white tees as style references. They
+              are stock images, not Staple Cut garments, and the fit in each
+              photo is that photo’s own.
+            </p>
           </div>
-          <form id="product-form" class="product-form" novalidate>
-            <fieldset aria-describedby="size-help size-error">
-              <legend>Choose a size</legend>
-              <p id="size-help" class="field-help">
-                Demo sizes: S, M, L, and XL. These are demo choices only; no
-                real garment measurements are provided.
+
+          <div class="buy-box">
+            <div>
+              <p class="eyebrow">
+                <span class="status-dot" aria-hidden="true"></span> Daily
+                essential / concept
               </p>
-              <div class="size-options">
+              <h2 id="product-title" class="product-title">
+                The Staple Cut white tee
+              </h2>
+              <p class="product-tagline">
+                Your no-thought daily uniform: a considered everyday tee,
+                designed with a focus on fit and comfort.
+              </p>
+            </div>
+            <div class="price-row">
+              <p class="price">$28 <span>USD</span></p>
+              <span class="micro-label">Fictional demo price</span>
+            </div>
+            <p class="swatch-row">
+              <span class="swatch" aria-hidden="true"></span> Color: White
+            </p>
+            <form id="product-form" class="product-form" novalidate>
+              <fieldset aria-describedby="size-help size-error">
+                <legend>Choose a size</legend>
+                <p id="size-help" class="field-help">
+                  Demo sizes: S, M, L, and XL. These are demo choices only; no
+                  real garment measurements are provided.
+                </p>
+                <div class="size-options">
+                  <label class="size-option"
+                    ><input type="radio" name="size" value="S" /><span
+                      >S</span
+                    ></label
+                  >
+                  <label class="size-option"
+                    ><input type="radio" name="size" value="M" /><span
+                      >M</span
+                    ></label
+                  >
+                  <label class="size-option"
+                    ><input type="radio" name="size" value="L" /><span
+                      >L</span
+                    ></label
+                  >
+                  <label class="size-option"
+                    ><input type="radio" name="size" value="XL" /><span
+                      >XL</span
+                    ></label
+                  >
+                </div>
+                <p id="size-error" class="field-error" role="alert" hidden>
+                  Choose a size before adding the shirt to your demo bag.
+                </p>
+              </fieldset>
+              <div class="quantity-field">
+                <label class="quantity-label" for="quantity">Quantity</label>
+                <input
+                  id="quantity"
+                  class="quantity-input"
+                  name="quantity"
+                  type="number"
+                  min="1"
+                  max="10"
+                  step="1"
+                  value="1"
+                  inputmode="numeric"
+                  aria-describedby="quantity-help quantity-error"
+                />
+                <p id="quantity-help" class="field-help">
+                  From 1 to 10 shirts.
+                </p>
+                <p id="quantity-error" class="field-error" role="alert" hidden>
+                  Enter a whole quantity from 1 to 10.
+                </p>
+              </div>
+              <button class="button button-primary add-button" type="submit">
+                Add to demo bag <span aria-hidden="true">↗</span>
+              </button>
+              <p id="add-message" class="add-message" hidden>
+                <span id="add-message-text"></span>
+                <a href="#demo-bag">View demo bag</a>
+              </p>
+            </form>
+            <p class="demo-disclaimer">
+              A classroom interaction, using fictional product data. No order,
+              payment, or personal information is collected.
+            </p>
+            <ul class="assurance-list">
+              <li>One plain white tee in four demo sizes</li>
+              <li>Order saved in this browser only, never sent anywhere</li>
+              <li>Nothing is charged, so there is nothing to return</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="details-grid">
+          <div
+            class="accordion-group"
+            role="group"
+            aria-label="Product details"
+          >
+            <details class="accordion" open>
+              <summary>Design brief and fit</summary>
+              <div class="accordion-body">
+                <p>
+                  Staple Cut is for people who reach for a comfortable shirt
+                  through everyday routines. Comfort and a dependable fit are
+                  the design priorities.
+                </p>
+                <p>
+                  This is a brand concept; product materials, measurements, and
+                  performance have not been verified.
+                </p>
+              </div>
+            </details>
+            <details class="accordion">
+              <summary>Fabric and care</summary>
+              <div class="accordion-body">
+                <p>
+                  Not specified. A concept product has no verified fabric
+                  composition, weight or care instructions, and this page does
+                  not invent them.
+                </p>
+              </div>
+            </details>
+            <details class="accordion">
+              <summary>Shipping and returns</summary>
+              <div class="accordion-body">
+                <p>
+                  Nothing ships and nothing is charged, so this store has no
+                  delivery or returns policy to show.
+                </p>
+              </div>
+            </details>
+          </div>
+          <div class="style-panel">
+            <fieldset aria-describedby="trouser-help">
+              <legend>Preview with trousers (optional)</legend>
+              <p id="trouser-help" class="field-help">
+                A styling idea only. Trousers are not sold here and are not
+                added to your demo bag.
+              </p>
+              <div class="size-options trouser-options">
                 <label class="size-option"
-                  ><input type="radio" name="size" value="S" /><span
-                    >S</span
+                  ><input
+                    type="radio"
+                    name="trousers"
+                    value="none"
+                    checked
+                  /><span>None</span></label
+                >
+                <label class="size-option"
+                  ><input type="radio" name="trousers" value="navy" /><span
+                    >Navy</span
                   ></label
                 >
                 <label class="size-option"
-                  ><input type="radio" name="size" value="M" /><span
-                    >M</span
-                  ></label
-                >
-                <label class="size-option"
-                  ><input type="radio" name="size" value="L" /><span
-                    >L</span
-                  ></label
-                >
-                <label class="size-option"
-                  ><input type="radio" name="size" value="XL" /><span
-                    >XL</span
+                  ><input type="radio" name="trousers" value="black" /><span
+                    >Black</span
                   ></label
                 >
               </div>
-              <p id="size-error" class="field-error" role="alert" hidden>
-                Choose a size before adding the shirt to your demo bag.
-              </p>
+              <figure
+                id="trouser-preview"
+                class="trouser-preview"
+                data-trouser="none"
+                hidden
+              >
+                <svg
+                  viewBox="0 0 240 300"
+                  width="240"
+                  height="300"
+                  aria-hidden="true"
+                >
+                  <path
+                    class="trouser-shape"
+                    d="M60 138H180L186 292H126L120 195L114 292H54Z"
+                  />
+                  <path
+                    class="trouser-tee"
+                    d="M80 20 50 35 20 70 42 90 58 78V152H182V78L198 90 220 70 190 35 160 20Q120 45 80 20Z"
+                  />
+                </svg>
+                <figcaption
+                  id="trouser-caption"
+                  class="field-help"
+                ></figcaption>
+              </figure>
             </fieldset>
-            <div class="quantity-field">
-              <label class="quantity-label" for="quantity">Quantity</label>
-              <input
-                id="quantity"
-                class="quantity-input"
-                name="quantity"
-                type="number"
-                min="1"
-                max="10"
-                step="1"
-                value="1"
-                inputmode="numeric"
-                aria-describedby="quantity-help quantity-error"
-              />
-              <p id="quantity-help" class="field-help">From 1 to 10 shirts.</p>
-              <p id="quantity-error" class="field-error" role="alert" hidden>
-                Enter a whole quantity from 1 to 10.
-              </p>
-            </div>
-            <button class="button button-primary add-button" type="submit">
-              Add to demo bag <span aria-hidden="true">↗</span>
-            </button>
-            <p id="add-message" class="add-message" hidden>
-              <span id="add-message-text"></span>
-              <a href="#demo-bag">View demo bag</a>
-            </p>
-          </form>
-          <p class="demo-disclaimer">
-            A classroom interaction, using fictional product data. No order,
-            payment, or personal information is collected.
-          </p>
-          <dl class="product-facts">
-            <div>
-              <dt>Color</dt>
-              <dd>White</dd>
-            </div>
-            <div>
-              <dt>Brand identity</dt>
-              <dd>Staple Cut / Everyday comfort concept</dd>
-            </div>
-            <div>
-              <dt>Design priority</dt>
-              <dd>Fit and comfort for frequent casual wear</dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      <section class="bag-section wrap" aria-labelledby="checklist-title">
-        <div>
-          <p class="eyebrow">Before you buy any tee</p>
-          <h2 id="checklist-title">Check what matters.</h2>
-        </div>
-        <div class="bag-details">
-          <details class="tee-checklist">
-            <summary>Free tee checklist: what to compare</summary>
-            <div class="checklist-content">
-              <p>
-                Before choosing any tee, compare details that matter to you:
-              </p>
-              <ul>
-                <li>Fabric composition and fabric weight</li>
-                <li>Garment measurements against a shirt you already like</li>
-                <li>Care instructions</li>
-                <li>Collar, seams, and hem construction</li>
-              </ul>
-              <p class="checklist-note">
-                Fabric labels do not prove soft feel, irritation-free wear, or
-                shape retention after washing; those outcomes need product
-                testing. This is general guidance, not a spec sheet for Staple
-                Cut, whose verified product details are not available.
-              </p>
-            </div>
-          </details>
-          <div class="checklist-benefits">
-            <p class="micro-label">Why this checklist may help</p>
-            <ul class="benefit-list">
-              <li>Shows which details to look for when comparing tees.</li>
-              <li>
-                Lets you compare fabric information with your preferences.
-              </li>
-              <li>Makes missing Staple Cut specifications clear.</li>
-            </ul>
           </div>
         </div>
       </section>
 
       <section
-        id="demo-bag"
-        class="bag-section wrap"
-        aria-labelledby="bag-title"
+        id="worn"
+        class="section section-tinted"
+        aria-labelledby="worn-title"
       >
-        <div>
-          <p class="eyebrow">A small working interaction</p>
-          <h2 id="bag-title">Your demo bag.</h2>
-        </div>
-        <div class="bag-details">
-          <p
-            id="bag-status"
-            class="bag-message"
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            Your demo bag is empty. Choose a size to try it.
-          </p>
-          <ul id="bag-items" class="bag-items"></ul>
-          <p id="bag-total" class="bag-total">Total: $0 USD</p>
-          <div class="bag-actions">
-            <button
-              id="place-order"
-              class="button button-primary"
-              type="button"
-              disabled
-            >
-              Place demo order <span aria-hidden="true">↗</span>
-            </button>
-            <button id="clear-bag" class="text-button" type="button" disabled>
-              Empty demo bag
-            </button>
+        <div class="wrap">
+          <div class="section-head">
+            <p class="eyebrow">
+              <span class="status-dot" aria-hidden="true"></span> Staple Cut /
+              the lookbook
+            </p>
+            <h2 id="worn-title">See it worn.</h2>
+            <p>
+              The plain white tee, on all kinds of people and in all kinds of
+              places. Stock photographs used as style references.
+            </p>
           </div>
-          <p class="field-help">
-            No details are needed. Nothing is sent and nothing is paid. A bag
-            that has not been ordered resets when this page reloads.
-            <a href="#order-history">Go to demo order history</a>
+          <div class="lookbook">
+            <figure class="look-item">
+              <img
+                src="assets/photos/woman-curly-studio-1200.jpg"
+                srcset="
+                  assets/photos/woman-curly-studio-640.jpg   640w,
+                  assets/photos/woman-curly-studio-1200.jpg 1200w
+                "
+                sizes="(max-width: 40rem) 100vw, (max-width: 64rem) 50vw, 33vw"
+                alt="A woman with curly hair in an oversized white T-shirt in a studio"
+                width="1200"
+                height="1800"
+                decoding="async"
+              />
+            </figure>
+            <figure class="look-item">
+              <img
+                src="assets/photos/man-studio-jeans-1200.jpg"
+                srcset="
+                  assets/photos/man-studio-jeans-640.jpg   640w,
+                  assets/photos/man-studio-jeans-1200.jpg 1200w
+                "
+                sizes="(max-width: 40rem) 100vw, (max-width: 64rem) 50vw, 33vw"
+                alt="A man in a white T-shirt and dark jeans standing in a bright studio"
+                width="1200"
+                height="1797"
+                decoding="async"
+              />
+            </figure>
+            <figure class="look-item">
+              <img
+                src="assets/photos/woman-brown-pants-1200.jpg"
+                srcset="
+                  assets/photos/woman-brown-pants-640.jpg   640w,
+                  assets/photos/woman-brown-pants-1200.jpg 1200w
+                "
+                sizes="(max-width: 40rem) 100vw, (max-width: 64rem) 50vw, 33vw"
+                alt="A woman in a white T-shirt and brown trousers with her hands raised to her hair"
+                width="1200"
+                height="800"
+                decoding="async"
+              />
+            </figure>
+            <figure class="look-item">
+              <img
+                src="assets/photos/man-city-1200.jpg"
+                srcset="
+                  assets/photos/man-city-640.jpg   640w,
+                  assets/photos/man-city-1200.jpg 1200w
+                "
+                sizes="(max-width: 40rem) 100vw, (max-width: 64rem) 50vw, 33vw"
+                alt="A young man in a plain light T-shirt pushing his hair back, with city buildings behind him"
+                width="1200"
+                height="1800"
+                decoding="async"
+              />
+            </figure>
+            <figure class="look-item">
+              <img
+                src="assets/photos/woman-cap-1200.jpg"
+                srcset="
+                  assets/photos/woman-cap-640.jpg   640w,
+                  assets/photos/woman-cap-1200.jpg 1200w
+                "
+                sizes="(max-width: 40rem) 100vw, (max-width: 64rem) 50vw, 33vw"
+                alt="A woman in a white T-shirt, jeans and a cap with one hand on her hip"
+                width="1200"
+                height="1800"
+                decoding="async"
+              />
+            </figure>
+            <figure class="look-item">
+              <img
+                src="assets/photos/man-outdoors-1200.jpg"
+                srcset="
+                  assets/photos/man-outdoors-640.jpg   640w,
+                  assets/photos/man-outdoors-1200.jpg 1200w
+                "
+                sizes="(max-width: 40rem) 100vw, (max-width: 64rem) 50vw, 33vw"
+                alt="A man in a plain white T-shirt and light jeans standing outdoors with greenery behind him"
+                width="1200"
+                height="1800"
+                decoding="async"
+              />
+            </figure>
+            <figure class="look-item">
+              <img
+                src="assets/photos/woman-beige-1200.jpg"
+                srcset="
+                  assets/photos/woman-beige-640.jpg   640w,
+                  assets/photos/woman-beige-1200.jpg 1200w
+                "
+                sizes="(max-width: 40rem) 100vw, (max-width: 64rem) 50vw, 33vw"
+                alt="A woman in a plain white T-shirt and light jeans against a beige wall, shown from the neck down"
+                width="1200"
+                height="695"
+                decoding="async"
+              />
+            </figure>
+            <figure class="look-item">
+              <img
+                src="assets/photos/woman-pastel-1200.jpg"
+                srcset="
+                  assets/photos/woman-pastel-640.jpg   640w,
+                  assets/photos/woman-pastel-1200.jpg 1200w
+                "
+                sizes="(max-width: 40rem) 100vw, (max-width: 64rem) 50vw, 33vw"
+                alt="A woman with curly hair in a plain white T-shirt and jeans against a pastel backdrop"
+                width="1200"
+                height="1800"
+                decoding="async"
+              />
+            </figure>
+            <figure class="look-item">
+              <img
+                src="assets/photos/man-grey-studio-1200.jpg"
+                srcset="
+                  assets/photos/man-grey-studio-640.jpg   640w,
+                  assets/photos/man-grey-studio-1200.jpg 1200w
+                "
+                sizes="(max-width: 40rem) 100vw, (max-width: 64rem) 50vw, 33vw"
+                alt="A young man in a white T-shirt sitting with his arms crossed against a dark grey studio backdrop"
+                width="1200"
+                height="1729"
+                decoding="async"
+              />
+            </figure>
+          </div>
+          <p class="look-note">
+            These photos show other white tees, not Staple Cut garments, and
+            real Staple Cut fit has not been tested. Credits are listed in the
+            footer.
           </p>
+        </div>
+      </section>
+
+      <section id="faq" class="section wrap" aria-labelledby="faq-title">
+        <div class="faq-layout">
+          <div class="section-head">
+            <p class="eyebrow">Good to know</p>
+            <h2 id="faq-title">Questions.</h2>
+            <p>Plain answers about this concept store.</p>
+          </div>
+          <div class="accordion-group">
+            <details class="accordion">
+              <summary>Is this a real store?</summary>
+              <div class="accordion-body">
+                <p>
+                  No. Staple Cut is a concept created for a website course. The
+                  price is fictional, nothing ships and nothing is charged.
+                </p>
+              </div>
+            </details>
+            <details class="accordion">
+              <summary>What do the sizes mean?</summary>
+              <div class="accordion-body">
+                <p>
+                  S, M, L and XL are demo choices. No real garment measurements
+                  exist yet, so compare any real tee with a shirt you already
+                  like.
+                </p>
+              </div>
+            </details>
+            <details class="accordion">
+              <summary>Where do the photos come from?</summary>
+              <div class="accordion-body">
+                <p>
+                  They are free stock photographs from Pexels of people in plain
+                  white tees, credited in the footer. They show the idea, not
+                  the Staple Cut garment.
+                </p>
+              </div>
+            </details>
+            <details class="accordion">
+              <summary>What happens to my demo order?</summary>
+              <div class="accordion-body">
+                <p>
+                  It stays in this browser on this device. A new order replaces
+                  the saved one, and you can delete it any time in the order
+                  history.
+                </p>
+              </div>
+            </details>
+            <details class="accordion">
+              <summary>Will you add fabric details?</summary>
+              <div class="accordion-body">
+                <p>
+                  Only when they are verified. Until then the page says “not
+                  specified” instead of guessing.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tinted" aria-labelledby="checklist-title">
+        <div class="wrap faq-layout">
+          <div class="section-head">
+            <p class="eyebrow">Before you buy any tee</p>
+            <h2 id="checklist-title">Check what matters.</h2>
+            <p>A short guide you can use on any tee, from any store.</p>
+          </div>
+          <div class="accordion-group">
+            <details class="accordion tee-checklist" open>
+              <summary>Free tee checklist: what to compare</summary>
+              <div class="accordion-body checklist-content">
+                <p>
+                  Before choosing any tee, compare details that matter to you:
+                </p>
+                <ul>
+                  <li>Fabric composition and fabric weight</li>
+                  <li>Garment measurements against a shirt you already like</li>
+                  <li>Care instructions</li>
+                  <li>Collar, seams, and hem construction</li>
+                </ul>
+                <p class="checklist-note">
+                  Fabric labels do not prove soft feel, irritation-free wear, or
+                  shape retention after washing; those outcomes need product
+                  testing. This is general guidance, not a spec sheet for Staple
+                  Cut, whose verified product details are not available.
+                </p>
+                <div class="checklist-benefits">
+                  <p class="micro-label">Why this checklist may help</p>
+                  <ul class="benefit-list">
+                    <li>
+                      Shows which details to look for when comparing tees.
+                    </li>
+                    <li>
+                      Lets you compare fabric information with your preferences.
+                    </li>
+                    <li>Makes missing Staple Cut specifications clear.</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="demo-bag" class="panel-section" aria-labelledby="bag-title">
+        <div class="wrap panel-grid">
+          <div>
+            <p class="eyebrow">A small working interaction</p>
+            <h2 id="bag-title">Your demo bag.</h2>
+          </div>
+          <div class="panel-body">
+            <p
+              id="bag-status"
+              class="bag-message"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              Your demo bag is empty. Choose a size to try it.
+            </p>
+            <ul id="bag-items" class="bag-items"></ul>
+            <p id="bag-total" class="bag-total">Total: $0 USD</p>
+            <div class="bag-actions">
+              <button
+                id="place-order"
+                class="button button-primary"
+                type="button"
+                disabled
+              >
+                Place demo order <span aria-hidden="true">↗</span>
+              </button>
+              <button id="clear-bag" class="text-button" type="button" disabled>
+                Empty demo bag
+              </button>
+            </div>
+            <p class="field-help">
+              No details are needed. Nothing is sent and nothing is paid. A bag
+              that has not been ordered resets when this page reloads.
+              <a href="#order-history">Go to demo order history</a>
+            </p>
+          </div>
         </div>
       </section>
 
       <section
         id="order-history"
-        class="bag-section wrap"
+        class="panel-section"
         aria-labelledby="history-title"
       >
-        <div>
-          <p class="eyebrow">Saved in this browser</p>
-          <h2 id="history-title">Demo order history.</h2>
-        </div>
-        <div class="bag-details">
-          <p
-            id="history-status"
-            class="bag-message"
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-            tabindex="-1"
-          >
-            No saved demo order yet.
-          </p>
-          <dl id="order-record" class="product-facts order-record" hidden>
-            <div>
-              <dt>Reference</dt>
-              <dd id="order-reference"></dd>
-            </div>
-            <div>
-              <dt>Items</dt>
-              <dd id="order-items"></dd>
-            </div>
-            <div>
-              <dt>Total</dt>
-              <dd id="order-total"></dd>
-            </div>
-            <div>
-              <dt>Placed</dt>
-              <dd id="order-date"></dd>
-            </div>
-          </dl>
-          <button id="clear-order" class="text-button" type="button" hidden>
-            Clear demo order
-          </button>
-          <div
-            id="clear-confirm"
-            class="clear-confirm"
-            role="group"
-            aria-labelledby="clear-confirm-text"
-            hidden
-          >
-            <p id="clear-confirm-text">
-              Delete this saved demo order? This cannot be undone. Nothing was
-              charged.
-            </p>
-            <button
-              id="clear-confirm-yes"
-              class="button button-secondary"
-              type="button"
-            >
-              Delete order
-            </button>
-            <button id="clear-confirm-no" class="text-button" type="button">
-              Cancel
-            </button>
+        <div class="wrap panel-grid">
+          <div>
+            <p class="eyebrow">Saved in this browser</p>
+            <h2 id="history-title">Demo order history.</h2>
           </div>
-          <p class="field-help">
-            Only the latest demo order is kept: placing a new order replaces the
-            previous one. A demo order stays in this browser on this site. It
-            will not appear on another device or after the site data is cleared,
-            and both versions of the store read the same saved order.
-          </p>
+          <div class="panel-body">
+            <p
+              id="history-status"
+              class="bag-message"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              tabindex="-1"
+            >
+              No saved demo order yet.
+            </p>
+            <dl id="order-record" class="order-record" hidden>
+              <div>
+                <dt>Reference</dt>
+                <dd id="order-reference"></dd>
+              </div>
+              <div>
+                <dt>Items</dt>
+                <dd id="order-items"></dd>
+              </div>
+              <div>
+                <dt>Total</dt>
+                <dd id="order-total"></dd>
+              </div>
+              <div>
+                <dt>Placed</dt>
+                <dd id="order-date"></dd>
+              </div>
+            </dl>
+            <button id="clear-order" class="text-button" type="button" hidden>
+              Clear demo order
+            </button>
+            <div
+              id="clear-confirm"
+              class="clear-confirm"
+              role="group"
+              aria-labelledby="clear-confirm-text"
+              hidden
+            >
+              <p id="clear-confirm-text">
+                Delete this saved demo order? This cannot be undone. Nothing was
+                charged.
+              </p>
+              <button
+                id="clear-confirm-yes"
+                class="button button-secondary"
+                type="button"
+              >
+                Delete order
+              </button>
+              <button id="clear-confirm-no" class="text-button" type="button">
+                Cancel
+              </button>
+            </div>
+            <p class="field-help">
+              Only the latest demo order is kept: placing a new order replaces
+              the previous one. A demo order stays in this browser on this site.
+              It will not appear on another device or after the site data is
+              cleared, and both versions of the store read the same saved order.
+            </p>
+          </div>
         </div>
       </section>
 
-      <section class="starter-next wrap" aria-labelledby="next-title">
-        <p class="eyebrow">Staple Cut / the idea</p>
-        <h2 id="next-title">One less thing<br />to think about.</h2>
-        <div>
-          <p>
-            A daily uniform should feel straightforward to choose and easy to
-            wear. Staple Cut puts comfort and a dependable fit at the center of
-            the concept; real garment details still need to be established.
-          </p>
-          <a class="button button-secondary" href="styleguide.html"
-            >See the brand guide <span aria-hidden="true">↗</span></a
-          >
+      <section class="closing" aria-labelledby="next-title">
+        <div class="wrap closing-inner">
+          <div>
+            <p class="eyebrow">Staple Cut / the idea</p>
+            <h2 id="next-title">One less thing<br />to think about.</h2>
+          </div>
+          <div>
+            <p>
+              A daily uniform should feel straightforward to choose and easy to
+              wear. Staple Cut puts comfort and a dependable fit at the center
+              of the concept; real garment details still need to be established.
+            </p>
+            <div class="closing-actions">
+              <a class="button button-secondary" href="styleguide.html"
+                >See the brand guide <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer wrap">
-      <p>
-        Staple Cut <span class="footer-separator"> / </span> Everyday T-shirt
-        concept
-      </p>
-      <p class="footer-tagline">
-        Comfort is the brief. Details are still in progress.
-      </p>
-      <a href="styleguide.html"
-        >Brand guide <span aria-hidden="true">↗</span></a
-      >
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h2>Staple Cut</h2>
+            <p>
+              Everyday T-shirt concept. Comfort is the brief. Details are still
+              in progress.
+            </p>
+          </div>
+          <nav aria-label="Store links">
+            <h2>Store</h2>
+            <ul>
+              <li><a href="#shop">Shop the tee</a></li>
+              <li><a href="#worn">See it worn</a></li>
+              <li><a href="#faq">Questions</a></li>
+              <li><a href="#demo-bag">Demo bag</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Project links">
+            <h2>Project</h2>
+            <ul>
+              <li><a href="styleguide.html">Brand guide</a></li>
+              <li><a href="studio.html">Studio overview</a></li>
+              <li><a href="version-b.html">Version B</a></li>
+            </ul>
+          </nav>
+          <div>
+            <h2>Photo credits</h2>
+            <ul>
+              <li>
+                <a
+                  href="https://www.pexels.com/photo/a-man-with-a-blank-white-shirt-8217536/"
+                  >Mart Production</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.pexels.com/photo/casual-portrait-of-young-man-in-white-t-shirt-35370174/"
+                  >Vijay Meena</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.pexels.com/photo/portrait-of-man-in-white-t-shirt-on-grey-background-28446958/"
+                  >Augusto Carneiro Junior</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.pexels.com/photo/man-in-white-t-shirt-and-jeans-17858293/"
+                  >Estefania Milazzo</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.pexels.com/photo/portrait-of-a-man-wearing-a-white-t-shirt-12650794/"
+                  >Shishir Shuvo</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.pexels.com/photo/young-woman-in-white-crew-neck-t-shirt-and-light-denim-jeans-6786614/"
+                  >Artem Podrez</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p class="footer-legal">
+          Photographs from Pexels, used under the
+          <a href="https://www.pexels.com/license/">Pexels License</a>. They
+          show people in plain white tees as style references and are not Staple
+          Cut garments. Staple Cut is a fictional concept for a course project.
+        </p>
+      </div>
     </footer>
   </body>
 </html>
