@@ -408,7 +408,7 @@ test("Version A leads with the story and Version B leads with the product", asyn
   ).toBeVisible();
   expect(await isBefore("#hero-title", "#routine-title")).toBe(true);
   await page.getByRole("link", { name: /^Shop the tee/ }).click();
-  await expect(page).toHaveURL(/tee\.html$/);
+  await expect(page).toHaveURL(/version-b\.html$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "The Staple Cut white tee",
   );
@@ -426,7 +426,7 @@ test("home: the collection links the white tee and marks the other tees as comin
   const collection = page.locator("#collection");
   await expect(
     collection.getByRole("link", { name: /The White Tee/ }),
-  ).toHaveAttribute("href", "tee.html");
+  ).toHaveAttribute("href", "version-b.html");
   await expect(collection.locator(".is-soon")).toHaveCount(3);
   for (const name of ["The Black Tee", "The Pocket Tee", "The Long Sleeve"]) {
     const card = collection.locator(".is-soon", { hasText: name });
@@ -465,21 +465,70 @@ test("home: with reduced motion the headline does not animate", async ({
   await context.close();
 });
 
-test("the demo bag follows the shopper from the product page to the home page in the same tab", async ({
+test("the bag follows the shopper from the product page to the home page in the same tab", async ({
   page,
 }) => {
-  await page.goto("/tee.html");
-  await addShirt(page, "M");
-  await addShirt(page, "L");
-  await expect(page.locator("#bag-count")).toHaveText("2");
+  await page.clock.setFixedTime(new Date("2026-12-15T10:00:00"));
+  await page.goto("/");
+  await page.getByRole("link", { name: /^Shop the tee/ }).click();
+  await expect(page).toHaveURL(/version-b\.html$/);
+  await page.locator('input[name="size"][value="L"]').check();
+  await page.locator("#quantity").fill("2");
+  await page.getByRole("button", { name: "Add to bag", exact: true }).click();
+  await page.locator("#modal-confirm").click();
+  await expect(page.locator("#cart-count")).toHaveText("2");
+  await page.getByRole("button", { name: "Close", exact: true }).click();
   await page.getByRole("link", { name: "Staple Cut home" }).click();
-  await expect(page).toHaveURL(/\/(index\.html)?$/);
-  await expect(page.locator("#bag-count")).toHaveText("2");
-  await openBag(page);
-  await expect(page.locator("#bag-items")).toContainText("Size L");
-  await expect(page.locator("#bag-total")).toHaveText("Total: $56 USD");
-  await page.getByRole("button", { name: "Empty demo bag" }).click();
-  await expect(page.locator("#bag-count")).toHaveText("0");
+  await expect(page).toHaveURL(/\/index\.html$/);
+  await expect(page.locator("#cart-count")).toHaveText("2");
+  await page.getByRole("button", { name: "Open shopping bag" }).click();
+  await expect(page.locator("#cart-items")).toContainText("Size: L");
+  await expect(page.locator("#cart-subtotal")).toHaveText("$44.80");
+  await page.getByRole("button", { name: "Delete size L" }).first().click();
+  await expect(page.locator("#cart-count")).toHaveText("0");
+  await expect(page.locator("#cart-empty")).toBeVisible();
+});
+
+test("home: the holiday sale and store wording match the product page", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date("2026-12-15T10:00:00"));
+  await page.goto("/");
+  await expect(page.getByLabel("Holiday sale")).toContainText(
+    "20% off the White Tee through Dec 26",
+  );
+  const featured = page.locator(".is-featured");
+  await expect(featured.locator(".card-price")).toContainText("$22.40");
+  await expect(featured.locator(".card-price s")).toHaveText("$28.00");
+  await expect(featured).toContainText("Holiday sale −20%");
+  await expect(
+    page.getByRole("link", { name: "Shop the tee · $22.40" }),
+  ).toBeVisible();
+  const text = await page.evaluate(() =>
+    [
+      document.title,
+      document.body.innerText,
+      document.querySelector("#cart").textContent,
+      document.querySelector('meta[name="description"]').content,
+      ...[...document.querySelectorAll("[alt], [aria-label]")].map(
+        (element) =>
+          `${element.getAttribute("alt") ?? ""} ${element.getAttribute("aria-label") ?? ""}`,
+      ),
+    ].join(" "),
+  );
+  expect(text).not.toMatch(/demo|concept|proposed/i);
+});
+
+test("home: after the holiday sale the regular price returns", async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(new Date("2027-01-05T10:00:00"));
+  await page.goto("/");
+  await expect(page.locator(".is-featured .card-price")).toContainText(
+    "$28.00",
+  );
+  await expect(page.locator(".is-featured .card-price s")).toBeHidden();
+  await expect(page.locator(".is-featured")).toContainText("The first release");
 });
 
 for (const route of [
