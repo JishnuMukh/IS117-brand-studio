@@ -467,17 +467,10 @@ em {
   margin-left: 0.06em;
   background: currentcolor;
   vertical-align: -0.04em;
-  animation: caret-blink 1s steps(1) infinite;
 }
 
 .is-typing .typed-caret {
   display: inline-block;
-}
-
-@keyframes caret-blink {
-  50% {
-    opacity: 0;
-  }
 }
 
 .hero-lead {
@@ -565,6 +558,11 @@ em {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.collection-featured {
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+
 .product-card {
   display: grid;
   gap: 0.35rem;
@@ -645,6 +643,34 @@ em {
 .card-price {
   font-size: 0.92rem;
   font-weight: 600;
+}
+
+.is-soon .card-media {
+  opacity: 0.92;
+}
+
+.is-featured {
+  grid-row: span 2;
+}
+
+.collection-note {
+  display: grid;
+  grid-column: 2 / -1;
+  gap: 0.8rem;
+  align-content: start;
+  max-width: 34rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.collection-note .eyebrow {
+  font-family: var(--font-body);
+  font-style: normal;
 }
 
 .is-soon .card-price {
@@ -763,9 +789,14 @@ em {
   background: var(--color-soft);
 }
 
+.look-item:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
 .look-item img {
   width: 100%;
-  height: auto;
+  height: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center 20%;
@@ -883,6 +914,12 @@ em {
   object-position: center 18%;
 }
 
+.gallery-note {
+  grid-column: 1 / -1;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+}
+
 .buy-box {
   display: grid;
   gap: 1.1rem;
@@ -899,7 +936,7 @@ em {
 }
 
 .price {
-  font-size: 1.35rem;
+  font-size: 1.6rem;
   font-weight: 600;
 }
 
@@ -1068,8 +1105,9 @@ em {
 }
 
 .demo-disclaimer {
+  margin-top: -0.4rem;
   color: var(--color-muted);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
 }
 
 /* Product details */
@@ -1084,6 +1122,16 @@ em {
 .details-intro {
   display: grid;
   gap: 1rem;
+}
+
+.details-note {
+  max-width: 26rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
 }
 
 .accordion-group {
@@ -1397,6 +1445,10 @@ em {
     grid-column: 2;
     grid-row: 1;
   }
+
+  .gallery-note {
+    grid-column: 2;
+  }
 }
 
 /* A sticky buy box only when the whole box fits in the window. */
@@ -1428,6 +1480,16 @@ em {
   .collection-grid,
   .lookbook {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .collection-featured {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .is-featured,
+  .collection-note {
+    grid-column: 1 / -1;
+    grid-row: auto;
   }
 
   .value-strip {
@@ -1514,6 +1576,23 @@ em {
 
   .collection-three {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .collection-featured {
+    gap: 1.6rem 0.6rem;
+  }
+
+  .collection-featured .is-soon .card-title {
+    font-size: 0.82rem;
+  }
+
+  .collection-featured .is-soon .card-meta,
+  .collection-featured .soon-badge {
+    display: none;
+  }
+
+  .collection-note {
+    font-size: 1.35rem;
   }
 
   .gallery-thumbs {
