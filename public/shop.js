@@ -32,6 +32,7 @@
   const clearConfirm = document.querySelector("#clear-confirm");
   const clearConfirmYes = document.querySelector("#clear-confirm-yes");
   const clearConfirmNo = document.querySelector("#clear-confirm-no");
+  const bagClose = document.querySelector("#bag-close");
 
   const countBySize = () =>
     sizes
@@ -192,6 +193,7 @@
     const next =
       bagItems.querySelector(`button[data-size="${size}"]`) ??
       bagItems.querySelector("button") ??
+      bagClose ??
       form.querySelector('input[name="size"]');
     next.focus();
   });
@@ -201,7 +203,7 @@
     renderBag();
     bagStatus.textContent =
       "Your demo bag is empty. Choose a size to try it again.";
-    form.querySelector('input[name="size"]:checked')?.focus();
+    (bagClose ?? form.querySelector('input[name="size"]:checked'))?.focus();
   });
 
   placeOrder.addEventListener("click", () => {
@@ -242,22 +244,6 @@
     removeOrder();
     renderHistory();
     historyStatus.focus();
-  });
-
-  // Optional styling preview. It never touches the bag, the price or the order.
-  const trouserPreview = document.querySelector("#trouser-preview");
-  const trouserCaption = document.querySelector("#trouser-caption");
-  const trouserNames = { navy: "navy", black: "black" };
-  document.querySelectorAll('input[name="trousers"]').forEach((input) => {
-    input.addEventListener("change", () => {
-      if (!trouserPreview || !input.checked) return;
-      const name = trouserNames[input.value];
-      trouserPreview.hidden = !name;
-      trouserPreview.dataset.trouser = name ? input.value : "none";
-      trouserCaption.textContent = name
-        ? `White T-shirt shown with ${name} trousers. A styling idea only: just the T-shirt goes in your demo bag.`
-        : "";
-    });
   });
 
   renderBag();
