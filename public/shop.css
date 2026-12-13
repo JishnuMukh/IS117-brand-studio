@@ -772,10 +772,6 @@ em {
   transition: transform 700ms ease;
 }
 
-.look-item:hover img {
-  transform: scale(1.03);
-}
-
 /* Closing band */
 .closing {
   display: grid;
@@ -1557,4 +1553,10 @@ em {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* Kept last: a hover rule on an image must come after the plainer image
+   rules above (stylelint no-descending-specificity). */
+.look-item:hover img {
+  transform: scale(1.03);
 }
