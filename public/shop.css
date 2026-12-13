@@ -733,7 +733,7 @@ p + p {
   font-size: 0.92rem;
 }
 
-.accordion-body p + p {
+.accordion-body > * {
   margin-top: 0;
 }
 
@@ -850,7 +850,7 @@ p + p {
   align-items: start;
 }
 
-.panel-grid > div:first-child {
+.panel-grid > :first-child {
   display: grid;
   gap: 0.9rem;
 }
