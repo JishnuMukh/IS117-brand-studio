@@ -444,3 +444,9 @@ At the student's request, work moved to Version B only (`version-b.html`); Versi
 - Version B keeps its bag in the browser tab, separate from Version A's bag.
 
 Checks run: Prettier, ESLint, server tests, and the Playwright suite locally (44 passed, including 12 new Version B tests that fix the date to Dec 15 and Jan 5 to check the sale on and off), plus desktop and phone screenshots of the pop-up, the bag and the confirmation. The real axe scan runs in CI.
+
+### Follow-up on 2026-12-13: one store from the home page to the buying page
+
+The student asked for the site to work as one store: visitors land on the home page, and the white tee takes them to the Version B buying page. The home page keeps its layout but now uses the same holiday bar with snow, the same header, the same shopping bag and the same wording as the buying page (no "demo", "concept" or "proposed"). Prices on the home page come from the same sale settings (20% off through Dec 26, then back to $28). The bag follows the visitor between the two pages in the same tab. `tee.html` (the earlier Version A product page) is unchanged and is no longer linked from the home page.
+
+Checks run: Prettier, ESLint, server tests (7 passed) and the Playwright suite locally (46 passed, including new home page tests for the sale, the wording and the bag moving between pages), plus desktop screenshots of the home page, collection and bag.
