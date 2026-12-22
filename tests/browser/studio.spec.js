@@ -629,6 +629,15 @@ const confirmAdd = async (page) => {
   await expect(page.locator("#cart")).toBeVisible();
 };
 
+const fillAddress = async (page) => {
+  await page.getByLabel("Full name").fill("Sam Rivera");
+  await page.getByLabel("Street address").fill("12 Example St");
+  await page.getByLabel("Apt or unit").fill("Apt 4");
+  await page.getByLabel("City").fill("Newark");
+  await page.getByLabel("State").selectOption("NJ");
+  await page.getByLabel("ZIP code").fill("07102");
+};
+
 test.describe("Version B", () => {
   test.beforeEach(async ({ page }) => {
     await page.clock.setFixedTime(SALE_DAY);
@@ -747,6 +756,14 @@ test.describe("Version B", () => {
     await pickAndAdd(page, "L");
     await confirmAdd(page);
     await page.getByLabel("This order contains a gift").check();
+    await expect(
+      page.getByRole("button", { name: "Place order" }),
+    ).toBeHidden();
+    await page.getByRole("button", { name: "Checkout" }).click();
+    await expect(page.locator("#checkout-title")).toBeFocused();
+    await expect(page.locator("#checkout-items")).toHaveText("1 × size L");
+    await expect(page.locator("#checkout-total")).toHaveText("$22.40");
+    await fillAddress(page);
     await page.getByRole("button", { name: "Place order" }).click();
     await expect(page.locator("#order-title")).toHaveText(
       "Order placed. Thank you!",
@@ -757,12 +774,90 @@ test.describe("Version B", () => {
     ).toMatch(/^SC-[A-Z0-9]+$/);
     await expect(page.locator("#order-items")).toHaveText("1 × size L");
     await expect(page.locator("#order-total")).toHaveText("$22.40");
+    await expect(page.locator("#order-address")).toHaveText(
+      "Sam Rivera, 12 Example St, Apt 4, Newark, NJ 07102",
+    );
     await expect(page.locator("#order-gift")).toBeVisible();
     await expect(page.locator("#cart-count")).toHaveText("0");
     await page.getByRole("button", { name: "Continue shopping" }).click();
     await expect(page.locator("#cart")).toBeHidden();
     await page.getByRole("button", { name: "Open shopping bag" }).click();
     await expect(page.locator("#cart-empty")).toBeVisible();
+  });
+
+  test("negative: an order needs a name and a full address", async ({
+    page,
+  }) => {
+    await pickAndAdd(page, "M");
+    await confirmAdd(page);
+    await page.getByRole("button", { name: "Checkout" }).click();
+    const place = page.getByRole("button", { name: "Place order" });
+    await place.click();
+    await expect(
+      page.locator("#checkout-view .field-error:visible"),
+    ).toHaveCount(5);
+    await expect(page.getByLabel("Full name")).toBeFocused();
+    await fillAddress(page);
+    await expect(
+      page.locator("#checkout-view .field-error:visible"),
+    ).toHaveCount(0);
+    for (const bad of ["", "0710", "abcde"]) {
+      await page.getByLabel("ZIP code").fill(bad);
+      await place.click();
+      await expect(page.locator("#ship-zip-error")).toBeVisible();
+      await expect(page.getByLabel("ZIP code")).toBeFocused();
+      await expect(page.locator("#order-view")).toBeHidden();
+    }
+    await expect(page.locator("#cart-count")).toHaveText("1");
+  });
+
+  test("Back to bag keeps the bag and what was typed, and the address is never stored", async ({
+    page,
+  }) => {
+    await pickAndAdd(page, "M");
+    await confirmAdd(page);
+    await page.getByRole("button", { name: "Checkout" }).click();
+    await fillAddress(page);
+    await page.getByRole("button", { name: "Back to bag" }).click();
+    await expect(page.locator("#cart-items")).toContainText("Size: M");
+    await page.getByRole("button", { name: "Checkout" }).click();
+    await expect(page.getByLabel("Full name")).toHaveValue("Sam Rivera");
+    await page.getByRole("button", { name: "Place order" }).click();
+    await expect(page.locator("#order-title")).toBeVisible();
+    const stored = await page.evaluate(() =>
+      JSON.stringify([{ ...localStorage }, { ...sessionStorage }]),
+    );
+    expect(stored).not.toMatch(/Rivera|Example St|07102/);
+    await expect(page.locator("#ship-name")).toHaveValue("");
+  });
+
+  test("checkout fits a phone screen", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await pickAndAdd(page, "M");
+    await confirmAdd(page);
+    await page.getByRole("button", { name: "Checkout" }).click();
+    expect(
+      await page
+        .locator("#cart")
+        .evaluate((panel) => panel.scrollWidth <= panel.clientWidth),
+    ).toBe(true);
+    await page.getByRole("button", { name: "Place order" }).click();
+    const bar = await page.locator("#cart .drawer-bar").boundingBox();
+    const first = await page.getByLabel("Full name").boundingBox();
+    expect(first.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+  });
+
+  test("the main menu on both store pages has no separate white tee link", async ({
+    page,
+  }) => {
+    for (const route of ["/", "/version-b.html"]) {
+      await page.goto(route);
+      await expect(
+        page
+          .getByRole("navigation", { name: "Main navigation" })
+          .getByRole("link"),
+      ).toHaveText(["Shop", "Lookbook", "Questions"]);
+    }
   });
 
   test("the bag is kept when the page reloads in the same tab", async ({
@@ -786,6 +881,9 @@ test.describe("Version B", () => {
     await pickAndAdd(page, "M");
     await scan();
     await confirmAdd(page);
+    await scan();
+    await page.getByRole("button", { name: "Checkout" }).click();
+    await page.getByRole("button", { name: "Place order" }).click();
     await scan();
   });
 

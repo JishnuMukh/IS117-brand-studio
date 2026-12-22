@@ -113,3 +113,11 @@ Only `public/version-b.html` changed (new script `public/shop-b.js`). It has an 
 ### Update on 2026-12-13 (later): home page joined to the Version B buying page
 
 `public/index.html` now uses the Version B holiday bar, header, wording and shopping bag (`public/shop-b.js`), and every white tee link goes to `public/version-b.html`. The bag is shared between the two pages for the browser tab. `public/tee.html` is unchanged and no longer linked from the home page.
+
+### Update on 2026-12-22: checkout step
+
+Added on 2026-12-22 at the student's request, before the demo. The version before this change is kept on the branch `backup/before-checkout-2026-12-22`.
+
+- "The White Tee" was removed from the main menu on the home page and the buying page, because "Shop the tee" and the other buttons already lead there.
+- The bag now has a "Checkout" button. It opens a delivery form (name, street, optional unit, city, state, ZIP) with an error under each missing or wrong field. "Place order" is at the end of that form, and the confirmation shows the delivery address.
+- The name and address are never saved or sent, and the form is cleared once the order is placed. The form says so and says no payment is taken. No card details are asked for.

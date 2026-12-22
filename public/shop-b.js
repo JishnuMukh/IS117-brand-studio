@@ -90,6 +90,7 @@
   const cartGift = cart.querySelector("#cart-gift");
   const cartClose = cart.querySelector("#cart-close");
   const cartView = cart.querySelector("#cart-view");
+  const checkoutView = cart.querySelector("#checkout-view");
   const orderView = cart.querySelector("#order-view");
 
   const say = (message) => {
@@ -213,9 +214,15 @@
     cartSavings.textContent = `You save ${money((PRICE - unit) * count)} with the holiday sale.`;
   };
 
+  const showView = (view) => {
+    for (const each of [cartView, checkoutView, orderView]) {
+      each.hidden = each !== view;
+    }
+    cart.scrollTop = 0;
+  };
+
   const showBag = () => {
-    orderView.hidden = true;
-    cartView.hidden = false;
+    showView(cartView);
     if (!cart.open) cart.showModal();
   };
 
@@ -357,23 +364,84 @@
     next.focus();
   });
 
-  cart.querySelector("#place-order").addEventListener("click", () => {
+  // ------------------------------------------------------------ checkout
+  // The name and address stay on the page: they are never saved or sent, and
+  // they are cleared once the order is placed.
+  const fields = [...checkoutView.querySelectorAll(".checkout-input")];
+  const orderLines = () =>
+    SIZES.filter((size) => bag[size])
+      .map((size) => `${bag[size]} × size ${size}`)
+      .join(", ");
+  const valueOf = (name) => checkoutView.elements[name].value.trim();
+
+  const isFilledIn = (field) => {
+    const value = field.value.trim();
+    if (field.name === "zip") return /^\d{5}(-\d{4})?$/.test(value);
+    // A name, street and city each need at least one letter.
+    if (["name", "street", "city"].includes(field.name)) {
+      return /\p{L}/u.test(value);
+    }
+    return !field.required || value !== "";
+  };
+
+  const markField = (field, valid) => {
+    const error = checkoutView.querySelector(`#${field.id}-error`);
+    if (!error) return;
+    error.hidden = valid;
+    if (valid) field.removeAttribute("aria-invalid");
+    else field.setAttribute("aria-invalid", "true");
+  };
+
+  cart.querySelector("#checkout-open").addEventListener("click", () => {
     const count = itemCount();
     if (count === 0) return;
-    const lines = SIZES.filter((size) => bag[size]).map(
-      (size) => `${bag[size]} × size ${size}`,
+    checkoutView.querySelector("#checkout-items").textContent = orderLines();
+    checkoutView.querySelector("#checkout-total").textContent = money(
+      unit * count,
     );
+    showView(checkoutView);
+    checkoutView.querySelector("#checkout-title").focus();
+  });
+
+  checkoutView.querySelector("#checkout-back").addEventListener("click", () => {
+    showView(cartView);
+    cart.querySelector("#checkout-open").focus();
+  });
+
+  // An error goes away as soon as that field is right.
+  checkoutView.addEventListener("input", (event) => {
+    const field = event.target;
+    if (field.getAttribute("aria-invalid") === "true" && isFilledIn(field)) {
+      markField(field, true);
+    }
+  });
+
+  checkoutView.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const count = itemCount();
+    if (count === 0) return;
+    fields.forEach((field) => markField(field, isFilledIn(field)));
+    const firstWrong = fields.find((field) => !isFilledIn(field));
+    if (firstWrong) {
+      firstWrong.focus();
+      return;
+    }
+    const street = [valueOf("street"), valueOf("unit")]
+      .filter(Boolean)
+      .join(", ");
     orderView.querySelector("#order-reference").textContent =
       `SC-${Date.now().toString(36).toUpperCase()}`;
-    orderView.querySelector("#order-items").textContent = lines.join(", ");
+    orderView.querySelector("#order-items").textContent = orderLines();
     orderView.querySelector("#order-total").textContent = money(unit * count);
+    orderView.querySelector("#order-address").textContent =
+      `${valueOf("name")}, ${street}, ${valueOf("city")}, ${valueOf("state")} ${valueOf("zip")}`;
     orderView.querySelector("#order-date").textContent = arrivalText;
     orderView.querySelector("#order-gift").hidden = !cartGift.checked;
     for (const size of SIZES) delete bag[size];
     cartGift.checked = false;
+    checkoutView.reset();
     renderBag();
-    cartView.hidden = true;
-    orderView.hidden = false;
+    showView(orderView);
     orderView.querySelector("#order-title").focus();
   });
 

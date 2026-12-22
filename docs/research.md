@@ -450,3 +450,13 @@ Checks run: Prettier, ESLint, server tests, and the Playwright suite locally (44
 The student asked for the site to work as one store: visitors land on the home page, and the white tee takes them to the Version B buying page. The home page keeps its layout but now uses the same holiday bar with snow, the same header, the same shopping bag and the same wording as the buying page (no "demo", "concept" or "proposed"). Prices on the home page come from the same sale settings (20% off through Dec 26, then back to $28). The bag follows the visitor between the two pages in the same tab. `tee.html` (the earlier Version A product page) is unchanged and is no longer linked from the home page.
 
 Checks run: Prettier, ESLint, server tests (7 passed) and the Playwright suite locally (46 passed, including new home page tests for the sale, the wording and the bag moving between pages), plus desktop screenshots of the home page, collection and bag.
+
+### Follow-up on 2026-12-22: checkout with a name and address
+
+Added on 2026-12-22 at the student's request, before the demo. The version before this change is kept on the branch `backup/before-checkout-2026-12-22`.
+
+- "The White Tee" was removed from the main menu on the home page and the buying page, because "Shop the tee" and the other buttons already lead there.
+- The bag now has a "Checkout" button. It opens a delivery form (name, street, optional unit, city, state, ZIP) with an error under each missing or wrong field. "Place order" is at the end of that form, and the confirmation shows the delivery address.
+- The name and address are never saved or sent, and the form is cleared once the order is placed. The form says so and says no payment is taken. No card details are asked for.
+
+Checks run: Prettier, ESLint, html-validate, stylelint, server tests and the Playwright suite locally, including new tests for missing fields, wrong ZIP codes, going back to the bag, nothing being stored, and a phone-width check. Not checked by hand: a real phone or a screen reader.

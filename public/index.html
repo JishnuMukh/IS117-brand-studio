@@ -23,8 +23,8 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="shop.css" />
-    <script src="shop-b.js" defer></script>
+    <link rel="stylesheet" href="shop.css?v=2" />
+    <script src="shop-b.js?v=2" defer></script>
     <script src="typed.js" defer></script>
   </head>
   <body>
@@ -55,7 +55,6 @@
         /></a>
         <nav class="main-nav" aria-label="Main navigation">
           <a class="nav-link" href="#collection">Shop</a>
-          <a class="nav-link" href="version-b.html">The White Tee</a>
           <a class="nav-link" href="#lookbook">Lookbook</a>
           <a class="nav-link" href="version-b.html#faq">Questions</a>
         </nav>
@@ -574,14 +573,195 @@
             order contains a gift</label
           >
           <button
-            id="place-order"
+            id="checkout-open"
             class="button button-primary place-order"
             type="button"
           >
-            Place order
+            Checkout
           </button>
         </div>
       </div>
+      <form
+        id="checkout-view"
+        class="drawer-section checkout"
+        novalidate
+        hidden
+      >
+        <button id="checkout-back" class="text-button" type="button">
+          Back to bag
+        </button>
+        <h3 id="checkout-title" class="order-title" tabindex="-1">
+          Delivery details
+        </h3>
+        <p class="field-help">
+          Used only to show your confirmation. Nothing you type is saved or
+          sent, and no payment is taken.
+        </p>
+        <div class="checkout-fields">
+          <div class="checkout-field">
+            <label for="ship-name">Full name</label>
+            <input
+              id="ship-name"
+              class="checkout-input"
+              name="name"
+              type="text"
+              autocomplete="shipping name"
+              maxlength="80"
+              required
+              aria-describedby="ship-name-error"
+            />
+            <p id="ship-name-error" class="field-error" hidden>
+              Enter the name for this delivery.
+            </p>
+          </div>
+          <div class="checkout-field">
+            <label for="ship-street">Street address</label>
+            <input
+              id="ship-street"
+              class="checkout-input"
+              name="street"
+              type="text"
+              autocomplete="shipping address-line1"
+              maxlength="100"
+              required
+              aria-describedby="ship-street-error"
+            />
+            <p id="ship-street-error" class="field-error" hidden>
+              Enter a street address, such as 12 Main St.
+            </p>
+          </div>
+          <div class="checkout-field checkout-half">
+            <label for="ship-unit">Apt or unit (optional)</label>
+            <input
+              id="ship-unit"
+              class="checkout-input"
+              name="unit"
+              type="text"
+              autocomplete="shipping address-line2"
+              maxlength="40"
+            />
+          </div>
+          <div class="checkout-field checkout-half">
+            <label for="ship-city">City</label>
+            <input
+              id="ship-city"
+              class="checkout-input"
+              name="city"
+              type="text"
+              autocomplete="shipping address-level2"
+              maxlength="60"
+              required
+              aria-describedby="ship-city-error"
+            />
+            <p id="ship-city-error" class="field-error" hidden>Enter a city.</p>
+          </div>
+          <div class="checkout-field checkout-half">
+            <label for="ship-state">State</label>
+            <select
+              id="ship-state"
+              class="checkout-input"
+              name="state"
+              autocomplete="shipping address-level1"
+              required
+              aria-describedby="ship-state-error"
+            >
+              <option value="">Choose</option>
+              <option value="AL">AL</option>
+              <option value="AK">AK</option>
+              <option value="AZ">AZ</option>
+              <option value="AR">AR</option>
+              <option value="CA">CA</option>
+              <option value="CO">CO</option>
+              <option value="CT">CT</option>
+              <option value="DE">DE</option>
+              <option value="DC">DC</option>
+              <option value="FL">FL</option>
+              <option value="GA">GA</option>
+              <option value="HI">HI</option>
+              <option value="ID">ID</option>
+              <option value="IL">IL</option>
+              <option value="IN">IN</option>
+              <option value="IA">IA</option>
+              <option value="KS">KS</option>
+              <option value="KY">KY</option>
+              <option value="LA">LA</option>
+              <option value="ME">ME</option>
+              <option value="MD">MD</option>
+              <option value="MA">MA</option>
+              <option value="MI">MI</option>
+              <option value="MN">MN</option>
+              <option value="MS">MS</option>
+              <option value="MO">MO</option>
+              <option value="MT">MT</option>
+              <option value="NE">NE</option>
+              <option value="NV">NV</option>
+              <option value="NH">NH</option>
+              <option value="NJ">NJ</option>
+              <option value="NM">NM</option>
+              <option value="NY">NY</option>
+              <option value="NC">NC</option>
+              <option value="ND">ND</option>
+              <option value="OH">OH</option>
+              <option value="OK">OK</option>
+              <option value="OR">OR</option>
+              <option value="PA">PA</option>
+              <option value="RI">RI</option>
+              <option value="SC">SC</option>
+              <option value="SD">SD</option>
+              <option value="TN">TN</option>
+              <option value="TX">TX</option>
+              <option value="UT">UT</option>
+              <option value="VT">VT</option>
+              <option value="VA">VA</option>
+              <option value="WA">WA</option>
+              <option value="WV">WV</option>
+              <option value="WI">WI</option>
+              <option value="WY">WY</option>
+            </select>
+            <p id="ship-state-error" class="field-error" hidden>
+              Choose a state.
+            </p>
+          </div>
+          <div class="checkout-field checkout-half">
+            <label for="ship-zip">ZIP code</label>
+            <input
+              id="ship-zip"
+              class="checkout-input"
+              name="zip"
+              type="text"
+              autocomplete="shipping postal-code"
+              inputmode="numeric"
+              maxlength="10"
+              required
+              aria-describedby="ship-zip-error"
+            />
+            <p id="ship-zip-error" class="field-error" hidden>
+              Enter a 5-digit ZIP code.
+            </p>
+          </div>
+        </div>
+        <dl class="order-record checkout-totals">
+          <div>
+            <dt>Items</dt>
+            <dd id="checkout-items"></dd>
+          </div>
+          <div>
+            <dt>Delivery</dt>
+            <dd>FREE</dd>
+          </div>
+          <div>
+            <dt>Total</dt>
+            <dd id="checkout-total"></dd>
+          </div>
+        </dl>
+        <button
+          id="place-order"
+          class="button button-primary place-order"
+          type="submit"
+        >
+          Place order
+        </button>
+      </form>
       <div id="order-view" class="drawer-section order-view" hidden>
         <p class="order-check" aria-hidden="true">✓</p>
         <h3 id="order-title" class="order-title" tabindex="-1">
@@ -599,6 +779,10 @@
           <div>
             <dt>Total</dt>
             <dd id="order-total"></dd>
+          </div>
+          <div>
+            <dt>Delivering to</dt>
+            <dd id="order-address"></dd>
           </div>
           <div>
             <dt>Arriving</dt>
